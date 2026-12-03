@@ -1,5 +1,18 @@
-# GNU APMG — vision
+# Composant : Vision locale
 
-Vision Qwen3-VL 8B via Ollama local : implémentation expérimentale dans photosemantique/phase2.py. Modèle local GGUF et capacité vision exigés, réponse structurée validée, refus des sorties tronquées. Deux essais HEIC sur trois acceptés dans le petit pilote ; qualité à relire humainement.
+[English](README.en.md)
 
-Observations suggested privées ; pas de validation humaine automatique ni export. Voir [le tutoriel Phase 2](../../docs/tutorial/phase-2.md) et [les contrats](../../docs/architecture/contracts.md).
+**État dans 0.3.0a3 :** Expérimental. Deux essais HEIC sur trois ont produit une réponse acceptée ; une réponse tronquée a été refusée.
+
+| Élément | Référence |
+| --- | --- |
+| Code réel | `photosemantique/phase2.py` |
+| Entrée | Dérivé vérifié et modèle `qwen3-vl:8b` local via Ollama. |
+| Sortie | Descriptions et objets proposés en JSONL. |
+
+Le statut reste `suggested` et la confiance `null`. Aucun essai ne prouve une précision générale.
+
+JSONL contient un enregistrement JSON par ligne. Les résultats privés restent hors de Git.
+Les originaux restent inchangés.
+
+Consultez le [guide du traitement](../../docs/tutorial/phase-2.md), les [contrats réels](../../docs/architecture/contracts.md) et la [vue d’ensemble](../../docs/architecture/overview.md).

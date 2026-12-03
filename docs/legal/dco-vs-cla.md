@@ -1,5 +1,16 @@
-# DCO ou CLA et changement de licence
+# Pourquoi le projet utilise le DCO
 
-**Choix : DCO 1.1 et GPL-3.0-only.** Les contributeurs conservent leurs droits. Un CLA avec transfert ou licence élargie pourrait simplifier certains changements futurs, mais ajouterait des formalités et susciterait des réserves. Un passage ultérieur à LGPLv3 ou AGPLv3 ne découle **pas** automatiquement du DCO : obtenir l’autorisation des ayants droit concernés ou réécrire légalement les parties nécessaires.
+[English](dco-vs-cla.en.md)
 
-La GPLv3 n’impose généralement pas la publication de la source au seul motif qu’un programme est utilisé via un réseau. L’AGPLv3 ajoute une obligation spécifique (article 13) pour l’interaction distante avec un programme modifié. Si un serveur devient un produit en soi, évaluer l’AGPLv3 **avant** les contributions externes sur ce composant ; la section 13 de GPLv3 permet certaines combinaisons sous conditions. Sources : https://www.gnu.org/licenses/agpl-3.0.html et https://www.gnu.org/licenses/gpl-3.0.html .
+Le Developer Certificate of Origin (DCO) atteste le droit de proposer une contribution.
+Un Contributor License Agreement (CLA) est un accord distinct sur les droits de contribution.
+GNU APMG retient le DCO 1.1 et la licence GPL-3.0-only.
+
+Les contributeurs conservent leurs droits d’auteur.
+Le DCO ne donne pas au mainteneur une permission générale de changer la licence.
+Une nouvelle licence peut exiger l’accord des titulaires concernés ou une réécriture autorisée.
+Une signature cryptographique de commit ne remplace pas l’attestation DCO.
+
+Le [texte officiel DCO](https://developercertificate.org/) et la [licence intégrale](../../COPYING) font autorité.
+La [procédure de contribution](../../DCO.md) explique l’ajout de `Signed-off-by`.
+Toute future licence de composant serveur exige une décision distincte ; cette page ne la préjuge pas.

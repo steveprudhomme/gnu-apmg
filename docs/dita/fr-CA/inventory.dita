@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="inventory" xml:lang="fr-CA">
+  <title>Réaliser un premier inventaire</title>
+  <shortdesc>Créez une base privée sans modifier les photos.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Python et ExifTool sont prêts. Utilisez un petit dossier de copies et une sauvegarde indépendante.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Placez les copies dans C:\Photos\Pilote.</cmd>
+        <stepresult>Seules les photos choisies sont présentes.</stepresult>
+      </step>
+      <step>
+        <cmd>Créez C:\PhotoSemantique-Etat hors de Git.</cmd>
+        <stepresult>Les sorties sont séparées des photos.</stepresult>
+      </step>
+      <step>
+        <cmd>Relevez les empreintes initiales.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json' -Encoding utf8</codeblock>
+        </info>
+        <stepresult>avant.json contient les empreintes privées.</stepresult>
+      </step>
+      <step>
+        <cmd>Lancez le scan.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique scan 'C:\Photos\Pilote' --db 'C:\PhotoSemantique-Etat\inventaire.sqlite' --jsonl 'C:\PhotoSemantique-Etat\inventaire.jsonl' --exiftool 'C:\Outils\ExifTool\exiftool.exe'</codeblock>
+        </info>
+        <stepresult>La base et le manifeste sont créés ; un code 2 signale un résultat partiel.</stepresult>
+      </step>
+      <step>
+        <cmd>Consultez le bilan.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique report --db 'C:\PhotoSemantique-Etat\inventaire.sqlite'</codeblock>
+        </info>
+        <stepresult>Des nombres agrégés apparaissent, sans chemins privés.</stepresult>
+      </step>
+      <step>
+        <cmd>Relevez les empreintes finales.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json' -Encoding utf8</codeblock>
+        </info>
+        <stepresult>apres.json décrit le même ensemble stable de fichiers.</stepresult>
+      </step>
+      <step>
+        <cmd>Comparez les relevés.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Compare-Object (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json') (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json')</codeblock>
+        </info>
+        <stepresult>Aucune différence ne doit apparaître.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>SHA-256 est une empreinte du contenu. Les copies exactes partagent un contenu, sans être fusionnées physiquement.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

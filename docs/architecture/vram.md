@@ -1,14 +1,24 @@
-# Budget mémoire sur NVIDIA RTX 4070 12 Go
+# Mémoire de la carte graphique
 
-La VRAM est partagée avec Windows, le bureau, les contextes CUDA et les autres programmes. Les poids d'un modèle quantifié ne correspondent pas à l'empreinte mémoire totale : tenir compte du cache KV, des images, du contexte et des allocations de calcul.
+[English](vram.en.md)
 
-Stratégie pilote : analyse **séquentielle**, pas de parallélisme vision + OCR GPU. Modèle candidat Qwen3-VL 8B quantifié sous Ollama (`qwen3-vl:8b`, version/digest épinglés avant test). Préparer une variante 4B si mémoire ou temps excessif. Faire l'OCR sur CPU initialement si cela simplifie la coexistence.
+La VRAM est la mémoire de la carte graphique. Le poste pilote dispose d’une NVIDIA RTX 4070 de 12 Go.
+Windows, les autres applications et les calculs utilisent aussi cette mémoire.
+La taille du fichier de modèle ne correspond pas à toute la mémoire nécessaire.
 
-Mesurer pour chaque lot : VRAM avant/après, durée p50/p95 par photo, échecs OOM, consommation RAM et reprise sur interruption. Ne pas déclarer 8B « garanti » sur 12 Go sans mesure réelle ; même une taille de fichier de poids inférieure à 12 Go ne constitue pas une preuve.
+## Choix du pilote
 
-Ne lancer ni le moteur facial ni les calculs vectoriels pendant les phases 1/2. Garder des images de test redimensionnées de manière déterministe et conserver le lien vers l'original par son hash.
+La vision utilise Qwen3-VL 8B avec Ollama. L’OCR, la reconnaissance optique de caractères, utilise le processeur séparément.
+Le pilote évite de lancer vision et OCR sur la carte graphique en même temps.
+Une variante de modèle plus petite reste une piste à évaluer, sans remplacement silencieux du modèle choisi.
 
+## Mesure enregistrée
 
-## Mesure préliminaire du 15 novembre 2026
+Le pic total observé était de 8 693 MiB, avec un relevé chaque seconde.
+Le contexte était de 4 096 et le budget de génération de 2 048 tokens, des unités de texte du modèle.
+Deux essais privés acceptés ont duré 30,25 s et 16,43 s, chargement et déchargement inclus.
+Un troisième essai a été refusé pour réponse incomplète.
 
-Qwen3-VL 8B sous Ollama 0.40.13 : pic de mémoire GPU totale observé de 8 693 MiB (sondage à la seconde, autres usages inclus), contexte 4 096 et budget de génération 2 048. Les durées privées acceptées étaient 30,25 et 16,43 s ; un troisième essai a été refusé pour budget épuisé. Chargement/déchargement inclus (`keep_alive=0`). L’OCR est exécuté séparément sur CPU. Cette mesure ne garantit pas la mémoire de toutes les images, contextes ou modèles ; aucun p95 significatif sur si peu d’essais.
+Ces essais ne garantissent pas le fonctionnement de chaque image ou contexte sur 12 Go.
+Ils ne permettent pas de percentile fiable. Les futurs bilans doivent distinguer mémoire, durée et échecs.
+Consultez le [tutoriel Phase 2](../tutorial/phase-2.md).

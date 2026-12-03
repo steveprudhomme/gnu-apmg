@@ -1,7 +1,18 @@
-# Composant sémantique — état réel
+# Composant : Vocabulaires et concepts
 
-Implémentés : vocabulaires IPTC/Getty figés, consultation SKOS/JSON, rapprochement lexical limité des observations d'objets et revue humaine privée des concepts. Voir le [tutoriel de revue](../../docs/tutorial/revue-mots-cles.md).
+[English](README.en.md)
 
-Les décisions sont journalisées dans une base de revue distincte avec snapshot, acteur déclaré, révision et historique. Aucune acceptation automatique ni modification des analyses initiales.
+**État dans 0.3.0a3 :** Consultation des vocabulaires et revue lexicale implémentées. Le graphe de relations reste à développer.
 
-Non implémentés : graphe de relations RDF/OWL inter-images, PROV-O complet, inférences d'événements, migration des validations entre catalogues et export IPTC/XMP.
+| Élément | Référence |
+| --- | --- |
+| Code réel | `photosemantique/taxonomy.py`, `review.py` |
+| Entrée | Vocabulaires publics figés et observations privées pour la revue. |
+| Sortie | Candidats puis décisions explicites dans une base séparée. |
+
+Un concept est un sujet identifié dans un vocabulaire. Un mot commun ne prouve pas une équivalence entre deux concepts.
+
+JSONL contient un enregistrement JSON par ligne. Les résultats privés restent hors de Git.
+Les originaux restent inchangés.
+
+Consultez le [guide du traitement](../../docs/tutorial/revue-mots-cles.md), les [contrats réels](../../docs/architecture/contracts.md) et la [vue d’ensemble](../../docs/architecture/overview.md).

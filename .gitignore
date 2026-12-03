@@ -55,3 +55,10 @@ build/
 *.egg-info/
 .DS_Store
 Thumbs.db
+
+# LaTeX build intermediates; public manuals and .tex sources remain versioned.
+output/pdf/*.aux
+output/pdf/*.log
+output/pdf/*.out
+output/pdf/*.toc
+output/pdf/*.synctex.gz

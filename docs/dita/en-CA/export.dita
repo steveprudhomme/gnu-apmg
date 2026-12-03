@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="export" xml:lang="en-CA">
+  <title>Export XMP sidecars on copies</title>
+  <shortdesc>A plan precedes creation of copies and keyword files.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Phase 2 environment, reviewed session and matching photos available. Outputs must be new.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Prepare the plan.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\plan-xmp.json' -PlanOnly</codeblock>
+        </info>
+        <stepresult>The plan describes located contents and concepts; no copy is created.</stepresult>
+      </step>
+      <step>
+        <cmd>Inspect plan errors.</cmd>
+        <stepresult>Every required content is located by its SHA-256 fingerprint.</stepresult>
+      </step>
+      <step>
+        <cmd>Create the copy batch.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\export-xmp-001'</codeblock>
+        </info>
+        <stepresult>files, journal.json and backups when needed appear.</stepresult>
+      </step>
+      <step>
+        <cmd>Compare the summary with the plan.</cmd>
+        <stepresult>Exported concepts match decisions; originals remain unchanged.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Sidecars follow image.ext.xmp. Copies keep private embedded metadata. The visual digiKam trial remains open.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

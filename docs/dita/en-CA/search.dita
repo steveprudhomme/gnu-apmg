@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="search" xml:lang="en-CA">
+  <title>Search words in suggestions</title>
+  <shortdesc>The index retrieves text; it does not confirm accuracy.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Phase 2 environment, JSONL files and SQLite with FTS5 available. FTS5 is a text search engine.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Define existing analyses.</cmd>
+        <info>
+          <codeblock outputclass="powershell">$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')</codeblock>
+        </info>
+        <stepresult>The variable identifies files to index.</stepresult>
+      </step>
+      <step>
+        <cmd>Create a new private index.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action BuildSearch -ObservationFiles $analyses -Output 'D:\EtatPrive\index-001'</codeblock>
+        </info>
+        <stepresult>search.sqlite and sources.json are created.</stepresult>
+      </step>
+      <step>
+        <cmd>Search for planeur.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action Search -Index 'D:\EtatPrive\index-001' -Query 'planeur' -Kind object -Limit 20</codeblock>
+        </info>
+        <stepresult>Available matches keep suggested status and provenance.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Search covers suggested words without vectors or synonyms. Validated decisions and XMP are not indexed.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

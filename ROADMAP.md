@@ -28,13 +28,13 @@ OWNER : mainteneur, agent de documentation et agent intégrateur. / Maintainer, 
 
 | Étape / Step | Résultat vérifiable / Checkable result | État / Status |
 | --- | --- | --- |
-| L1 — inventorier / inventory | Pages et ressources classées / Pages and resources classified | En cours / In progress |
+| L1 — inventorier / inventory | Pages et ressources classées / Pages and resources classified | Fait / Done |
 | L2 — règles durables / lasting rules | Guide FR/EN et consignes AGENTS / FR/EN guide and AGENTS rules | Rédigé / Written |
-| L3 — révision déléguée / delegated review | README, guides, référence et gouvernance / READMEs, guides, reference and governance | En cours / In progress |
+| L3 — révision déléguée / delegated review | README, guides, référence et gouvernance / READMEs, guides, reference and governance | Révisé / Reviewed |
 | L4 — aide des outils / tool help | Aide, erreurs et formulaires bilingues / Bilingual help, errors and forms | Tests ciblés réussis / Targeted tests passed |
-| L5 — vérification / verification | Liens, paires de langues et limites consignés / Links, language pairs and limits recorded | En cours / In progress |
+| L5 — vérification / verification | Liens, paires de langues et limites consignés / Links, language pairs and limits recorded | Vérifié localement / Checked locally |
 | L6 — livraison / delivery | Tutoriel illustré FR/EN, version, commits et CI / Illustrated FR/EN tutorial, version, commits and CI | En cours / In progress |
-| L7 — DITA 1.3 | Cartes et sujets validés contre les DTD officielles / Maps and topics validated against official DTDs | Premier contrôle réussi sur 28 fichiers / Initial check passed on 28 files |
+| L7 — DITA 1.3 | Cartes et sujets validés contre les DTD officielles / Maps and topics validated against official DTDs | 28 fichiers validés ; faux sujet refusé / 28 validated files; invalid fixture rejected |
 
 FR : le plan L a été commité dans `ac2eece`, avant les changements. Le complément DITA a été commité dans `b9e4387`.
 EN: plan L was committed as `ac2eece` before changes. The DITA supplement was committed as `b9e4387`.
@@ -44,7 +44,8 @@ EN: plan L was committed as `ac2eece` before changes. The DITA supplement was co
 - Essai de lecture avec un débutant. / Beginner reading trial.
 - Navigation réelle au clavier. / Actual keyboard navigation.
 - Contraste et lecture sur écran étroit. / Contrast and narrow-screen reading.
-- Publication HTML ou PDF depuis DITA. / HTML or PDF publication from DITA.
+- Publication HTML depuis DITA. / HTML publication from DITA.
+- Certification PDF/UA ; les PDF LaTeX sont produits. / PDF/UA certification; LaTeX PDFs are produced.
 - Vérification formelle ISO avec le texte intégral. / Formal ISO verification with the full text.
 
 FR : aucune conformité intégrale WCAG, STE ou ISO n’est annoncée.
@@ -71,3 +72,18 @@ EN: maintainer request before development. Export DITA topics into French and En
 FR : nouvelle grille du mainteneur avant révision. Les deux README doivent présenter mission, périmètre, gratuité, GPLv3, exemple, prérequis, démarrage, statut et liens de participation. Le premier écran vise une compréhension en 30 secondes. Ce délai reste un objectif tant qu’aucun lecteur n’a été chronométré.
 
 EN: maintainer checklist before revision. Both READMEs must present mission, scope, no-cost use, GPLv3, an example, requirements, quick start, status and contribution links. The first screen targets understanding within 30 seconds. This remains a target until a reader trial is timed.
+
+
+## Bilan local L — 0.3.0a3 / Local delivery record
+
+FR : deux agents documentaires ont révisé les pages et les README. Le contrôle couvre 126 fichiers Markdown, avec 57 paires de commandes concordantes. Aucun lien local cassé ni phrase longue signalée par le contrôleur. Les exceptions préservent les licences, archives et données officielles. Les 28 fichiers DITA sont valides contre les DTD OASIS 1.3 ; les commandes concordent dans 13 paires de sujets. Un faux sujet invalide est bien refusé.
+
+EN: two documentation agents revised pages and READMEs. Checks cover 126 Markdown files and 57 matching command pairs. No broken local link or long-sentence candidate is reported. Exceptions preserve licences, archives and official data. All 28 DITA files pass OASIS 1.3 DTD validation; commands match in 13 topic pairs. An invalid synthetic topic is correctly refused.
+
+FR : PDF français de 16 pages et anglais de 15 pages, compilés depuis LaTeX avec XeLaTeX existant. Chaque page rendue a été inspectée. Les 22 blocs de commandes de chaque langue sont présents. Sources et PDF sont liés par un manifeste d’empreintes. Aucun débordement ni caractère manquant n’est signalé dans les journaux finaux. Les PDF ne sont pas certifiés PDF/UA.
+
+EN: French PDF, 16 pages; English PDF, 15 pages; compiled from LaTeX with existing XeLaTeX. Every rendered page was inspected. All 22 command blocks per language are present. A hash manifest connects sources and PDFs. Final logs report no overflow or missing glyph. The PDFs are not PDF/UA-certified.
+
+FR : 84 tests locaux, 82 réussis et 2 ignorés pour permissions de liens symboliques. Revue DOM bilingue testée sur données fictives. Navigateur graphique bloqué par un profil déjà utilisé ; clavier, contraste complet, écran étroit et essai débutant restent ouverts. Aucun contenu privé ajouté. Publication et CI finales à confirmer.
+
+EN: 84 local tests, 82 passed and 2 skipped for symbolic-link permissions. Bilingual review DOM tested with synthetic data. Browser blocked by an already-used profile; keyboard, full contrast, narrow-screen and beginner trials remain open. No private content added. Final publication and CI still to confirm.

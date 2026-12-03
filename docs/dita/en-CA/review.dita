@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="review" xml:lang="en-CA">
+  <title>Review and save keywords</title>
+  <shortdesc>Keep human decisions separate from suggestions.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Phase 2 environment and private analyses available. Paths are fictional.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Create a private session.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open</codeblock>
+        </info>
+        <stepresult>review.sqlite and review.html are created; the page opens.</stepresult>
+      </step>
+      <step>
+        <cmd>Examine each object preview.</cmd>
+        <stepresult>You can compare the suggestion with the photo.</stepresult>
+      </step>
+      <step>
+        <cmd>Read candidate concept definitions.</cmd>
+        <stepresult>The selected meaning is justified; planeur can match Getty 300211102, gliders (aircraft).</stepresult>
+      </step>
+      <step>
+        <cmd>Choose relevant concepts.</cmd>
+        <stepresult>Only intended choices are selected.</stepresult>
+      </step>
+      <step>
+        <cmd>Choose “Valider ces mots-clés / Confirm these keywords” or “Rejeter la proposition / Reject the suggestion”.</cmd>
+        <stepresult>A pending decision appears.</stepresult>
+      </step>
+      <step>
+        <cmd>Choose “Exporter mes décisions / Export my decisions”.</cmd>
+        <stepresult>A draft JSON file is downloaded.</stepresult>
+      </step>
+      <step>
+        <cmd>Import the downloaded file.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -DecisionsFile 'C:\Telechargements\gnu-apmg-decisions-EXEMPLE-r0.json' -Actor 'moi'</codeblock>
+        </info>
+        <stepresult>A new revision contains decisions. The download path must match the actual file.</stepresult>
+      </step>
+      <step>
+        <cmd>Close the old tab.</cmd>
+        <stepresult>The outdated page is no longer used.</stepresult>
+      </step>
+      <step>
+        <cmd>Reopen review.html.</cmd>
+        <stepresult>The new revision is visible.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Clicks alone do not change the database. The actor is declared without authentication.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

@@ -1,88 +1,108 @@
-# Essai digiKam sur deux copies HEIC
+# Tester digiKam dans un laboratoire privé
 
-## 1. Préparation réalisée avant l'essai
+[English](digikam-lab.en.md)
 
-Le commit `ed8a94f` a inscrit les sous-étapes D1–D6 avant développement. Aucun défaut de l'export n'a encore été observé dans digiKam ; aucun changement de convention XMP n'est donc appliqué.
+Le laboratoire est un dossier d’essai contenant de nouvelles copies HEIC et leurs compagnons XMP.
+Un compagnon XMP stocke les métadonnées à côté de l’image.
+L’affichage et l’aller-retour digiKam restent à réaliser. Une comparaison initiale a seulement vérifié les copies.
 
-![Laboratoire isolé et preuves distinctes](../images/digikam-lab.svg)
+Prérequis : [export XMP disponible](export-xmp.md), environnement Phase 2 et digiKam installé séparément.
+La préparation enregistrée utilise digiKam 9.1.0 Qt6 Windows 64 bits, hors du dépôt.
+Son empreinte a été comparée à celle de KDE ; sa signature détachée n’a pas été vérifiée cryptographiquement.
+Les chemins ci-dessous sont fictifs. Exécutez les commandes depuis la racine avec PowerShell.
 
-Cette illustration est un schéma du protocole, sans photographie privée. Ce n'est pas une capture de digiKam et elle ne prouve pas un essai visuel.
+![Le lot de référence reste séparé du laboratoire, de sa base et de sa configuration.](../images/digikam-lab.svg)
 
-Sur le poste de préparation, digiKam n'a pas été trouvé dans le PATH, les emplacements usuels et les clés de désinstallation consultées. La version portable **9.1.0 Qt6 Windows 64 bits** a été téléchargée depuis KDE, puis extraite après refus des chemins sortants et des liens dans l'archive. SHA-256 :
+## Préparer un nouvel essai
 
-```text
-8177b2b47f753e9b1a4fa87641bc65fda4c2e797eb439c6cca2a3d9bf71b1276
-```
+1. Fermez digiKam.
 
-Cette empreinte correspond à la [liste publiée par KDE](https://download.kde.org/stable/digikam/9.1.0/digiKam-9.1.0-Qt6-Win64.tar.xz.mirrorlist). La signature détachée a été téléchargée mais **pas vérifiée cryptographiquement**. Le programme et son archive restent hors dépôt ; aucune redistribution du logiciel tiers dans GNU APMG.
+   Résultat attendu : aucune instance ne peut réutiliser une autre collection.
 
-Les options `--config` et `--database-directory` ont été confirmées dans le [code source officiel 9.1.0](https://invent.kde.org/graphics/digikam/-/blob/v9.1.0/core/app/main/main.cpp). Le fichier de configuration doit déjà exister et être accessible en lecture/écriture ; le script le crée vide pendant la préparation. L'appel `--help` n'a fourni aucune sortie console exploitable sous Windows ; il ne constitue pas une validation de l'interface.
+2. Préparez le laboratoire.
 
-## 2. Laboratoire privé
+   ```powershell
+   & .\scripts\Invoke-DigiKamLab.ps1 -Action Prepare -ReferenceExport 'D:\EtatPrive\export-xmp-001' -LabDirectory 'D:\EtatPrive\digikam-001'
+   ```
 
-Les chemins par défaut sont calculés à partir du dépôt :
+   Résultat attendu : `collection`, `config`, `database`, `baseline.json` et `observations.json` sont disponibles.
 
-```text
-<espace de travail>/etat-prive/
-  export-xmp-20261115/           référence : ne pas ouvrir dans digiKam
-  digikam-lab-20261115/
-    collection/                 deux NOUVELLES copies HEIC + leurs XMP
-    config/digikamrc             configuration principale dédiée
-    database/                   base SQLite dédiée à confirmer dans l'assistant
-    baseline.json               empreintes et propriétés XML initiales
-    observations.json           résultats visuels à renseigner
-    comparison.json             vérification automatique après essai
-```
+3. Ouvrez ce laboratoire avec votre exécutable local.
 
-La préparation refuse un laboratoire existant, un chemin dans Git et des paires image/XMP incomplètes. Elle ne relance aucun modèle et n'écrit ni la session de décisions ni le lot de référence. Chaque copie est vérifiée par SHA-256. Les paramètres `-LabDirectory`, `-ReferenceExport` et `-DigiKam` permettent d'adapter les chemins.
+   ```powershell
+   & .\scripts\Invoke-DigiKamLab.ps1 -Action Open -LabDirectory 'D:\EtatPrive\digikam-001' -DigiKam 'C:\Outils\digiKam\digikam.exe'
+   ```
 
-**Les copies contiennent toujours les métadonnées intégrées des images. Tous ces fichiers restent privés.** Les options de lancement séparent la configuration principale et la base, mais ne garantissent pas que tous les caches, réglages système ou ressources auxiliaires de digiKam soient confinés au laboratoire. Le répertoire « portable » seul n'isole pas une photothèque.
+   Résultat attendu : le lanceur indique les chemins de collection et de base dédiés.
 
-La préparation a déjà été exécutée pour le laboratoire par défaut. Pour un nouvel essai indépendant, choisir un nouveau dossier :
+Le dossier doit être nouveau, hors Git et du lot de référence.
+Les copies gardent leurs métadonnées privées.
+Une base et une configuration dédiées n’isolent pas nécessairement tous les caches de digiKam.
 
-```powershell
-& .\scripts\Invoke-DigiKamLab.ps1 -Action Prepare -LabDirectory 'D:\EtatPrive\digikam-autre-essai'
-```
+## Vérifier la lecture
 
-## 3. Lancer et vérifier la lecture
+1. Choisissez uniquement `D:\EtatPrive\digikam-001\collection` dans l’assistant.
 
-Depuis PowerShell à la racine du dépôt :
+   Résultat attendu : aucune photothèque personnelle n’est ajoutée.
 
-```powershell
-& .\scripts\Invoke-DigiKamLab.ps1 -Action Open
-```
+2. Choisissez SQLite dans `D:\EtatPrive\digikam-001\database`.
 
-Le lanceur refuse de démarrer si digiKam est déjà ouvert, pour éviter de réutiliser une autre instance. Il affiche les deux chemins à choisir. Dans l'assistant initial :
+   Résultat attendu : le chemin correspond à celui du lanceur.
 
-1. Choisir **uniquement** le dossier `digikam-lab-20261115\collection` comme collection locale. Ne pas sélectionner le dossier parent ni une photothèque personnelle.
-2. Confirmer une base **SQLite** dans `digikam-lab-20261115\database`. Si les chemins affichés diffèrent, arrêter avant de poursuivre.
-3. Ignorer les téléchargements facultatifs de modèles et ne pas lancer de reconnaissance faciale, recherche d'identités ou géocodage.
-4. Dans les réglages des métadonnées, activer la lecture des compagnons XMP. Garder la convention **image.ext.xmp**, sans l'option de noms compatibles avec les logiciels commerciaux (`image.xmp`). Consulter le [manuel des réglages](https://docs.digikam.org/en/setup_application/metadata_settings.html) ; le libellé dépend de la langue de l'application.
-5. Vérifier les deux aperçus HEIC puis les étiquettes et leurs arborescences. Les quantités attendues sont quatre concepts sur une photo et trois sur l'autre ; des nœuds parents supplémentaires peuvent apparaître. Un affichage correct des mots-clés plats ne prouve pas la conservation des hiérarchies ou des URI.
-6. Renseigner localement `observations.json` : remplacer `not_tested` par `pass`, `fail` ou `not_visible` pour chaque point observé. Noter la version affichée et les anomalies dans `notes`. L'absence d'un panneau affichant AboutCvTerm n'est pas la preuve de la perte des URI.
+3. Activez la lecture des compagnons avec la convention `image.ext.xmp`.
 
-Si les mots-clés ne sont pas chargés lors du premier scan, utiliser une relecture fichier → base, limitée à cette collection. Ne pas écrire de métadonnées pour tenter de corriger une lecture manquante.
+   Résultat attendu : le réglage conserve l’extension de l’image dans le nom du compagnon.
 
-## 4. Aller-retour limité aux compagnons
+4. Examinez les aperçus et les étiquettes.
 
-Après vérification de la lecture :
+   Résultat attendu : les concepts du plan sont visibles ; le lot enregistré attend 4 concepts et 3 concepts.
 
-1. Régler l'écriture des métadonnées **uniquement dans les compagnons XMP**. Éviter le mode écriture dans l'image et le mode combiné. Désactiver la synchronisation différée pour cet essai ; ne pas modifier les étiquettes validées.
-2. Utiliser la [synchronisation de maintenance](https://docs.digikam.org/en/maintenance_tools/maintenance_metadata.html), sens base → fichiers, limitée à la collection des deux copies. Contrôler le périmètre et les options avant de lancer l'action.
-3. Attendre la fin, fermer digiKam, puis lancer :
+5. Consignez chaque observation dans `observations.json`.
 
-```powershell
-& .\scripts\Invoke-DigiKamLab.ps1 -Action Compare
-```
+   Résultat attendu : `pass`, `fail` ou `not_visible` remplace `not_tested` pour les points examinés.
 
-Le rapport `comparison.json` distingue : intégrité de l'export de référence, octets des images du laboratoire, modification des octets XMP, propriétés XML antérieures modifiées/manquantes et propriétés ajoutées. Il ignore les différences de préfixes XML et d'ordre dans les listes RDF Bag/Alt. Il conserve l'ordre des séquences. Il ne constitue pas un moteur complet d'équivalence RDF : un changement de représentation peut nécessiter une inspection humaine. Les valeurs détaillées restent dans les fichiers privés.
+Les libellés des réglages dépendent de la langue de digiKam.
+L’absence d’un panneau montrant les identifiants ne prouve pas leur perte.
+N’activez ni géocodage ni reconnaissance faciale pour cet essai.
 
-Une comparaison entièrement inchangée **avant** ouverture de digiKam prouve seulement la fidélité des copies. Même après l'essai, des XMP inchangés ne prouvent pas qu'une écriture a été exécutée. Le rapport ne déduit jamais un succès GUI. Un fichier manquant ou XML non pris en charge provoque un refus explicite ; un ancien rapport n'est alors pas un résultat de la nouvelle tentative.
+## Vérifier l’aller-retour
 
-Ne pas appliquer le script d'annulation XMP à ce laboratoire : son journal appartient au lot de référence. Pour recommencer, préparer un autre laboratoire neuf ; conserver celui-ci pour diagnostic si l'aller-retour perd des propriétés.
+1. Réglez l’écriture uniquement dans les compagnons XMP.
 
-## 5. Résultats vérifiés et travail restant
+   Résultat attendu : aucune écriture intégrée dans les images n’est sélectionnée.
 
-Au 15 novembre 2026 : deux nouvelles copies HEIC et deux XMP préparés ; comparaison initiale sans changement des sources, des copies ou des propriétés XMP. Tests synthétiques du laboratoire réussis, y compris détection de perte, image modifiée, référence modifiée, XML interdit et chemins refusés. Les fichiers HEIC synthétiques de ces tests sont des octets fictifs : ils ne testent pas le décodeur digiKam.
+2. Désactivez la synchronisation différée.
 
-**L'affichage HEIC, l'association XMP et l'aller-retour dans digiKam restent à exécuter et à observer.** Le contrôle Windows automatique n'a pas pu démarrer (échec d'initialisation de ses fichiers internes). Aucune capture d'écran réelle ou réussite visuelle n'est revendiquée. Après votre essai, les observations et la comparaison serviront à décider d'une éventuelle correction avec test de régression.
+   Résultat attendu : l’écriture de l’essai peut être observée directement.
+
+3. Lancez la synchronisation base vers fichiers uniquement sur cette collection.
+
+   Résultat attendu : les deux copies du laboratoire sont les seules images ciblées.
+
+4. Fermez digiKam après la fin du traitement.
+
+   Résultat attendu : aucun traitement n’est encore actif pendant la comparaison.
+
+5. Comparez les fichiers.
+
+   ```powershell
+   & .\scripts\Invoke-DigiKamLab.ps1 -Action Compare -LabDirectory 'D:\EtatPrive\digikam-001'
+   ```
+
+   Résultat attendu : `comparison.json` distingue référence, images, octets XMP et propriétés XML.
+
+La comparaison ne prouve pas une écriture si les fichiers sont restés inchangés.
+Elle ignore certains changements d’ordre et de préfixes XML ; elle ne calcule pas toute équivalence possible.
+Un ancien rapport ne vaut pas résultat pour une nouvelle tentative refusée.
+
+## Dépanner
+
+| Symptôme | Action | Résultat à vérifier |
+| --- | --- | --- |
+| Autre instance détectée | Fermez l’instance existante. | Le lanceur accepte le démarrage dédié. |
+| Étiquettes absentes | Vérifiez la lecture des compagnons sur la collection d’essai. | Les réglages utilisent `image.ext.xmp`. |
+| Propriétés perdues | Conservez le laboratoire pour diagnostic. | Le rapport permet une comparaison précise. |
+| Nouvel essai nécessaire | Préparez un autre dossier neuf. | La référence reste intacte. |
+
+N’appliquez pas l’annulation de l’export au laboratoire : son journal appartient au lot de référence.
+Consultez les [réglages officiels de métadonnées digiKam](https://docs.digikam.org/en/setup_application/metadata_settings.html).

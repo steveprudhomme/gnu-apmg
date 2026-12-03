@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="installation" xml:lang="en-CA">
+  <title>Prepare a first installation</title>
+  <shortdesc>Prepare Python and ExifTool before inventory.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Windows 11, PowerShell and project sources available. Paths are fictional.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open PowerShell at the project root.</cmd>
+        <stepresult>README.md and pyproject.toml are in the current folder.</stepresult>
+      </step>
+      <step>
+        <cmd>Check Python.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py --version</codeblock>
+        </info>
+        <stepresult>The version is 3.12 or later.</stepresult>
+      </step>
+      <step>
+        <cmd>Check GNU APMG.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique --version</codeblock>
+        </info>
+        <stepresult>The command displays GNU APMG 0.3.0a3.</stepresult>
+      </step>
+      <step>
+        <cmd>Install ExifTool from its official site, exiftool.org.</cmd>
+        <stepresult>The executable and its exiftool_files folder remain together.</stepresult>
+      </step>
+      <step>
+        <cmd>Check your local executable.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; 'C:\Outils\ExifTool\exiftool.exe' -ver</codeblock>
+        </info>
+        <stepresult>A version number appears; the recorded pilot used 13.63.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>The core is ready for inventory. No model installation is needed for this step.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="https://exiftool.org/" scope="external" format="html">
+      <linktext>Official ExifTool site and installation instructions</linktext>
+    </link>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

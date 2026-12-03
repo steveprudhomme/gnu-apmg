@@ -1,5 +1,11 @@
 # Changements / Changes
 
+## 0.3.0a3 — 2026-12-03
+
+**FR.** Documentation active révisée par des agents documentaires. README à présentation graduée, guides bilingues et règles de langage clair. Manuel OASIS DITA 1.3 : deux cartes et 26 sujets validés. PDF français et anglais produits depuis LaTeX. Aide, messages et formulaires bilingues. Contrôles de liens, de traductions, de sources et tests ajoutés. Archives et textes officiels préservés avec explications. Les essais débutants et la conformité complète restent ouverts.
+
+**EN.** Active documentation revised by documentation agents. Scaled-presentation READMEs, bilingual guides and plain-language rules. OASIS DITA 1.3 manual: two maps and 26 validated topics. French and English PDFs produced from LaTeX. Bilingual help, messages and forms. Added link, translation, source and regression checks. Archives and official text preserved with explanations. Beginner trials and full conformity remain open.
+
 ## 0.3.0a2 — 2026-12-03
 
 **FR.** Page locale d’annotation bilingue avec aperçus privés facultatifs, champs non préremplis, distinction non annoté/absence vérifiée et téléchargement volontaire des références. Texte non fiable affiché sans interprétation HTML, politique de contenu sans connexion distante. Tests de génération Python et interactions synthétiques en DOM simulé ; aucune inspection visuelle réelle revendiquée.

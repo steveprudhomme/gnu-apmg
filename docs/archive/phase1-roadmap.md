@@ -1,3 +1,7 @@
+> **Archive historique — ne pas utiliser comme procédure actuelle.**
+> Le texte source ci-dessous est conservé intégralement, avec ses affirmations de l’époque.
+> [English historical companion](phase1-roadmap.en.md) · [Guide actuel](../../README.md) · [Exception documentée](../redaction/exceptions.md).
+
 # Feuille de route — objectifs vérifiables
 
 | OBJECTIVE | GOAL | SUCCESS CRITERIA | IMPLEMENTATION PLAN | OWNER |

@@ -1,37 +1,35 @@
-# Inventaire préliminaire des licences (à refaire à chaque verrouillage de version)
+# Licences : sources et limites
 
-| Élément | Licence observée à la source officielle | Compatibilité / portée | Réserve |
-|---|---|---|---|
-| Code de ce projet | GPL-3.0-only | Licence choisie | Copyright des contributeurs |
-| Python 3 récent | PSF License v2 | GPL-compatible (Python moderne) | Vérifier composants embarqués |
-| Qwen/Qwen3-VL-8B-Instruct **officiel** | Apache-2.0 | GPLv3 compatible pour le code/modèle sous cette licence | Modèle quantifié exact, distribution et adaptateurs à auditer ; ne pas confondre avec variantes tierces |
-| PaddleOCR | Apache-2.0 | GPLv3 compatible | Versions des poids, PaddlePaddle et transitives à vérifier individuellement |
-| ExifTool (Phil Harvey) | Au choix, conditions de licence de Perl (Artistic ou GPL) | Utilisation comme outil CLI indépendant privilégiée | Vérifier les conditions précises si redistribution/embarquement |
-| SQLite bibliothèque de base | Domaine public | Pas de restriction de licence à cet égard | Extensions tierces à auditer séparément |
-| Données OpenStreetMap | ODbL 1.0 (base de données, **pas** licence logicielle) | Usage local possible avec obligations adaptées | Attribution et partage éventuel d'une base dérivée ; ne pas assimiler à « GPL compatible » |
-| Nominatim code | Composants sous licences différentes : API/DB Python GPLv3+, configuration Lua Apache-2.0, autres fichiers GPLv2 selon dépôt | Service local à intégrer comme outil séparé | Audit par composant et tarball au moment du choix |
-| Ollama | MIT pour le logiciel (modèles séparés) | Habituellement compatible GPLv3 | Poids et distributions distincts |
+[English](licenses.en.md)
 
-Références officielles :
-- https://www.gnu.org/licenses/gpl-3.0.html
-- https://www.gnu.org/licenses/license-list.html#apache2
-- https://docs.python.org/3/license.html
-- https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
-- https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE
-- https://exiftool.org/
-- https://github.com/exiftool/exiftool/blob/master/README
-- https://www.sqlite.org/copyright.html
-- https://www.openstreetmap.org/copyright
-- https://github.com/osm-search/Nominatim
-- https://operations.osmfoundation.org/policies/nominatim/
+Le [texte intégral GPL-3.0-only](../../COPYING) définit la licence du code original.
+Cette page est un inventaire de travail, pas un avis juridique ni une licence de remplacement.
+Les textes de licence et les notices des sources restent inchangés.
 
-## Audit automatisable — limites juridiques
+| Élément étudié | Licence indiquée par les sources du projet | Revue nécessaire avant redistribution |
+| --- | --- | --- |
+| Code GNU APMG | GPL-3.0-only | Auteurs et source correspondante |
+| Python | PSF License v2 | Composants réellement inclus |
+| Ollama | MIT pour le logiciel | Modèles et distribution séparément |
+| Qwen3-VL-8B-Instruct officiel | Apache-2.0 | Révision et modèle quantifié exacts |
+| PaddleOCR | Apache-2.0 | Poids, PaddlePaddle et dépendances |
+| ExifTool | Conditions de Perl, Artistic ou GPL | Paquet exact si inclus |
+| SQLite de base | Domaine public | Extensions éventuelles |
+| Données IPTC | CC BY 4.0 | Attribution et transformations |
+| Données Getty | ODC-By 1.0 | Attribution et sélection |
+| Données OpenStreetMap, futures | ODbL 1.0 | Obligations des données, distinctes du code |
+| Nominatim, futur | Licences variables selon composants | Version et fichiers exacts |
 
-`REUSE`/SPDX vérifie nos notices de copyright ; `pip-licenses`, ScanCode Toolkit/ORT et CycloneDX peuvent aider à inventorier licences et composants. Un script génère `NOTICE` depuis `third_party/manifest.json` **pour le socle de conception seulement**. En release, remplacer ce manifeste statique par un SBOM CycloneDX généré depuis dépendances verrouillées, modèles (repo, révision, poids/digest) et binaires tiers.
+Ces indications ne valident pas un ensemble distribué.
+Les binaires et modèles ne sont pas distribués ici ; les vocabulaires publics le sont.
+Leurs [attributions et provenance](../../third_party/vocabularies/README.md) précisent les transformations.
 
-Fail closed : licence `UNKNOWN`, famille de copyleft incompatible, poids sans preuve de provenance, texte de licence non livré ou obligation non satisfaite **bloquent la release** jusqu'à revue humaine. Aucun outil ne peut garantir seul une compatibilité juridique complète. Ajouter les licences tierces, notices et sources correspondantes quand elles sont redistribuées, et distinguer outils non embarqués des binaires inclus.
+## Avant une publication
 
+Une nomenclature logicielle (SBOM) liste les composants réellement distribués.
+Le manifeste actuel de conception ne remplace pas cette liste.
+Une licence inconnue, une provenance absente ou une obligation non satisfaite bloque la publication jusqu’à revue.
+Les outils automatiques aident l’inventaire ; ils ne prouvent pas seuls une compatibilité juridique complète.
 
-## Données de vocabulaire redistribuées
-
-Les snapshots et dérivés IPTC Media Topics sont sous CC BY 4.0 ; les extraits Getty AAT sous ODC-By 1.0. Ces données publiques sont réellement incluses dans le dépôt et gardent leur licence propre, distincte de la GPL du code. Attribution, sources, modifications et empreintes : `third_party/vocabularies/README.md` et `provenance.json`. Les logiciels tiers restent installés séparément ; cette inclusion de données n’est pas une redistribution de leurs binaires.
+Consultez la [génération de NOTICE](notice-generation.md), le [choix DCO](dco-vs-cla.md) et les [contrôles de publication](../release-checklist.md).
+Sources officielles : [licence Python](https://docs.python.org/3/license.html), [licence PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE), [modèle Qwen officiel](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct), [conditions SQLite](https://www.sqlite.org/copyright.html).

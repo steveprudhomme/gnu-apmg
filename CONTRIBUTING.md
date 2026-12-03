@@ -1,23 +1,70 @@
 # Contribuer à GNU APMG
 
-Bienvenue aux contributions en **développement**, **documentation**, **traduction FR/EN** et **tests**. Communauté bienveillante, bénévolat durable, vie privée respectée.
+[English](CONTRIBUTING.en.md)
 
-## En cinq gestes : Goal / Produce / Submit / Wait / Repeat
+Vous pouvez améliorer le code, les tests, les guides ou les traductions.
+Une Pull Request (PR) est une proposition de modification à relire avant intégration.
 
-1. **Goal** : trouver une tâche étiquetée `good first issue` ou `bite-size`, décrire le résultat attendu et vérifier s'il existe déjà une discussion.
-2. **Produce** : préparer une petite modification locale accompagnée d'un test ou d'une justification ; ne jamais introduire de vraies photos, visages, EXIF GPS, secrets ou modèles propriétaires.
-3. **Submit** : ouvrir une Pull Request vers `main` avec objectif, modifications, tests et impact sur les données personnelles ; signer les commits ou ajouter le `Signed-off-by` DCO.
-4. **Wait** : laisser le temps aux mainteneurs bénévoles de faire la revue ; suivre le retour de la CI et répondre courtoisement.
-5. **Repeat** : corriger ou poursuivre sur une autre petite contribution, sans pression.
+## Préparer une contribution
 
-**Idées de petites tâches** : test sur chemins Unicode et longues arborescences Windows ; documentation des erreurs EXIF ; traduction des étiquettes SKOS ; validation d'un exemple purement synthétique ; revue du schéma `observation`.
+1. Choisissez une tâche dans les [demandes du projet](https://github.com/steveprudhomme/gnu-apmg/issues).
 
-## Stratégie de contribution et droit d'auteur
+   Résultat attendu : un besoin précis, sans doublon connu.
 
-Nous retenons le **Developer Certificate of Origin (DCO 1.1)** plutôt qu'un CLA. La signature de contribution atteste notamment que son auteur a le droit de soumettre le travail sous la licence du projet : `git commit -s`. Le DCO ne transfère pas le copyright, et ne donne **pas** à lui seul la faculté de passer plus tard sous une licence différente. Un changement de licence global peut exiger l'accord de tous les ayants droit ou une réécriture licite.
+2. Décrivez le résultat attendu dans cette demande.
 
-Pas de contribution dérivée de code ou de poids de modèles dont la licence est inconnue. Inclure les notices et la provenance de tout matériau tiers. Si un contributeur souhaite rester anonyme publiquement, utiliser une identité de contribution autorisée et demander conseil avant de partager des données personnelles.
+   Résultat attendu : le périmètre est compréhensible avant le travail.
 
-## Revue et entrée sur `main`
+3. Préparez une modification limitée sur une branche de travail.
 
-Tous les changements non triviaux passent par PR. Les mainteneurs vérifient tests, licences, confidentialité et documentation. La CI est une condition nécessaire mais non suffisante ; aucune fusion automatique sur la seule base d'un statut vert.
+   Résultat attendu : les différences sont faciles à relire.
+
+4. Vérifiez la modification avec des données fictives.
+
+   Résultat attendu : les contrôles utiles passent, ou leurs limites sont expliquées.
+
+5. Ajoutez l’attestation DCO à chaque commit de contribution.
+
+   Résultat attendu : la ligne `Signed-off-by` correspond à une identité que vous acceptez de publier.
+
+6. Ouvrez une PR vers `main`.
+
+   Résultat attendu : objectif, changements, contrôles et effets sur les données privées sont décrits.
+
+7. Répondez aux commentaires de revue.
+
+   Résultat attendu : les points ouverts ont une réponse, sans pression sur les bénévoles.
+
+Le Developer Certificate of Origin (DCO) atteste votre droit de proposer la contribution.
+Consultez la [procédure DCO](DCO.md) avant `git commit -s`.
+Une signature cryptographique ne remplace pas cette attestation.
+
+## Vérifier le projet
+
+Depuis la racine, utilisez les commandes existantes :
+
+```powershell
+py -m unittest discover -s tests -p 'test_*.py'
+py scripts/check_repository.py
+py scripts/generate_notice.py --check
+py scripts/build_taxonomy.py --check
+```
+
+Les tests utilisent des données fictives. ExifTool réel et certaines dépendances optionnelles peuvent être absents.
+Signalez les tests ignorés ; un contrôle réussi ne prouve pas la qualité sur les photos privées.
+
+## Rédiger et traduire
+
+Les versions française et anglaise changent ensemble.
+Gardez les mêmes commandes, chemins fictifs, unités et résultats dans les deux langues.
+Les [règles de rédaction](docs/redaction/README.md) précisent les cibles de langage clair.
+Les [exceptions](docs/redaction/exceptions.md) protègent licences, archives et libellés officiels.
+Une étape numérotée contient une action et un résultat vérifiable.
+
+## Protéger les droits et les données
+
+Les photos, coordonnées, identités, secrets, modèles binaires et sorties privées restent hors de Git.
+Les ajouts tiers exigent une source, une licence connue et leurs notices.
+Le DCO ne transfère pas les droits d’auteur et n’autorise pas un changement unilatéral de licence.
+Les mainteneurs relisent les tests, licences, données et guides avant intégration.
+Les contrôles automatiques ne remplacent pas cette revue.

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="options" xml:lang="en-CA">
+  <title>Options and result reference</title>
+  <shortdesc>Machine identifiers and values remain identical in both languages.</shortdesc>
+  <refbody>
+    <section>
+      <title>Commands and parameters</title>
+      <p>Run commands from the root in PowerShell. Replace symbolic parameters.</p>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Meaning</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>scan SOURCE --db DB</codeph>
+          </stentry>
+          <stentry>Inventories files; required database outside photos and Git.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--exiftool EXE</codeph>
+          </stentry>
+          <stentry>Selects the local ExifTool executable.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--no-exif</codeph>
+          </stentry>
+          <stentry>Deliberately skips metadata; does not validate ExifTool.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--jsonl MANIFEST</codeph>
+          </stentry>
+          <stentry>Writes a private manifest, one JSON record per line.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>report --db DB</codeph>
+          </stentry>
+          <stentry>Displays aggregate counts without private paths.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--version</codeph>
+          </stentry>
+          <stentry>Displays GNU APMG 0.3.0a3.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>Invoke-Phase2.ps1 -SourceFile -OutputDirectory</codeph>
+          </stentry>
+          <stentry>Requires a source and a new output folder.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Vision -Ocr</codeph>
+          </stentry>
+          <stentry>Adds vision and text recognition; without these options, preparation only.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Model</codeph>
+          </stentry>
+          <stentry>Vision model; default qwen3-vl:8b, installed locally.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DetectionModel -RecognitionModel</codeph>
+          </stentry>
+          <stentry>Local OCR model folders; defaults use the PaddleX cache.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>New-KeywordReview.ps1 -Observations -SessionDirectory</codeph>
+          </stentry>
+          <stentry>Reads JSONL and creates a fresh private session.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PreparedDirectory -Open</codeph>
+          </stentry>
+          <stentry>Adds checked previews and opens the review page.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>Import-KeywordDecisions.ps1 -DecisionsFile -Actor</codeph>
+          </stentry>
+          <stentry>Imports the draft; declared actor without authentication.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>Export-ValidatedKeywords.ps1 -SessionDirectory -ImagesDirectory -Output</codeph>
+          </stentry>
+          <stentry>Exports accepted or corrected concepts on copies.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PlanOnly</codeph>
+          </stentry>
+          <stentry>Produces only the plan, without copies or XMP.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>Undo-KeywordExport.ps1 -ExportDirectory</codeph>
+          </stentry>
+          <stentry>Rolls back batch sidecars; keeps photo copies.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>Invoke-AnalysisTools.ps1 -Action</codeph>
+          </stentry>
+          <stentry>PrepareEvaluation, EvaluationPage, Score, BuildSearch or Search.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-ObservationFiles -Output</codeph>
+          </stentry>
+          <stentry>JSONL inputs; new private output outside sources.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-References</codeph>
+          </stentry>
+          <stentry>References required for Score and EvaluationPage.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PreparedDirectories</codeph>
+          </stentry>
+          <stentry>Optional page previews; 25 Mo limit.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Index -Query</codeph>
+          </stentry>
+          <stentry>Index and text required for Search.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Kind</codeph>
+          </stentry>
+          <stentry>Optional filter: object, description or text.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Limit</codeph>
+          </stentry>
+          <stentry>20 results by default; maximum 100.</stentry>
+        </strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>Interpret values</title>
+      <simpletable>
+        <sthead>
+          <stentry>Value</stentry>
+          <stentry>Meaning</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>null</codeph>
+          </stentry>
+          <stentry>Unannotated or undefined result; not zero accuracy.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>[] / ""</codeph>
+          </stentry>
+          <stentry>Verified absence of objects or text after review.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>precision / recall / F1</codeph>
+          </stentry>
+          <stentry>Object-label measurements from totals; no automatic synonyms.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>CER / WER</codeph>
+          </stentry>
+          <stentry>Character or word errors divided by the reference; can exceed 1.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>coverage</codeph>
+          </stentry>
+          <stentry>References without predictions counted separately and excluded from scores.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>BM25</codeph>
+          </stentry>
+          <stentry>Text ranking, not confidence.</stentry>
+        </strow>
+      </simpletable>
+      <p>Objects normalize Unicode, spaces and case. Text keeps case and accents after Unicode and space normalization.</p>
+      <p>A query accepts 1 to 12 terms and 500 characters. All terms are searched together; operators are not executed.</p>
+      <p>Scan returns 0 without errors, 2 for a partial result and 1 for a fatal error.</p>
+    </section>
+  </refbody>
+</reference>

@@ -1,22 +1,34 @@
-# Vocabulaire contrôlé — GNU APMG
+# Comprendre le vocabulaire
 
-**Mise à jour jalon V :** le rapprochement lexical limité et la [revue humaine des mots-clés](../tutorial/revue-mots-cles.md) sont désormais disponibles. Les mentions de validation à implémenter ci-dessous décrivent l'état antérieur. Cela ne crée ni équivalence automatique entre référentiels ni export dans les photos.
+[English](README.en.md)
 
-Le cadrage initial ci-dessous est désormais complété par un import réel de référentiels.
+Une taxonomie classe des sujets. Un concept est un sujet identifié par une adresse stable et un libellé.
+GNU APMG combine des vocabulaires publics sans les fusionner.
 
-- [Guide des photographies personnelles](TAXONOMIE-PERSONNELLE.md) : facettes, situations de vie et règles de précision.
-- [Catalogue HTML hors ligne](catalogue.html) : recherche FR/EN, 17 vues éditoriales, parents et identifiants officiels.
-- [Catalogue IPTC complet](IPTC-CATALOGUE.md) : actifs et retirés séparés.
-- [Complément Getty AAT](GETTY-SELECTION.md) : objets et nature, homonymes exclus.
-- [IPTC en SKOS/Turtle](iptc-mediatopics.fr-en.ttl) et JSON embarqués dans `photosemantique/taxonomies/`.
-- [Sources et licences propres aux données](../../third_party/vocabularies/README.md).
+| Source figée | Contenu |
+| --- | --- |
+| IPTC Media Topics, 30 septembre 2026 | 1 394 concepts : 1 059 actifs et 335 retirés |
+| Getty AAT | Sélection de 22 concepts d’objets et de nature |
+| Vues personnelles GNU APMG | 17 collections de consultation, sans changer les parents officiels |
 
-Version IPTC du 30 septembre 2026 : 1 394 concepts, dont 1 059 actifs, 335 retirés ; 37 actifs sans traduction française dans la source affichent l’anglais. Getty : 22 concepts sélectionnés, pas le thesaurus complet ; traductions françaises de présentation GNU APMG séparées des libellés officiels.
+Parmi les concepts IPTC actifs, 37 n’ont pas de libellé français source. Leur anglais est affiché sans traduction officielle inventée.
+Les traductions françaises Getty sont éditoriales et séparées des libellés officiels anglais.
+SKOS est un modèle pour représenter concepts, libellés et relations ; ce n’est pas un vocabulaire universel.
 
-SKOS sert de modèle de représentation ; ce n’est pas une liste universelle de tous les sujets. La hiérarchie IPTC originale et ses identifiants sont conservés. Les vues « vie personnelle » sont des collections de consultation locales, pas de nouveaux parents SKOS. Les liens entre IPTC et Getty ne sont pas déclarés exactMatch.
+## Consulter et choisir
 
-Le fichier historique `transport.ttl` reste un exemple local de conception, non une extension normative intégrée à la nouvelle base. Aucun de ses URNs n’est présenté comme un identifiant IPTC ou Getty.
+- [Tutoriel de consultation](../tutorial/taxonomie.md).
+- [Guide des photos personnelles](TAXONOMIE-PERSONNELLE.md).
+- [Catalogue local filtrable](catalogue.html) : colonnes française et anglaise, parents et identifiants.
+- [Catalogue IPTC généré](IPTC-CATALOGUE.md) et [aide anglaise](IPTC-CATALOGUE.en.md).
+- [Sélection Getty générée](GETTY-SELECTION.md) et [aide anglaise](GETTY-SELECTION.en.md).
+- [Sources et licences](../../third_party/vocabularies/README.md).
 
-Reconstruction : `python scripts/build_taxonomy.py`, contrôle `--check`. Consultation : `python -m photosemantique.taxonomy mariage` ou `python -m photosemantique.taxonomy planeur --source getty`. Aucun de ces appels ne lit de photos, ne contacte un serveur ou n’attribue des mots-clés.
+Les deux catalogues Markdown sont générés par `scripts/build_taxonomy.py` ; leurs données et libellés officiels restent sous son contrôle.
+Les [exceptions documentaires](../redaction/exceptions.md) expliquent ce choix.
+Leurs libellés anglais sont déjà présents dans les lignes ou colonnes officielles.
 
-Les personnes, événements familiaux, adresses et coordonnées sont des entités privées distinctes. Le graphe RDF/OWL de relations, PROV-O complet, la correspondance automatique des observations aux concepts, la validation humaine et l’export XMP restent à implémenter.
+La [revue](../tutorial/revue-mots-cles.md) propose des candidats lexicaux puis conserve vos décisions.
+L’[export XMP](../tutorial/export-xmp.md) transporte les mots-clés acceptés sur des copies.
+Cela ne crée ni équivalence automatique entre vocabulaires ni graphe de relations entre photos.
+`transport.ttl` reste un exemple historique local ; ses identifiants ne sont pas des identifiants IPTC ou Getty.

@@ -1,99 +1,93 @@
-# Export des mots-clés validés en XMP
+# Exporter les mots-clés sur des copies
 
-## 1. Plan préalable et périmètre
+[English](export-xmp.en.md)
 
-Le commit `0c9b4be` a enregistré les étapes X1–X7 avant développement. L'export lit le dernier état des décisions humaines : seuls accept/correct contribuent des concepts. Un rejet ou une absence de décision n'ajoute rien. Il ne transforme pas une phrase du modèle ou un texte OCR en description validée.
+Un compagnon XMP est un fichier de métadonnées placé à côté d’une image.
+L’export utilise les dernières décisions acceptées ou corrigées de la [revue](revue-mots-cles.md).
+Les rejets et les absences de décision n’ajoutent rien.
+Prérequis : environnement Phase 2, session relue et photos correspondantes disponibles.
+PowerShell est ouvert à la racine du projet. Les chemins sont fictifs.
 
-![Export sur copies et annulation](../images/xmp-export.svg)
+![Un plan précède la création des copies et des compagnons ; le journal permet l’annulation.](../images/xmp-export.svg)
 
-Cette illustration ne contient ni photo ni mot-clé privé.
+## Préparer le plan
 
-## 2. Champs et limites d'interopérabilité
+1. Exécutez la simulation.
 
-| Champ XMP | Contenu |
+   ```powershell
+   & .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\plan-xmp.json' -PlanOnly
+   ```
+
+   Résultat attendu : un plan privé décrit les photos retrouvées et les concepts retenus.
+
+2. Examinez les erreurs et les concepts du plan.
+
+   Résultat attendu : chaque contenu nécessaire est retrouvé par SHA-256, son empreinte de fichier.
+
+Un nom seul ne prouve pas l’identité d’une photo. Un contenu manquant empêche l’export.
+La simulation ne crée aucune copie ni aucun compagnon.
+
+## Créer le lot
+
+1. Lancez l’export vers un dossier nouveau.
+
+   ```powershell
+   & .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\export-xmp-001'
+   ```
+
+   Résultat attendu : `files`, `backups` si nécessaire et `journal.json` apparaissent dans le lot.
+
+2. Comparez le bilan au plan.
+
+   Résultat attendu : les photos et les concepts exportés correspondent à votre choix.
+
+Le lot doit être hors des images, de la session et de Git.
+Les fichiers suivent la convention `image.ext.xmp`.
+Les copies conservent leurs métadonnées intégrées : elles ne sont pas anonymisées.
+Les décisions et les originaux restent inchangés.
+
+## Comprendre les champs
+
+| Champ | Contenu |
 | --- | --- |
-| `dc:subject` | Libellés lisibles, sans doublons exacts |
-| `lr:hierarchicalSubject` | Chemins de navigation à partir des parents connus ; extension Adobe, pas champ IPTC universel |
-| `Iptc4xmpExt:AboutCvTerm` | Structures avec `CvId`, `CvTermId` et `CvTermName`, pour préserver les identifiants de concepts |
+| `dc:subject` | Libellés sans doublons exacts |
+| `lr:hierarchicalSubject` | Chemins de classement connus ; extension Adobe |
+| `Iptc4xmpExt:AboutCvTerm` | Identifiants et noms des concepts |
 
-Aucun code Media Topics n'est déposé dans IPTC SubjectCode, qui désigne un autre vocabulaire. Les hiérarchies sont préfixées par le référentiel. Pour un fragment Getty dont les parents ne sont pas chargés, le chemin s'arrête au fragment : aucune hiérarchie complète n'est inventée. Les libellés Getty français sont ceux de présentation GNU APMG confirmés par le choix de concept, pas des libellés officiels Getty prétendus.
+Les Media Topics ne sont pas des codes IPTC SubjectCode.
+Un fragment Getty ne fournit pas toujours tous les parents ; aucune hiérarchie complète n’est inventée.
+Les notes, acteurs, descriptions, textes OCR, noms et coordonnées ne sont pas ajoutés.
 
-Les seules nouvelles informations sont les mots-clés validés. Pas d'ajout des notes de revue, noms d'acteurs, OCR, descriptions, identités ou GPS. **Les copies sont néanmoins identiques aux images sources et conservent donc leurs métadonnées intégrées, éventuellement privées. Le lot doit rester local.**
+Un compagnon existant est fusionné avec prudence et sauvegardé.
+Deux conventions présentes ensemble, un XML ambigu ou un encodage non pris en charge provoquent un refus.
+Le format accepté est UTF-8, avec ou sans marque initiale. UTF-16 n’est pas converti automatiquement.
+Les propriétés inconnues sont préservées selon leur sens ; les octets initiaux restent dans la sauvegarde.
 
-Références : [IPTC Photo Metadata](https://iptc.org/standards/photo-metadata/iptc-standard/), [tags XMP ExifTool](https://exiftool.org/TagNames/XMP.html), [options de sidecars digiKam](https://docs.digikam.org/en/setup_application/metadata_settings.html).
+## Vérifier et annuler si nécessaire
 
-## 3. Simulation avant export
+ExifTool a relu deux copies HEIC dans l’essai enregistré : 4 concepts pour une photo, 3 pour l’autre.
+L’affichage et l’aller-retour digiKam restent à vérifier dans un [laboratoire séparé](digikam-lab.md).
+Une relecture de fichier ne prouve pas la compatibilité de tous les logiciels.
 
-Depuis PowerShell à la racine du dépôt, adapter ces chemins fictifs :
+1. Exécutez l’annulation seulement si vous souhaitez retirer cet export.
 
-```powershell
-& .\scripts\Export-ValidatedKeywords.ps1 `
-  -SessionDirectory 'D:\EtatPrive\revue-001' `
-  -ImagesDirectory 'D:\Photos\Pilote' `
-  -Output 'D:\EtatPrive\plan-xmp.json' -PlanOnly
-```
+   ```powershell
+   & .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-xmp-001'
+   ```
 
-Le fichier privé de simulation contient photos résolues par SHA-256, concepts, libellés et hiérarchies. Le script parcourt le répertoire d'images sans suivre les liens et exige de retrouver chaque contenu validé ; un nom seul n'est jamais utilisé comme preuve d'identité. Aucune image ni XMP n'est créé dans cette étape. Les éventuelles erreurs de résolution sont dénombrées dans le plan ; un contenu validé manquant empêche l'export.
+   Résultat attendu : les nouveaux compagnons sont retirés ou les anciens sont restaurés dans le lot.
 
-## 4. Créer le lot de copies
+Les copies de photos restent présentes. L’annulation ne touche ni les sources ni leurs compagnons.
+Une empreinte modifiée provoque un refus. L’état `rolling_back` permet de reprendre une annulation interrompue.
+Le journal n’est pas une preuve cryptographique inviolable.
 
-```powershell
-& .\scripts\Export-ValidatedKeywords.ps1 `
-  -SessionDirectory 'D:\EtatPrive\revue-001' `
-  -ImagesDirectory 'D:\Photos\Pilote' `
-  -Output 'D:\EtatPrive\export-xmp-001'
-```
+## Dépanner
 
-Le dossier doit être nouveau, hors des images, de la session de revue et de Git. La sortie est construite dans une zone temporaire privée puis renommée seulement après vérification. Structure :
+| Symptôme | Action | Résultat à vérifier |
+| --- | --- | --- |
+| Source manquante | Vérifiez le dossier d’images utilisé par le plan. | Chaque empreinte nécessaire est retrouvée. |
+| Deux compagnons détectés | Examinez les deux conventions sur une copie de travail. | Le conflit est compris avant une nouvelle tentative. |
+| Annulation refusée | Comparez les fichiers au journal privé. | La modification externe est identifiée. |
+| Mots-clés invisibles dans digiKam | Suivez le protocole du laboratoire. | La lecture des compagnons est testée séparément. |
 
-```text
-export-xmp-001/
-  files/<SHA-256>.heic
-  files/<SHA-256>.heic.xmp
-  backups/<SHA-256>.xmp       # seulement si un compagnon existait
-  journal.json
-```
-
-Le nom `image.ext.xmp` évite les collisions entre formats partageant un même nom de base. digiKam dispose aussi d'un mode `image.xmp` : ce réglage doit être adapté lors d'un essai manuel. Le lot n'est pas écrit aux côtés des originaux et ne modifie pas leurs compagnons.
-
-Le [protocole digiKam sur une nouvelle collection de copies](digikam-lab.md) fournit désormais un lanceur et une comparaison avant/après. Le test visuel et l'aller-retour restent ouverts ; ne pas utiliser le lot de référence directement comme collection.
-
-Un sidecar existant est recherché avec ces deux conventions ; si les deux existent, l'export est refusé. Les champs XML non ciblés sont conservés sémantiquement, avec sauvegarde des octets initiaux. Les listes sont fusionnées ; les libellés identiques sont dédupliqués mais des concepts distincts portant le même libellé gardent leurs identifiants séparés. Les XML invalides, DTD/entités et formes de propriétés non prises en charge sont refusés plutôt que réécrits silencieusement.
-
-La fusion accepte les compagnons UTF-8 (BOM éventuel inclus). Les autres encodages, notamment UTF-16, sont refusés à ce stade ; aucune conversion implicite d'un XML non pris en charge.
-
-Le journal conserve session/révision, empreinte de vocabulaire, chemins privés et empreintes des copies, XMP et sauvegardes. Ne pas le publier. Les décisions ne sont pas modifiées par l'export.
-
-## 5. Vérifier les résultats
-
-Relecture locale avec l'ExifTool installé :
-
-```powershell
-& 'C:\Outils\ExifTool\exiftool.exe' -j -G1 -XMP-dc:Subject -XMP-lr:HierarchicalSubject -XMP-iptcExt:AboutCvTermId 'D:\EtatPrive\export-xmp-001\files\EXEMPLE.heic.xmp'
-```
-
-Cette commande affiche des mots-clés privés ; la garder locale. Une relecture réussie avec ExifTool ne prouve pas la lecture automatique des champs par digiKam. Les options digiKam de lecture prioritaire des sidecars peuvent aussi modifier la façon dont les métadonnées intégrées apparaissent : tester seulement les copies.
-
-## 6. Annuler l'export
-
-```powershell
-& .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-xmp-001'
-```
-
-Avant toute modification, les empreintes des copies, sidecars et sauvegardes sont confrontées au journal. Une modification manuelle provoque un refus. L'annulation retire les sidecars créés sans antécédent ou restaure exactement les octets sauvegardés du compagnon antérieur, **dans le lot de copies uniquement**. Les copies de photos restent présentes, les sources restent inchangées.
-
-L'état `rolling_back` permet de reprendre après interruption. Les restaurations de fichiers et du journal utilisent un remplacement atomique ; les éléments déjà rétablis sont reconnus. Une seconde annulation terminée est sans effet. Ne pas modifier le lot pendant l'annulation. Le journal est un mécanisme local, pas une preuve cryptographique d'inaltérabilité contre une personne qui éditerait aussi les empreintes.
-
-## 7. Essais de ce jalon
-
-La session réelle à révision 1 contient huit décisions humaines. Leur regroupement a produit deux copies HEIC accompagnées de deux XMP : **4 concepts pour une photo et 3 pour l'autre**. Les libellés, hiérarchies et identifiants ont été relus avec ExifTool 13.63 et comparés au plan. Les empreintes des sources et des copies sont identiques. Les contenus détaillés restent privés.
-
-digiKam n'a pas été trouvé dans le PATH ni dans les emplacements courants vérifiés : aucun test GUI digiKam n'est revendiqué. La validation d'interopérabilité disponible est celle d'ExifTool, pas une garantie pour tous les logiciels.
-
-Tests synthétiques : sélection des seules validations courantes, fusion sans perte d'un titre existant, déduplication, identité des copies, annulation d'un XMP neuf, restauration exacte d'un ancien compagnon, refus de fichiers modifiés, refus de chemins dangereux, collisions/DTD et reprise d'une annulation interrompue. Le rollback du lot réel n'est pas exécuté pour vous : il reste disponible si vous souhaitez annuler.
-
-
-Suite locale complète : **56 tests exécutés, 54 réussis, 2 ignorés** (permissions de liens symboliques). Le lot réel et son journal sont conservés ; aucune annulation des données de l’utilisateur n’a été exécutée.
-
-
-Publication : commit `6da22a7`. Les [contrôles GitHub Windows et Linux](https://github.com/steveprudhomme/gnu-apmg/actions/runs/43764456464) ont réussi. Les fichiers privés du pilote (copies, XMP, plan, journal et vérification) ne sont pas versionnés ; seule l’implémentation, les tests et la documentation sont publiés.
+Les essais d’annulation utilisent des données fictives. Aucun lot privé n’est annulé pour vous par ce guide.

@@ -1,11 +1,30 @@
-# Code de conduite communautaire
+# Code de conduite
 
-Charte **inspirée de Contributor Covenant**, adaptée en français à un projet bénévole à petite échelle. Référence officielle : https://www.contributor-covenant.org/version/2/1/code_of_conduct/ . Ce texte est une adaptation, non une reproduction revendiquée comme identique.
+[English](CODE_OF_CONDUCT.en.md)
 
-Nous voulons un espace accueillant indépendamment de l'expérience, de l'identité, de la situation personnelle et du lieu de résidence. Sont attendus : respect, critiques constructives, attribution des idées, confidentialité et patience devant les délais de bénévoles.
+Cette charte adapte les principes du [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Elle n’en est pas une reproduction officielle.
 
-Ne sont pas tolérés : harcèlement, menaces, divulgation d'informations privées, propos discriminatoires, insultes persistantes, publication non autorisée de visages ou de données biométriques, ou pression répétée visant un mainteneur.
+## Comportements attendus
 
-**Signalement :** tant qu'aucun contact de confiance distinct n'est publié, éviter de signaler des situations personnelles en issue publique ; contacter un mainteneur par un canal privé qu'il a explicitement rendu disponible. Ce dispositif devra être finalisé avant l'ouverture aux contributions externes. Pour les vulnérabilités : voir `SECURITY.md`.
+Respectez les personnes, leur vie privée et le temps des bénévoles.
+Critiquez les idées et le travail avec des exemples précis.
+Attribuez les idées et les contributions à leurs auteurs.
+Accueillez les personnes, quels que soient leur expérience, leur identité ou leur lieu de vie.
 
-Les mainteneurs peuvent demander une modification, fermer un fil, modérer une contribution, suspendre un compte ou demander l'intervention des responsables de la plateforme. Les décisions doivent être proportionnées et documentées sans exposer des victimes.
+## Comportements refusés
+
+Le harcèlement, les menaces, la discrimination et les insultes répétées sont interdits.
+Ne divulguez aucune information privée, photo identifiable ou donnée biométrique sans autorisation.
+N’exercez aucune pression répétée sur un mainteneur.
+
+## Signalement et réponse
+
+Utilisez seulement un canal privé explicitement proposé par un mainteneur pour une situation personnelle.
+Aucun contact de confiance distinct n’est confirmé ici. Le dispositif reste à compléter avant l’accueil élargi de contributions.
+Une demande publique ne doit pas révéler de détails personnels.
+Les failles suivent la [politique de sécurité](SECURITY.md).
+
+Les mainteneurs peuvent demander une correction, fermer une discussion ou modérer une contribution.
+Ils peuvent aussi demander une suspension aux responsables de la plateforme.
+Les décisions doivent rester proportionnées, documentées et respectueuses de la confidentialité des personnes touchées.

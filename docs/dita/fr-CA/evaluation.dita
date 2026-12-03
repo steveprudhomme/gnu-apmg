@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="evaluation" xml:lang="fr-CA">
+  <title>Préparer et mesurer les références humaines</title>
+  <shortdesc>Une absence vérifiée reste différente d’un champ non annoté.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Environnement Phase 2, analyses cohérentes et photos privées consultables. Les références de mots-clés ne remplacent pas cette annotation.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Définissez les analyses existantes.</cmd>
+        <info>
+          <codeblock outputclass="powershell">$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')</codeblock>
+        </info>
+        <stepresult>La variable désigne les fichiers à évaluer.</stepresult>
+      </step>
+      <step>
+        <cmd>Créez les références vierges.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action PrepareEvaluation -ObservationFiles $analyses -Output 'D:\EtatPrive\annotations\references.json'</codeblock>
+        </info>
+        <stepresult>Les champs d’annotation valent null, sans recopier les propositions.</stepresult>
+      </step>
+      <step>
+        <cmd>Créez la page locale.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action EvaluationPage -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references.json' -Output 'D:\EtatPrive\page-001\index.html'</codeblock>
+        </info>
+        <stepresult>index.html est créé sans modifier les références.</stepresult>
+      </step>
+      <step>
+        <cmd>Ouvrez index.html.</cmd>
+        <stepresult>La page présente les photos représentées ; sans aperçu, consultez les photos privées séparément.</stepresult>
+      </step>
+      <step>
+        <cmd>Renseignez « Annotateur / Annotator » avec votre nom ou pseudonyme.</cmd>
+        <stepresult>annotation_actor identifie l’annotateur déclaré.</stepresult>
+      </step>
+      <step>
+        <cmd>Examinez la photo concernée.</cmd>
+        <stepresult>Votre jugement repose sur la photo.</stepresult>
+      </step>
+      <step>
+        <cmd>Saisissez un objet attendu par ligne.</cmd>
+        <stepresult>planeur et arbre occupent deux lignes distinctes dans cet exemple.</stepresult>
+      </step>
+      <step>
+        <cmd>Cochez « Objets relus / Objects reviewed » après examen.</cmd>
+        <stepresult>Une liste vide cochée signifie une absence vérifiée, pas null.</stepresult>
+      </step>
+      <step>
+        <cmd>Transcrivez le texte dans l’ordre des observations.</cmd>
+        <stepresult>La transcription fournit une référence indépendante.</stepresult>
+      </step>
+      <step>
+        <cmd>Cochez « Texte relu / Text reviewed » après examen.</cmd>
+        <stepresult>Un texte vide coché signifie une absence vérifiée.</stepresult>
+      </step>
+      <step>
+        <cmd>Évaluez la description dans sa section, si elle existe.</cmd>
+        <stepresult>Adéquation et affirmation inventée ont chacune un jugement.</stepresult>
+      </step>
+      <step>
+        <cmd>Choisissez « Exporter les références / Export references » avant de fermer la page.</cmd>
+        <stepresult>Un fichier JSON est téléchargé ; aucun brouillon n’est sauvegardé automatiquement.</stepresult>
+      </step>
+      <step>
+        <cmd>Conservez ce fichier sous D:\EtatPrive\annotations\references-reviewed.json.</cmd>
+        <stepresult>Les références relues restent séparées du modèle initial.</stepresult>
+      </step>
+      <step>
+        <cmd>Calculez les mesures.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action Score -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references-reviewed.json' -Output 'D:\EtatPrive\rapports\evaluation-001.json'</codeblock>
+        </info>
+        <stepresult>Le rapport privé contient mesures et couverture ; les valeurs indéfinies restent null.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Les références sans prédiction sont exclues des scores et comptées séparément. Une photo sans observation est hors du corpus.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

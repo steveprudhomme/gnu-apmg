@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $root '.venv-phase2\Scripts\python.exe'
-if (-not (Test-Path -LiteralPath $python)) { throw 'Environnement Phase 2 introuvable.' }
+if (-not (Test-Path -LiteralPath $python)) { throw 'Environnement Phase 2 introuvable. / Phase 2 environment not found.' }
 $session = [System.IO.Path]::GetFullPath($SessionDirectory)
 $arguments = @('-X','utf8','-m','photosemantique.review','create','--output',$session)
 foreach ($file in $Observations) { $arguments += @('--input',(Resolve-Path -LiteralPath $file).Path) }

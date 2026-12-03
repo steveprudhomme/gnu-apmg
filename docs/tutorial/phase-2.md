@@ -1,106 +1,84 @@
-# Phase 2 — HEIC, vision locale et OCR
+# Préparer une image et obtenir des propositions
 
-## 1. Planifier avant le code
+[English](phase-2.en.md)
 
-La feuille de route Phase 2 a été enregistrée dans le commit `b64dd71`, puis la reprise après arrêt dans `0417114`. Le choix utilisateur est Qwen3-VL 8B, sans remplacement silencieux par un modèle déjà présent.
+La Phase 2 est expérimentale dans GNU APMG 0.3.0a3.
+La vision propose une description et des objets. La reconnaissance optique de caractères (OCR) propose du texte.
+Aucune proposition n’est confirmée automatiquement.
 
-Les étapes : préparer les images, définir les propositions, vérifier les modèles locaux, tester sur une mire synthétique, puis sur quelques dérivés HEIC, mesurer et documenter. Aucun export sur les originaux n'est réalisé.
+Prérequis : [installation Phase 2](../../INSTALL.md), modèles locaux et copie d’image privée.
+Les commandes utilisent PowerShell à la racine du projet. Les chemins sont fictifs.
 
-![Pipeline local Phase 2](../images/phase2-pipeline.svg)
+![Une copie produit un dérivé, puis des propositions de vision et de texte séparées.](../images/phase2-pipeline.svg)
 
-Ce schéma est une illustration vectorielle, pas une capture de photos personnelles.
+## Analyser une copie
 
-## 2. Environnement isolé et modèles
+1. Exécutez l’analyse dans un nouveau dossier privé.
 
-L'environnement `.venv-phase2` utilise Python 3.13.6. Versions observées : Pillow 13.0.0, pillow-heif 1.8.1, jsonschema 4.26.0, PaddleOCR 3.7.0, PaddlePaddle 3.3.1. Le fichier `requirements-phase2-windows.lock.txt` fige les versions Python installées sur ce Windows ; ce n'est ni un audit juridique complet ni un verrouillage cryptographique des distributions.
+   ```powershell
+   & .\scripts\Invoke-Phase2.ps1 -SourceFile 'D:\Photos\essai.heic' -OutputDirectory 'D:\EtatPrive\essai-001' -Vision -Ocr
+   ```
 
-Après manque de place sur C:, l'environnement du projet a été déplacé vers `D:\GNU-APMG-outils\python-phase2`, avec une jonction à son emplacement précédent. Les imports et les scripts ont été vérifiés après déplacement. Aucune autre installation n'a été déplacée. Le nettoyage général a précédé la reprise ; le téléchargement de Qwen3-VL a ensuite repris.
+   Résultat attendu : `prepared`, `vision.jsonl` et `ocr.jsonl` apparaissent si chaque traitement réussit.
 
-Depuis la racine du dépôt, le script d'installation est :
+2. Vérifiez le bilan de chaque traitement.
 
-```powershell
-& .\scripts\Setup-Phase2.ps1 -DownloadVisionModel -DownloadOcrModels
-```
+   Résultat attendu : chaque étape terminée indique `completed` ; une erreur reste un échec à examiner.
 
-Ce script peut télécharger les dépendances et modèles ; il ne traite aucune photo. Sans les deux options, seuls les paquets Python sont installés. Il n'est pas relancé intégralement pendant cette reprise : les commandes d'installation sous-jacentes ont été exécutées et leurs imports vérifiés.
+3. Conservez les fichiers produits dans ce dossier privé.
 
-Modèles OCR : `PP-OCRv5_mobile_det` et `latin_PP-OCRv5_mobile_rec`, stockés dans le cache local PaddleX. Le premier téléchargement a basculé entre les hébergeurs référencés par PaddleX ; aucun média privé n'était impliqué dans cette préparation. L'analyse demande ensuite les dossiers explicites et bloque les connexions de sockets Python pendant import/inférence OCR. Cette protection n'est pas un pare-feu du système et ne bloque pas les autres applications.
+   Résultat attendu : aucune photo ni analyse ne figure dans Git.
 
-## 3. Préparer les HEIC
+Sans `-Vision -Ocr`, le script prépare seulement l’image.
+Une exécution OCR sans texte peut produire un fichier vide. Cela ne prouve pas l’absence de texte visible.
+Un dossier de sortie existant est refusé. Une nouvelle tentative exige un nouveau dossier.
 
-Le module `photosemantique.phase2` lit l'image principale, applique l'orientation puis produit un PNG RGB réduit (grand côté de 1 600 pixels par défaut). Les profils ICC disponibles sont convertis vers sRGB ; en leur absence, le RGB est traité comme sRGB et cette hypothèse est inscrite dans le manifeste. Une image neuve reçoit seulement les pixels : pas de réinjection des métadonnées EXIF/XMP/GPS ou du profil source.
+## Comprendre le dérivé
 
-Les empreintes source sont comparées avant/après. Un manifeste privé conserve dimensions, nombre d'images, paramètres, versions et empreintes. La sortie doit être hors des sources et de Git ; les dossiers existants ne sont pas écrasés. Une erreur ne vaut pas réussite partielle silencieuse.
+Le dérivé est une image de travail : `prepared/image.png`, accompagnée de `manifest.json`.
+La préparation applique l’orientation et réduit le grand côté à 1 600 pixels par défaut.
+Elle crée un PNG RGB 8 bits sans réinjecter les métadonnées de la source.
+Les profils disponibles sont convertis vers sRGB, un espace de couleurs courant.
+Sans profil, le manifeste indique l’hypothèse sRGB.
 
-Dix copies HEIC du pilote précédent ont été décodées et réduites avec succès. Leur intégrité et l'absence de métadonnées dans les dix PNG ont été revérifiées. Chaque fichier de cet échantillon contenait une image. Le test synthétique JPEG avec orientation EXIF 6 vérifie aussi l'inversion des dimensions attendue.
+Seule l’image principale d’un HEIF est traitée. Les images de plus de 50 millions de pixels sont refusées.
+La fidélité HDR et les images secondaires ne sont pas garanties.
+Le manifeste conserve les paramètres et les empreintes SHA-256, calculées sur les fichiers.
 
-Limites : dérivé de travail 8 bits, fidélité HDR non garantie, images secondaires ignorées ; pas de validation visuelle humaine de tous les tons/couleurs. Les images dépassant 50 millions de pixels sont refusées. Pour les HEIF multi-images, seule l'image principale est traitée ; ce cas réel reste à valider.
+## Comprendre les modèles
 
-## 4. Propositions de vision et OCR
+La vision utilise le modèle local `qwen3-vl:8b` via Ollama sur `127.0.0.1:11434`.
+Le programme exige la capacité vision et une empreinte de modèle stable.
+Il ne télécharge pas un modèle pendant l’analyse.
+L’OCR utilise `PP-OCRv5_mobile_det` et `latin_PP-OCRv5_mobile_rec` dans des dossiers locaux.
+Les essais enregistrés utilisent le processeur et désactivent oneDNN pour contourner une erreur observée.
+Le blocage des connexions Python durant l’OCR n’est pas un pare-feu du système.
 
-La vision contacte uniquement `127.0.0.1:11434`, sans proxy ni redirection. Elle exige un modèle GGUF installé, sa capacité vision et un digest stable avant/après. Aucun téléchargement de modèle n'est lancé par la commande d'analyse.
+Les propositions suivent le [schéma Phase 2](../../photosemantique/schemas/phase2-observation.schema.json).
+Leur statut reste `suggested`. Leur confiance vaut `null`, faute d’étalonnage.
+Les scores OCR bruts ne sont pas des probabilités fiables d’exactitude.
 
-La réponse demandée comprend une description brève et au plus dix objets. Les réponses tronquées sont refusées. Le premier budget de 512 tokens a été épuisé par le raisonnement du modèle avant le JSON final, malgré `think=false`. Le budget est désormais 2 048 tokens ; les réponses restent bornées et validées. Les détails de raisonnement et les sorties complètes restent privés.
+## Résultats enregistrés
 
-L'OCR fonctionne sur CPU. Le premier essai a échoué dans oneDNN (`ConvertPirAttribute2RuntimeAttribute`) ; `enable_mkldnn=False` a résolu ce cas sur l'installation observée. Les options d'orientation et de redressement OCR sont désactivées, les modèles requis étant fournis explicitement. Les boîtes sont exprimées dans les pixels du dérivé, pas de l'original.
-
-Toutes les observations sont `suggested`, avec `confidence: null`. Le score OCR brut, non calibré, est séparé dans `raw_score`. Les empreintes des fichiers modèles OCR, la version, l'identité source et celle du dérivé assurent la provenance. Le schéma strict se trouve dans `photosemantique/schemas/phase2-observation.schema.json` ; le contrat v0 antérieur reste une référence de conception distincte.
-
-## 5. Relancer sur une seule photo
-
-Ouvrir PowerShell à la racine du dépôt. Adapter les chemins fictifs suivants et choisir un **nouveau dossier privé**, hors du dépôt et des sources :
-
-```powershell
-# Préparation seule, sans modèle :
-& .\scripts\Invoke-Phase2.ps1 `
-  -SourceFile 'D:\Photos\essai.heic' `
-  -OutputDirectory 'D:\EtatPrive\essai-001'
-
-# Préparation, puis vision et OCR séquentiels :
-& .\scripts\Invoke-Phase2.ps1 `
-  -SourceFile 'D:\Photos\essai.heic' `
-  -OutputDirectory 'D:\EtatPrive\essai-002' -Vision -Ocr
-```
-
-Les dossiers modèles OCR par défaut sont dans le profil utilisateur ; utiliser `-DetectionModel` et `-RecognitionModel` pour d'autres emplacements. `-Model` permet de choisir un autre modèle déjà installé, sans modifier le choix par défaut Qwen3-VL 8B.
-
-La préparation crée `prepared/image.png` et son manifeste. Les options produisent `vision.jsonl` et `ocr.jsonl`. Ces sorties sont privées ; ne jamais les déposer dans Git. La console affiche seulement statut, nombre d'observations et durée. Les erreurs sont résumées par type ; les diagnostics détaillés nécessitent un essai contrôlé local.
-
-Le script a été vérifié sur la mire en préparation seule. Les appels Python d'OCR et de vision sont testés séparément ; la commande complète est à reproduire selon le bilan ci-dessous.
-
-## 6. Validation et portée
-
-La mire synthétique contient le texte connu « GNU APMG TEST 123 », un carré rouge et un disque bleu. L'OCR a retrouvé le texte attendu ; trois dérivés HEIC ont également produit des propositions de texte. Aucun nom, texte ou aperçu privé n'est reproduit ici.
-
-La présence du texte attendu sur une mire n'est pas une mesure de CER/WER sur un corpus. Les descriptions privées et les textes OCR doivent être relus avant d'être considérés comme exacts. Pas de reconnaissance de personnes, pas de géocodage, pas d'export XMP, pas de validation humaine automatique.
-
-Sources techniques primaires : [pillow-heif et métadonnées](https://pillow-heif.readthedocs.io/en/latest/pillow-plugin.html), [API Ollama](https://docs.ollama.com/api/generate), [PaddleOCR et chemins de modèles locaux](https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/OCR.html). Les résultats ci-dessus proviennent des essais locaux, pas de ces pages.
-
-
-### Bilan des essais de cette reprise
-
-| Contrôle | Résultat observé |
+| Essai | Résultat |
 | --- | --- |
-| Décodage et réduction HEIC | 10/10 ; intégrité inchangée ; PNG sans métadonnées |
-| OCR de la mire | Texte attendu retrouvé ; 2 lignes proposées |
-| OCR de trois dérivés HEIC | 3/3 exécutés ; 37 propositions à relire |
-| Vision de la mire | Réponse structurée acceptée, 8,0 s |
-| Vision de trois dérivés HEIC | 2/3 acceptés ; 1 refusé car réponse incomplète |
-| Vision privée acceptée | 30,25 s et 16,43 s ; ces temps incluent chargement et déchargement |
-| Vision privée refusée | 32,05 s ; budget épuisé sans JSON final ; aucune observation publiée |
-| Pic GPU total observé | 8 693 MiB, échantillonné chaque seconde ; autres applications incluses |
-| Tests locaux | 29 exécutés, 27 réussis, 2 ignorés |
-| Construction du paquet | Wheel créée, nouveau schéma présent ; pas une release |
+| Préparation HEIC | 10 dérivés sur 10 ; empreintes source inchangées |
+| OCR de trois dérivés HEIC | 37 propositions à relire |
+| Vision de trois dérivés HEIC | 2 réponses acceptées ; 1 réponse incomplète refusée |
+| Durées de vision acceptée | 30,25 s et 16,43 s |
+| Pic mémoire GPU total observé | 8 693 MiB ; autres applications incluses |
 
-Le digest Qwen3-VL est `9cf69da2b16d097f7def535917c4b55a95d6c7ee5700eb69ab86b01b3cfca487`, via Ollama 0.40.13. La version locale continue à produire du raisonnement sur ces essais malgré `think=false` : ne pas supposer que ce réglage élimine ce coût. Le cas privé tronqué a été reproduit ; les contenus détaillés ne figurent pas dans Git. Une réponse refusée renvoie `error_code: incomplete_response`.
+Ces résultats ne prouvent pas la qualité générale. Le petit échantillon ne permet pas un percentile fiable de durée.
+Les bilans historiques des tests sont dans la [feuille de route](../../ROADMAP.md).
 
-La suite comprend notamment orientation, retrait de métadonnées, non-écrasement, sorties hors sources/Git, altération du dérivé, refus de modèle distant/absent, réponse non conforme, réponse tronquée et provenance. Les deux sauts locaux concernent les liens symboliques.
+## Dépanner
 
-Les résultats montrent un fonctionnement technique préliminaire, pas une précision établie. La prochaine étape est de relire localement un échantillon, transcrire la vérité terrain et distinguer omissions, inventions et lectures incorrectes. Aucun score CER/WER ou précision/rappel n'est calculé sans cette référence. Le pilote de vision n'est pas déclaré complètement réussi.
+| Symptôme | Action | Résultat à vérifier |
+| --- | --- | --- |
+| Python Phase 2 absent | Suivez la préparation dans l’installation. | `.venv-phase2` est disponible. |
+| Modèle absent ou refusé | Vérifiez le modèle local choisi. | Son nom et sa capacité vision correspondent. |
+| `incomplete_response` | Gardez cet essai comme échec. | Aucune observation tronquée n’est acceptée. |
+| Dérivé modifié | Préparez un nouveau dossier depuis la copie source. | Les empreintes du manifeste correspondent. |
 
-
-## 7. Publication et suite
-
-Code publié dans le commit `e96cdd0`. Les [contrôles GitHub Windows et Linux](https://github.com/steveprudhomme/gnu-apmg/actions/runs/43691215711) ont réussi, avec les bibliothèques de préparation et les tests sans modèles. Les essais réels de vision/OCR restent ceux du PC local. Aucun binaire modèle, image privée ou JSONL de propositions n’a été versionné.
-
-La prochaine étape est une revue humaine privée des propositions avant élargissement du pilote, puis le traitement du cas de génération tronquée. Cette phase reste expérimentale ; le succès de la CI ne valide pas la qualité des descriptions.
+Poursuivez avec la [revue des mots-clés](revue-mots-cles.md) ou l’[évaluation humaine](evaluation-recherche.md).
+Le géocodage, les visages et la recherche vectorielle restent absents.

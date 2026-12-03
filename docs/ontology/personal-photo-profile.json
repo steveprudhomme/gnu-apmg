@@ -11,7 +11,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/20001238",
         "http://cv.iptc.org/newscodes/mediatopic/20001237"
       ],
-      "scope": "Naissance, grossesse, anniversaires, mariage, départ à la retraite et commémorations : contexte à confirmer, jamais déduit de la seule apparence."
+      "scope": "Naissance, grossesse, anniversaires, mariage, départ à la retraite et commémorations : contexte à confirmer, jamais déduit de la seule apparence.",
+      "label_en": "Family, children and life stages"
     },
     {
       "id": "ecole",
@@ -20,7 +21,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/05000000",
         "http://cv.iptc.org/newscodes/mediatopic/20001234"
       ],
-      "scope": "Rentrée, classe, activités scolaires, remise de diplôme et apprentissages."
+      "scope": "Rentrée, classe, activités scolaires, remise de diplôme et apprentissages.",
+      "label_en": "School, study and learning"
     },
     {
       "id": "travail",
@@ -28,7 +30,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/09000000"
       ],
-      "scope": "Vie professionnelle ; distinguer objet visible, métier confirmé et thème social."
+      "scope": "Vie professionnelle ; distinguer objet visible, métier confirmé et thème social.",
+      "label_en": "Work, trades and volunteering"
     },
     {
       "id": "maison",
@@ -38,7 +41,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/20001255",
         "http://cv.iptc.org/newscodes/mediatopic/20001257"
       ],
-      "scope": "Habitat, rénovation, aménagement et jardinage ; pas une classification des types de bâtiments."
+      "scope": "Habitat, rénovation, aménagement et jardinage ; pas une classification des types de bâtiments.",
+      "label_en": "Home, decoration and garden"
     },
     {
       "id": "repas",
@@ -47,7 +51,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/20000568",
         "http://cv.iptc.org/newscodes/mediatopic/20001253"
       ],
-      "scope": "Repas familiaux, cuisine, pâtisserie, dégustation et gastronomie ; ne pas inférer un régime médical."
+      "scope": "Repas familiaux, cuisine, pâtisserie, dégustation et gastronomie ; ne pas inférer un régime médical.",
+      "label_en": "Meals, cooking and food discoveries"
     },
     {
       "id": "voyages",
@@ -55,7 +60,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/20000563"
       ],
-      "scope": "Voyages et tourisme ; ville et pays restent des champs géographiques distincts."
+      "scope": "Voyages et tourisme ; ville et pays restent des champs géographiques distincts.",
+      "label_en": "Travel, holidays and outings"
     },
     {
       "id": "nature",
@@ -63,7 +69,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/20000441"
       ],
-      "scope": "Nature et écosystèmes ; identifications d’espèces à confirmer dans un référentiel taxonomique spécialisé."
+      "scope": "Nature et écosystèmes ; identifications d’espèces à confirmer dans un référentiel taxonomique spécialisé.",
+      "label_en": "Animals, plants and nature"
     },
     {
       "id": "sports",
@@ -71,7 +78,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/15000000"
       ],
-      "scope": "Distinguer pratique, compétition, résultat, équipement et simple présence à un événement."
+      "scope": "Distinguer pratique, compétition, résultat, équipement et simple présence à un événement.",
+      "label_en": "Sports, exercise and competitions"
     },
     {
       "id": "loisirs",
@@ -81,7 +89,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/20001160",
         "http://cv.iptc.org/newscodes/mediatopic/20000543"
       ],
-      "scope": "Loisirs et créations ; les types d’objets nécessitent parfois un vocabulaire complémentaire."
+      "scope": "Loisirs et créations ; les types d’objets nécessitent parfois un vocabulaire complémentaire.",
+      "label_en": "Hobbies, games, collections and crafts"
     },
     {
       "id": "culture",
@@ -89,7 +98,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/01000000"
       ],
-      "scope": "Concerts, théâtre, danse, musée, patrimoine et architecture ; sujet artistique distinct de l’identité des personnes."
+      "scope": "Concerts, théâtre, danse, musée, patrimoine et architecture ; sujet artistique distinct de l’identité des personnes.",
+      "label_en": "Arts, music, shows and heritage"
     },
     {
       "id": "science",
@@ -97,7 +107,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/13000000"
       ],
-      "scope": "Observations du ciel, musées scientifiques, expériences et appareils ; types d’objets à préciser séparément."
+      "scope": "Observations du ciel, musées scientifiques, expériences et appareils ; types d’objets à préciser séparément.",
+      "label_en": "Science, astronomy and technology"
     },
     {
       "id": "ceremonies",
@@ -108,7 +119,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/20001238",
         "http://cv.iptc.org/newscodes/mediatopic/20001181"
       ],
-      "scope": "Anniversaire, mariage, diplôme, fête et commémoration ; l’événement familial précis est une entité privée."
+      "scope": "Anniversaire, mariage, diplôme, fête et commémoration ; l’événement familial précis est une entité privée.",
+      "label_en": "Celebrations, ceremonies and memories"
     },
     {
       "id": "croyances",
@@ -116,7 +128,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/12000000"
       ],
-      "scope": "Thèmes à attribuer volontairement ; voir un bâtiment religieux ne prouve jamais la croyance des personnes."
+      "scope": "Thèmes à attribuer volontairement ; voir un bâtiment religieux ne prouve jamais la croyance des personnes.",
+      "label_en": "Spirituality, traditions and rites"
     },
     {
       "id": "sante",
@@ -124,7 +137,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/07000000"
       ],
-      "scope": "Attribution manuelle privilégiée ; ne pas diagnostiquer une maladie ni déduire une situation intime depuis une photo."
+      "scope": "Attribution manuelle privilégiée ; ne pas diagnostiquer une maladie ni déduire une situation intime depuis une photo.",
+      "label_en": "Health, care and sensitive stages"
     },
     {
       "id": "incidents",
@@ -132,7 +146,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/03000000"
       ],
-      "scope": "Souvenirs d’incident et constats ; conserver les détails privés localement."
+      "scope": "Souvenirs d’incident et constats ; conserver les détails privés localement.",
+      "label_en": "Accidents, incidents and evidence records"
     },
     {
       "id": "transports",
@@ -140,7 +155,8 @@
       "concepts": [
         "http://cv.iptc.org/newscodes/mediatopic/20000337"
       ],
-      "scope": "Thèmes de transport ; le secteur économique du transport n’est pas synonyme d’un avion ou d’un véhicule visible."
+      "scope": "Thèmes de transport ; le secteur économique du transport n’est pas synonyme d’un avion ou d’un véhicule visible.",
+      "label_en": "Travel and transport"
     },
     {
       "id": "meteo",
@@ -149,7 +165,8 @@
         "http://cv.iptc.org/newscodes/mediatopic/17000000",
         "http://cv.iptc.org/newscodes/mediatopic/20000441"
       ],
-      "scope": "Phénomènes visibles et nature ; saison et date ne doivent pas être déduites avec certitude de l’image seule."
+      "scope": "Phénomènes visibles et nature ; saison et date ne doivent pas être déduites avec certitude de l’image seule.",
+      "label_en": "Weather, seasons and natural events"
     }
   ]
 }

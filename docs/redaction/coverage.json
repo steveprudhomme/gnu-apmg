@@ -1,0 +1,812 @@
+{
+  "date": "2026-12-03",
+  "version": "0.3.0a3",
+  "editorial_review": {
+    "full_documentation_agent": "completed; 51 existing Markdown pages revised and 52 new Markdown pages reported",
+    "scaled_readme_agent": "completed; README.md and README.en.md revised",
+    "integrator": "writing policy, manual entry points, forms, help, checks, illustrated tutorial and PDF workflow"
+  },
+  "checks": {
+    "pages": [
+      {
+        "path": ".github/ISSUE_TEMPLATE/first_issue.md",
+        "mode": "inline",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": ".github/pull_request_template.md",
+        "mode": "inline",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "inline",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "CHANGELOG.md",
+        "mode": "inline",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "CODE_OF_CONDUCT.en.md",
+        "mode": "paired",
+        "partner": "CODE_OF_CONDUCT.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "mode": "paired",
+        "partner": "CODE_OF_CONDUCT.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/export/README.en.md",
+        "mode": "paired",
+        "partner": "components/export/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/export/README.md",
+        "mode": "paired",
+        "partner": "components/export/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/faces/README.en.md",
+        "mode": "paired",
+        "partner": "components/faces/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/faces/README.md",
+        "mode": "paired",
+        "partner": "components/faces/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/geo/README.en.md",
+        "mode": "paired",
+        "partner": "components/geo/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/geo/README.md",
+        "mode": "paired",
+        "partner": "components/geo/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/inventory/README.en.md",
+        "mode": "paired",
+        "partner": "components/inventory/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/inventory/README.md",
+        "mode": "paired",
+        "partner": "components/inventory/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/ocr/README.en.md",
+        "mode": "paired",
+        "partner": "components/ocr/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/ocr/README.md",
+        "mode": "paired",
+        "partner": "components/ocr/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/orchestrator/README.en.md",
+        "mode": "paired",
+        "partner": "components/orchestrator/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/orchestrator/README.md",
+        "mode": "paired",
+        "partner": "components/orchestrator/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/semantic/README.en.md",
+        "mode": "paired",
+        "partner": "components/semantic/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/semantic/README.md",
+        "mode": "paired",
+        "partner": "components/semantic/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/vision/README.en.md",
+        "mode": "paired",
+        "partner": "components/vision/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "components/vision/README.md",
+        "mode": "paired",
+        "partner": "components/vision/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "CONTRIBUTING.en.md",
+        "mode": "paired",
+        "partner": "CONTRIBUTING.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "mode": "paired",
+        "partner": "CONTRIBUTING.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "DCO.en.md",
+        "mode": "paired",
+        "partner": "DCO.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "DCO.md",
+        "mode": "paired",
+        "partner": "DCO.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/adr/0001-modular-monolith.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/adr/0001-modular-monolith.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/adr/0001-modular-monolith.md",
+        "mode": "paired",
+        "partner": "docs/architecture/adr/0001-modular-monolith.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/adr/0002-local-first.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/adr/0002-local-first.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/adr/0002-local-first.md",
+        "mode": "paired",
+        "partner": "docs/architecture/adr/0002-local-first.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/comparative-study.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/comparative-study.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/comparative-study.md",
+        "mode": "paired",
+        "partner": "docs/architecture/comparative-study.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/contracts.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/contracts.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/contracts.md",
+        "mode": "paired",
+        "partner": "docs/architecture/contracts.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/data-model.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/data-model.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/data-model.md",
+        "mode": "paired",
+        "partner": "docs/architecture/data-model.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/offline-geocoding.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/offline-geocoding.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/offline-geocoding.md",
+        "mode": "paired",
+        "partner": "docs/architecture/offline-geocoding.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/overview.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/overview.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/overview.md",
+        "mode": "paired",
+        "partner": "docs/architecture/overview.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/vram.en.md",
+        "mode": "paired",
+        "partner": "docs/architecture/vram.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/architecture/vram.md",
+        "mode": "paired",
+        "partner": "docs/architecture/vram.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/phase1-roadmap.en.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/phase1-roadmap.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/reprise-readme.en.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/reprise-readme.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/roadmap-before-language-review-20261203.en.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/archive/roadmap-before-language-review-20261203.md",
+        "mode": "historical",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/blueprints/modules.en.md",
+        "mode": "paired",
+        "partner": "docs/blueprints/modules.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/blueprints/modules.md",
+        "mode": "paired",
+        "partner": "docs/blueprints/modules.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/demo/README.en.md",
+        "mode": "paired",
+        "partner": "docs/demo/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/demo/README.md",
+        "mode": "paired",
+        "partner": "docs/demo/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/dita/README.en.md",
+        "mode": "paired",
+        "partner": "docs/dita/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/dita/README.md",
+        "mode": "paired",
+        "partner": "docs/dita/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/dco-vs-cla.en.md",
+        "mode": "paired",
+        "partner": "docs/legal/dco-vs-cla.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/dco-vs-cla.md",
+        "mode": "paired",
+        "partner": "docs/legal/dco-vs-cla.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/licenses.en.md",
+        "mode": "paired",
+        "partner": "docs/legal/licenses.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/licenses.md",
+        "mode": "paired",
+        "partner": "docs/legal/licenses.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/notice-generation.en.md",
+        "mode": "paired",
+        "partner": "docs/legal/notice-generation.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/notice-generation.md",
+        "mode": "paired",
+        "partner": "docs/legal/notice-generation.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/release.en.md",
+        "mode": "paired",
+        "partner": "docs/legal/release.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/legal/release.md",
+        "mode": "paired",
+        "partner": "docs/legal/release.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/README.en.md",
+        "mode": "paired",
+        "partner": "docs/manual/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/README.md",
+        "mode": "paired",
+        "partner": "docs/manual/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/reference.en.md",
+        "mode": "paired",
+        "partner": "docs/manual/reference.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/reference.md",
+        "mode": "paired",
+        "partner": "docs/manual/reference.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/troubleshooting.en.md",
+        "mode": "paired",
+        "partner": "docs/manual/troubleshooting.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/manual/troubleshooting.md",
+        "mode": "paired",
+        "partner": "docs/manual/troubleshooting.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/GETTY-SELECTION.en.md",
+        "mode": "paired",
+        "partner": "docs/ontology/GETTY-SELECTION.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/GETTY-SELECTION.md",
+        "mode": "generated",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/IPTC-CATALOGUE.en.md",
+        "mode": "paired",
+        "partner": "docs/ontology/IPTC-CATALOGUE.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/IPTC-CATALOGUE.md",
+        "mode": "generated",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/README.en.md",
+        "mode": "paired",
+        "partner": "docs/ontology/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/README.md",
+        "mode": "paired",
+        "partner": "docs/ontology/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/TAXONOMIE-PERSONNELLE.en.md",
+        "mode": "paired",
+        "partner": "docs/ontology/TAXONOMIE-PERSONNELLE.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/ontology/TAXONOMIE-PERSONNELLE.md",
+        "mode": "paired",
+        "partner": "docs/ontology/TAXONOMIE-PERSONNELLE.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/audit.en.md",
+        "mode": "paired",
+        "partner": "docs/redaction/audit.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/audit.md",
+        "mode": "paired",
+        "partner": "docs/redaction/audit.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/exceptions.en.md",
+        "mode": "paired",
+        "partner": "docs/redaction/exceptions.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/exceptions.md",
+        "mode": "paired",
+        "partner": "docs/redaction/exceptions.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/README.en.md",
+        "mode": "paired",
+        "partner": "docs/redaction/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/README.md",
+        "mode": "paired",
+        "partner": "docs/redaction/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/review-tutorial.en.md",
+        "mode": "paired",
+        "partner": "docs/redaction/review-tutorial.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/redaction/review-tutorial.md",
+        "mode": "paired",
+        "partner": "docs/redaction/review-tutorial.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/release-checklist.en.md",
+        "mode": "paired",
+        "partner": "docs/release-checklist.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/release-checklist.md",
+        "mode": "paired",
+        "partner": "docs/release-checklist.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/digikam-lab.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/digikam-lab.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/digikam-lab.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/digikam-lab.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/evaluation-recherche.en.md",
+        "mode": "redirect",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/evaluation-recherche.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/evaluation-search.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/evaluation-search.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/evaluation-recherche.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/export-xmp.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/export-xmp.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/export-xmp.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/export-xmp.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/phase-1.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/phase-1.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/phase-1.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/phase-1.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/phase-2.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/phase-2.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/phase-2.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/phase-2.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/revue-mots-cles.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/revue-mots-cles.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/revue-mots-cles.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/revue-mots-cles.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/taxonomie.en.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/taxonomie.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/tutorial/taxonomie.md",
+        "mode": "paired",
+        "partner": "docs/tutorial/taxonomie.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/TUTORIEL.en.md",
+        "mode": "paired",
+        "partner": "docs/TUTORIEL.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/TUTORIEL.md",
+        "mode": "paired",
+        "partner": "docs/TUTORIEL.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/validation/pilot-protocol.en.md",
+        "mode": "paired",
+        "partner": "docs/validation/pilot-protocol.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/validation/pilot-protocol.md",
+        "mode": "paired",
+        "partner": "docs/validation/pilot-protocol.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/validation/pilot-runbook.en.md",
+        "mode": "paired",
+        "partner": "docs/validation/pilot-runbook.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "docs/validation/pilot-runbook.md",
+        "mode": "paired",
+        "partner": "docs/validation/pilot-runbook.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "FAQ.en.md",
+        "mode": "paired",
+        "partner": "FAQ.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "FAQ.md",
+        "mode": "paired",
+        "partner": "FAQ.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "GOVERNANCE.en.md",
+        "mode": "paired",
+        "partner": "GOVERNANCE.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "GOVERNANCE.md",
+        "mode": "paired",
+        "partner": "GOVERNANCE.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "INSTALL.en.md",
+        "mode": "paired",
+        "partner": "INSTALL.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "INSTALL.md",
+        "mode": "paired",
+        "partner": "INSTALL.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "LICENSE-HEADER.en.md",
+        "mode": "paired",
+        "partner": "LICENSE-HEADER.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "LICENSE-HEADER.md",
+        "mode": "paired",
+        "partner": "LICENSE-HEADER.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "MAINTAINERS.en.md",
+        "mode": "paired",
+        "partner": "MAINTAINERS.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "MAINTAINERS.md",
+        "mode": "paired",
+        "partner": "MAINTAINERS.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "PRIVACY.en.md",
+        "mode": "paired",
+        "partner": "PRIVACY.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "PRIVACY.md",
+        "mode": "paired",
+        "partner": "PRIVACY.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "README.en.md",
+        "mode": "paired",
+        "partner": "README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "README.md",
+        "mode": "paired",
+        "partner": "README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "ROADMAP.md",
+        "mode": "inline",
+        "partner": null,
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "SECURITY.en.md",
+        "mode": "paired",
+        "partner": "SECURITY.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "SECURITY.md",
+        "mode": "paired",
+        "partner": "SECURITY.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "third_party/vocabularies/README.en.md",
+        "mode": "paired",
+        "partner": "third_party/vocabularies/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "third_party/vocabularies/README.md",
+        "mode": "paired",
+        "partner": "third_party/vocabularies/README.en.md",
+        "long_sentence_candidates": 0
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "command_pairs_checked": 57,
+    "limits": "Offline links only; anchors, reading level, STE vocabulary and WCAG conformity require further review."
+  },
+  "scope_counts": {
+    "inline": 5,
+    "paired": 112,
+    "historical": 6,
+    "generated": 2,
+    "redirect": 1
+  },
+  "dita": {
+    "files": 28,
+    "topic_pairs": 13,
+    "map_pairs": 1,
+    "official_dtd_validation": "passed with native XML reader",
+    "grammar_archive_sha256": "2189a73cdc8f1d10b9045418ad46c81c355eb52cad721116978a87a3006467dd"
+  },
+  "pdf": {
+    "french_pages": 16,
+    "english_pages": 15,
+    "rendered_page_review": "completed",
+    "command_blocks_per_language": 22,
+    "pdfua_verified": false,
+    "language_metadata": "fr-CA and en-CA"
+  },
+  "local_tests": {
+    "run": 84,
+    "passed": 82,
+    "skipped": 2,
+    "skip_reason": "symbolic-link permissions"
+  },
+  "pending": [
+    "beginner reader trial",
+    "timed 30-second README comprehension",
+    "actual keyboard test",
+    "full browser contrast test",
+    "narrow-screen test",
+    "screen reader test",
+    "STE dictionary audit",
+    "formal ISO 26514 verification",
+    "PDF/UA verification"
+  ]
+}

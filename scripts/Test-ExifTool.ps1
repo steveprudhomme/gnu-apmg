@@ -11,14 +11,14 @@ if (-not $ExifTool) {
     $ExifTool = Join-Path $workspaceRoot 'outils-locaux\exiftool-13.63\exiftool-13.63_64\exiftool.exe'
 }
 if (-not (Test-Path -LiteralPath $ExifTool -PathType Leaf)) {
-    throw 'ExifTool introuvable. Indiquez son chemin avec -ExifTool.'
+    throw 'ExifTool introuvable. Indiquez son chemin avec -ExifTool. / ExifTool not found. Set its path with -ExifTool.'
 }
 $previousExifTool = $env:GNU_APMG_EXIFTOOL
 $testExitCode = 1
 Push-Location -LiteralPath $projectRoot
 try {
     $env:GNU_APMG_EXIFTOOL = (Resolve-Path -LiteralPath $ExifTool).Path
-    Write-Host 'Tests synthetiques uniquement : aucune photo privee analysee.'
+    Write-Host 'Tests fictifs uniquement. Aucune photo privee analysee. / Synthetic tests only. No private photos analyzed.'
     & $Python -X utf8 -m unittest discover -s tests -p 'test_*.py' -v
     $testExitCode = $LASTEXITCODE
 }

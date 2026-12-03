@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import hashlib
 import json
 from pathlib import Path
@@ -135,7 +136,7 @@ def compare(lab):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = BilingualParser(description="Comparer des copies privées pour digiKam / Compare private copies for digiKam")
     sub = parser.add_subparsers(dest='command', required=True)
     new = sub.add_parser('prepare')
     new.add_argument('--export', required=True)
@@ -146,7 +147,7 @@ def main():
     try:
         result = prepare(args.export, args.lab) if args.command == 'prepare' else compare(args.lab)
     except (OSError, ValueError, ET.ParseError) as error:
-        parser.exit(1, f'Laboratory refused: {error}\n')
+        parser.exit(1, error_text(error))
     # Detailed metadata and paths remain exclusively in the private report.
     print(json.dumps({k: v for k, v in result.items() if k != 'results'}, ensure_ascii=False))
 

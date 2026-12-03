@@ -1,19 +1,44 @@
-# Publication des archives sources canoniques
+# Préparer une publication signée
 
-**Précondition :** Git `main` protégé, PR revue, tests et contrôles de secrets/NOTICE passés, licences et modèles audités, aucun fichier privé ni image dans l'historique, source correspondante disponible si binaires distribués. Fixer `vMAJOR.MINOR.PATCH`, créer un tag **annoté et signé** si possible (`git tag -s v0.1.0 -m 'Release v0.1.0'`), puis vérifier `git tag -v v0.1.0`.
+[English](release.en.md)
 
-Sur un environnement avec Git et GnuPG installés :
+Aucune version de production signée n’est disponible.
+Les tags de développement 0.3.0a1 et 0.3.0a2 repèrent du code ; ils ne prouvent pas une signature GnuPG.
+GnuPG est un outil de signature cryptographique.
 
-```sh
-name=photosemantique-0.1.0
-git archive --format=tar.gz --prefix="$name/" --output="$name.tar.gz" v0.1.0
-git archive --format=zip --prefix="$name/" --output="$name.zip" v0.1.0
-sha256sum "$name.tar.gz" "$name.zip" > "$name.sha256"
-gpg --armor --detach-sign --output "$name.tar.gz.asc" "$name.tar.gz"
-gpg --armor --detach-sign --output "$name.zip.asc" "$name.zip"
-gpg --armor --detach-sign --output "$name.sha256.asc" "$name.sha256"
-```
+## Conditions préalables
 
-Windows : utiliser Git Bash ou environnement possédant ces outils ; `Get-FileHash -Algorithm SHA256` pour vérifier les checksums. Vérification indépendante : `sha256sum -c <nom>.sha256`, `gpg --verify <archive>.asc <archive>`. Publier clé publique, empreinte de clé vérifiée hors bande, changelog, SBOM, NOTICE, instructions de source correspondante et hash des archives.
+Les [contrôles de publication](../release-checklist.md) doivent être documentés avant toute distribution.
+Ils couvrent tests, données privées, licences, composants inclus et source correspondante.
+Une protection de branche ou une revue n’est pas prouvée par sa mention dans un guide.
 
-MD5 / SHA-1 peuvent être produits **uniquement** pour l'interopérabilité historique si requis, mais ne suffisent pas pour l'intégrité sécuritaire. **SHA-256 et signature sont les contrôles obligatoires.** L'archive de ce blueprint n'est pas une release GPG signée.
+## Procédure de publication
+
+1. Choisissez la version à publier après revue.
+
+   Résultat attendu : version du paquet, code et journal des changements concordent.
+
+2. Créez les archives à partir du tag retenu.
+
+   Résultat attendu : chaque archive correspond au même état du code.
+
+3. Calculez les empreintes SHA-256 des archives.
+
+   Résultat attendu : chaque fichier possède une empreinte publiée.
+
+4. Signez les archives et le relevé d’empreintes avec la clé prévue.
+
+   Résultat attendu : les signatures détachées sont disponibles.
+
+5. Vérifiez les signatures depuis un environnement indépendant.
+
+   Résultat attendu : la clé et les fichiers correspondent aux valeurs attendues.
+
+6. Publiez les preuves et les instructions d’installation.
+
+   Résultat attendu : une personne peut vérifier la version, les archives, les licences et leur provenance.
+
+Les commandes exactes seront fixées pour la version et l’environnement de publication choisis.
+Cette page n’exécute aucune publication. Les anciennes commandes pour `photosemantique-0.1.0` étaient des exemples de conception.
+MD5 et SHA-1 ne remplacent pas les contrôles SHA-256 et les signatures prévus.
+Consultez les [licences](licenses.md) et la [feuille de route](../../ROADMAP.md).

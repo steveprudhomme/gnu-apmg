@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="rollback" xml:lang="fr-CA">
+  <title>Annuler un export de mots-clés</title>
+  <shortdesc>Retirez les compagnons nouveaux ou restaurez leurs versions sauvegardées dans le lot.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Le lot exporté et son journal sont disponibles, sans modification externe. Cette tâche est facultative.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Exécutez l’annulation si vous souhaitez retirer cet export.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-xmp-001'</codeblock>
+        </info>
+        <stepresult>Les compagnons du lot sont retirés ou restaurés ; les copies de photos restent présentes.</stepresult>
+      </step>
+      <step>
+        <cmd>Vérifiez le bilan.</cmd>
+        <stepresult>L’annulation est terminée ; une empreinte modifiée provoque un refus à examiner.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Le journal n’est pas une preuve cryptographique inviolable. Ne l’appliquez pas au laboratoire digiKam séparé.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

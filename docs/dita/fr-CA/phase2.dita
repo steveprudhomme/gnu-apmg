@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="phase2" xml:lang="fr-CA">
+  <title>Analyser une copie localement</title>
+  <shortdesc>Obtenez des propositions de vision et de texte.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Python disponible, espace libre suffisant et copie privée prête. Les téléchargements peuvent utiliser plusieurs Go.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Préparez les dépendances et modèles optionnels.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Setup-Phase2.ps1 -DownloadVisionModel -DownloadOcrModels</codeblock>
+        </info>
+        <stepresult>L’environnement .venv-phase2 et les modèles locaux sont disponibles.</stepresult>
+      </step>
+      <step>
+        <cmd>Lancez l’analyse vers un nouveau dossier privé.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-Phase2.ps1 -SourceFile 'D:\Photos\essai.heic' -OutputDirectory 'D:\EtatPrive\essai-001' -Vision -Ocr</codeblock>
+        </info>
+        <stepresult>prepared, vision.jsonl et ocr.jsonl sont disponibles si chaque étape réussit.</stepresult>
+      </step>
+      <step>
+        <cmd>Vérifiez les bilans de traitement.</cmd>
+        <stepresult>Chaque succès indique completed ; incomplete_response reste un échec.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Le dérivé est une image de travail réduite à 1 600 pixels sur le grand côté. La fidélité HDR n’est pas garantie.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

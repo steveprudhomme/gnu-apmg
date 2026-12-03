@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="review" xml:lang="fr-CA">
+  <title>Relire et enregistrer les mots-clés</title>
+  <shortdesc>Conservez des décisions humaines distinctes des propositions.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Environnement Phase 2 et analyses privées disponibles. Les chemins sont fictifs.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Créez une session privée.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open</codeblock>
+        </info>
+        <stepresult>review.sqlite et review.html sont créés ; la page s’ouvre.</stepresult>
+      </step>
+      <step>
+        <cmd>Examinez l’aperçu de chaque objet.</cmd>
+        <stepresult>Vous pouvez comparer la proposition à la photo.</stepresult>
+      </step>
+      <step>
+        <cmd>Lisez les définitions des concepts candidats.</cmd>
+        <stepresult>Le sens choisi est justifié ; planeur peut correspondre à Getty 300211102, gliders (aircraft).</stepresult>
+      </step>
+      <step>
+        <cmd>Choisissez les concepts pertinents.</cmd>
+        <stepresult>Seuls les choix voulus sont cochés.</stepresult>
+      </step>
+      <step>
+        <cmd>Choisissez « Valider ces mots-clés / Confirm these keywords » ou « Rejeter la proposition / Reject the suggestion ».</cmd>
+        <stepresult>Une décision en attente apparaît.</stepresult>
+      </step>
+      <step>
+        <cmd>Choisissez « Exporter mes décisions / Export my decisions ».</cmd>
+        <stepresult>Un fichier JSON de brouillon est téléchargé.</stepresult>
+      </step>
+      <step>
+        <cmd>Importez le fichier téléchargé.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -DecisionsFile 'C:\Telechargements\gnu-apmg-decisions-EXEMPLE-r0.json' -Actor 'moi'</codeblock>
+        </info>
+        <stepresult>Une nouvelle révision contient les décisions. Le chemin du téléchargement doit correspondre au fichier réel.</stepresult>
+      </step>
+      <step>
+        <cmd>Fermez l’ancien onglet.</cmd>
+        <stepresult>La page périmée n’est plus utilisée.</stepresult>
+      </step>
+      <step>
+        <cmd>Rouvrez review.html.</cmd>
+        <stepresult>La nouvelle révision est visible.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Les clics seuls ne modifient pas la base. L’acteur est déclaré, sans authentification.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

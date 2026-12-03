@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import json
 from pathlib import Path
 import unicodedata
@@ -48,7 +49,7 @@ def search(query, include_retired=False, source='iptc'):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='GNU APMG vocabulary lookup; no photo tagging')
+    parser = BilingualParser(description='Chercher un concept sans annoter de photo / Find a concept without tagging a photo')
     parser.add_argument('query')
     parser.add_argument('--source', choices=['iptc', 'getty'], default='iptc')
     parser.add_argument('--include-retired', action='store_true')

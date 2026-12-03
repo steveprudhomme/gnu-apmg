@@ -1,12 +1,27 @@
-# Checklist avant une release signée
+# Contrôles avant une publication signée
 
-- [ ] Branches protégées, PR revue, CI GitHub vérifiée
-- [ ] Texte GPLv3 intégral, avis, droits d’auteur et source correspondante
-- [ ] Versions/digests des dépendances et modèles verrouillés
-- [ ] SBOM réellement produit à partir des paquets, poids et binaires distribués
-- [ ] Licences tierces vérifiées humainement, NOTICE et obligations satisfaites
-- [ ] Contrôle robuste de secrets et inspection de tout l’historique
-- [ ] Test offline et absence de photos, GPS, identités et biométrie dans les artefacts publics
-- [ ] Archives `.tar.gz` et `.zip`, empreintes SHA-256, signatures GnuPG `.asc`
-- [ ] Clé publique, tag signé, changelog et guide d’installation publiés
-- [ ] Démonstration avec images synthétiques de 4 minutes maximum, ou indisponibilité affichée
+[English](release-checklist.en.md)
+
+Cette liste prépare une publication future ; aucune case ne constitue une preuve sans résultat associé.
+Une nomenclature logicielle (SBOM) liste les composants réellement distribués.
+
+- [ ] Revue de la proposition et contrôles automatiques associés consignés.
+- [ ] Protections de branche réelles vérifiées.
+- [ ] Texte GPL intégral, avis d’auteur et source correspondante disponibles.
+- [ ] Versions et empreintes des dépendances et modèles inclus relevées.
+- [ ] SBOM produit à partir des éléments distribués.
+- [ ] Licences, attributions et obligations relues humainement.
+- [ ] Fichier NOTICE cohérent avec le manifeste approprié.
+- [ ] Secrets et historique inspectés.
+- [ ] Photos, coordonnées, identités et sorties privées absentes des archives publiques.
+- [ ] Essais hors ligne et limites consignés.
+- [ ] Archives, empreintes SHA-256 et signatures vérifiables produites.
+- [ ] Clé publique et empreinte vérifiée par un canal distinct disponibles.
+- [ ] Version, changements et installation cohérents en français et en anglais.
+- [ ] Vidéo de 4 minutes maximum disponible, ou indisponibilité indiquée.
+- [ ] Contrôles d’accessibilité réalisés et limites restantes déclarés.
+
+Le clavier, le contraste, l’écran étroit et la lecture par un débutant n’ont pas été validés dans cette révision documentaire.
+Les cibles WCAG 2.2 AA et 3.1.5 AAA ne sont pas une conformité établie.
+Le texte intégral ISO/IEC/IEEE 26514:2022 est indisponible ; aucune conformité ISO n’est revendiquée.
+Consultez la [procédure de publication](legal/release.md) et les [règles de rédaction](redaction/README.md).

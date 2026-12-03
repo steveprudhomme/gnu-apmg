@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import base64
 from collections import defaultdict
 import json
@@ -206,7 +207,7 @@ def evaluate(paths, references, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = BilingualParser(description="Mesurer les erreurs avec des réponses humaines / Measure errors against human answers")
     parser.add_argument('command', choices=('template','score','page'))
     parser.add_argument('--observations', type=Path, nargs='+', required=True)
     parser.add_argument('--references', type=Path)
@@ -222,7 +223,7 @@ def main():
             result = template(args.observations,args.output) if args.command=='template' else evaluate(args.observations,args.references,args.output)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError) as error:
-        parser.exit(1, f'Evaluation refused: {error}\n')
+        parser.exit(1, error_text(error))
 
 
 if __name__ == '__main__':

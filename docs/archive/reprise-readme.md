@@ -1,3 +1,7 @@
+> **Archive historique — ne pas utiliser comme procédure actuelle.**
+> Le texte source ci-dessous est conservé intégralement, avec ses affirmations de l’époque.
+> [English historical companion](reprise-readme.en.md) · [Guide actuel](../../README.md) · [Exception documentée](../redaction/exceptions.md).
+
 # GNU Automatic Picture Metadata generator (GNU APMG)
 
 Ancien nom du projet : PhotoSémantique. Dépôt GitHub : [steveprudhomme/gnu-apmg](https://github.com/steveprudhomme/gnu-apmg).

@@ -1,93 +1,96 @@
 # GNU Automatic Picture Metadata generator (GNU APMG)
 
-> **Pré-alpha 0.3.0a2.** La Phase 1 est implémentée et testée sur des données fictives ; un pilote de 200 copies privées a été validé en lecture seule, dont 100 HEIC. La Phase 2 dispose de commandes expérimentales de préparation, vision locale et OCR CPU ; sa qualité reste à évaluer humainement.
+[Read this page in English](README.en.md)
 
-[English overview](README.en.md) · [Changements / Changes](CHANGELOG.md)
+GNU APMG inventorie vos photos et propose des métadonnées, les informations qui les décrivent, sur votre ordinateur.
+Vous choisissez les mots-clés ; les propositions automatiques ne garantissent pas leur exactitude et les photos originales restent inchangées.
 
-Nouveau : [évaluation humaine et recherche textuelle locale](docs/tutorial/evaluation-recherche.md) ([English guide](docs/tutorial/evaluation-search.en.md)). Références non préremplies, métriques objets/OCR/descriptions et index FTS5 des propositions avec provenance. Une page locale bilingue permet de préparer les références humaines avec des aperçus privés et un export volontaire. Aucun résultat de précision sur les photos privées n'est inventé ; ce premier index n'est pas une recherche vectorielle.
+**Gratuit, libre et open source**, sous [GNU GPL version 3 uniquement](COPYING), sans garantie.
+**Préalpha 0.3.0a3** : logiciel expérimental, sans cadence de publication promise ni rattachement officiel à GNU.
 
-**Licence : [GNU General Public License version 3 (GPL-3.0-only)](COPYING).** Projet public dès son premier commit ; aucun fichier privé ou photographie personnelle dans Git.
+![Les photos sont lues ; un inventaire local est écrit dans un dossier séparé.](docs/images/phase1-pipeline.svg)
 
-Dépôt : [steveprudhomme/gnu-apmg](https://github.com/steveprudhomme/gnu-apmg). Ancien nom : PhotoSémantique. Le module Python conserve ce nom pour compatibilité. Le nom du projet ne revendique aucun rattachement officiel à GNU.
+Ce schéma illustre le parcours d’inventaire ; ce n’est pas une capture d’interface. Aucune vidéo de démonstration n’est disponible.
 
+## Préparer le premier essai
 
-Validation du 15 novembre 2026 : **ExifTool 13.63 réel**, 19 tests réussis et 2 ignorés. Deux scans sur **100 HEIC, 50 JPG et 50 PNG** : zéro erreur et empreintes originales inchangées. La compatibilité HEIC concerne ici les métadonnées et le hachage ; affichage, conversion et analyse IA restent à valider.
+- **Python 3.12 ou plus récent** est requis. Le module Python conserve le nom `photosemantique`.
+- **Windows** est le système vérifié. Linux figure dans les contrôles automatisés du dépôt, sans garantie du parcours HEIC complet.
+- HEIC est un format d’image. Sa préparation utilise les bibliothèques facultatives Pillow et pillow-heif.
+- Le noyau d’inventaire ne demande aucun paquet Python supplémentaire. ExifTool ajoute la lecture des métadonnées intégrées.
+- La vision propose des descriptions et des objets. Elle utilise Ollama, un outil qui exécute un modèle d’intelligence artificielle local.
+- Le poste pilote de vision possède une NVIDIA RTX 4070 de **12 Go**. Ollama et cette carte servent à la vision ; le noyau n’en dépend pas.
+- La reconnaissance optique de caractères (OCR) propose le texte présent dans une image ; elle utilise les paquets facultatifs PaddleOCR et PaddlePaddle.
 
-Relancer les tests : `& .\scripts\Test-ExifTool.ps1` depuis PowerShell à la racine du dépôt. [Résultats et tutoriel](docs/tutorial/phase-1.md).
+Le [guide d’installation](INSTALL.md) détaille les dépendances facultatives, les modèles et leurs téléchargements de plusieurs Go.
 
-## Phase 2 expérimentale
+## Vérifier le démarrage sans installation
 
-Préparation HEIC vérifiée sur 10 copies. OCR réel testé sur une mire et 3 dérivés HEIC. Vision Qwen3-VL 8B : 2 dérivés HEIC sur 3 acceptés ; une réponse tronquée est explicitement refusée. Toutes les observations restent des propositions. **29 tests locaux : 27 réussis, 2 ignorés.**
+Ces commandes PowerShell s’exécutent depuis le dossier du dépôt, où se trouve ce README.
+Elles ne créent aucune sortie privée et n’installent rien sur votre ordinateur.
 
-[Guide illustré et scripts Phase 2](docs/tutorial/phase-2.md). Les modèles et dépendances optionnelles sont installés séparément ; aucun média ni modèle binaire dans Git.
+1. Vérifiez la version de Python.
 
-## Taxonomie fondée sur des référentiels éprouvés
+   ```powershell
+   py --version
+   ```
 
-[Guide des photographies personnelles](docs/ontology/TAXONOMIE-PERSONNELLE.md) et [catalogue local filtrable](docs/ontology/catalogue.html) : **1 059 thèmes IPTC actifs**, 335 retirés conservés, **17 vues de vie personnelle** et 22 concepts Getty AAT complémentaires. Pas d’étiquetage automatique des photos à ce stade.
+   Résultat attendu : Python 3.12 ou plus récent.
 
-Les données de vocabulaire gardent leurs licences **CC BY 4.0 (IPTC)** et **ODC-By 1.0 (Getty)**, distinctes de la GPL du code. [Attributions et transformations](third_party/vocabularies/README.md).
+2. Vérifiez la version de GNU APMG.
 
-## Mission
+   ```powershell
+   py -m photosemantique --version
+   ```
 
-Les mots-clés validés peuvent désormais être [exportés en compagnons XMP sur des copies](docs/tutorial/export-xmp.md), avec plan préalable, identifiants de concepts, contrôle d'intégrité et journal d'annulation. Relecture ExifTool vérifiée sur deux HEIC ; compatibilité GUI digiKam encore à tester. Les originaux restent inchangés.
+   Résultat attendu : `GNU APMG 0.3.0a3`.
 
-Le [laboratoire digiKam et son tutoriel illustré](docs/tutorial/digikam-lab.md) sont prêts : deux copies supplémentaires, configuration/base dédiées et comparaison avant/après. L'essai visuel et l'aller-retour restent à réaliser ; aucune réussite digiKam n'est déduite des tests de fichiers. Suite locale actuelle : **73 tests, 71 réussis et 2 ignorés** (permissions de liens symboliques).
+3. Affichez l’aide.
 
-La [revue privée des mots-clés](docs/tutorial/revue-mots-cles.md) est disponible : propositions lexicales, sélection manuelle, correction ou rejet, export du brouillon puis import explicite dans un journal local. Aucune proposition n'est acceptée automatiquement et les analyses/images initiales restent inchangées.
+   ```powershell
+   py -m photosemantique --help
+   ```
 
-Inventorier récursivement des photographies en lecture seule, analyser localement les scènes, objets et textes, puis préparer un enrichissement documentaire pérenne au moyen des standards IPTC/XMP et d'une base de connaissances locale. L'IA doit proposer ; un humain confirme les éléments incertains. Tous les calculs et les données privées restent sur l'ordinateur de l'utilisateur.
+   Résultat attendu : les commandes `scan` et `report` apparaissent.
 
-## Ce que le projet ne fait pas
+Le [tutoriel d’inventaire](docs/tutorial/phase-1.md) poursuit avec vos copies de photos.
+Toutes les sorties privées doivent rester hors des dossiers de photos et du dépôt Git, l’historique public du projet.
 
-- Il n'envoie **aucune** photographie, empreinte faciale ou coordonnée GPS à une API externe ; aucun géocodage public par défaut.
-- Il ne prétend pas identifier une personne, une adresse précise ou un modèle d'objet avec certitude.
-- Il ne modifie pas les images originales pendant les phases 1 et 2.
-- Il ne remplace pas digiKam ou Immich comme galerie ; il vise l'interopérabilité avec des outils existants.
-- Il offre une CLI d’inventaire pré-alpha ; l’interface web et la vidéo de démonstration restent à réaliser.
+## Distinguer les fonctions disponibles et prévues
 
-## Cible technique
+| État | Fonction |
+| --- | --- |
+| Disponible | Inventaire et détection des copies exactes par SHA-256, une empreinte calculée sur le contenu du fichier. |
+| Disponible avec ExifTool | Lecture des métadonnées intégrées. L’option `--no-exif` permet un essai sans cette lecture. |
+| Expérimental, disponible avec dépendances facultatives | Préparation HEIC, propositions de vision et OCR. |
+| Disponible | Revue humaine des mots-clés et export de compagnons XMP, fichiers d’annotations placés près de nouvelles copies. |
+| Disponible | Préparation de références humaines, réponses vérifiées pour mesurer les erreurs, et recherche locale par mots. |
+| Prévu, non implémenté | Géocodage, c’est-à-dire retrouver un lieu, et reconnaissance faciale. |
+| Prévu, non implémenté | Recherche vectorielle, par proximité de représentations numériques, et graphe d’événements, reliant des événements. |
 
-Windows 11, Python **3.12+** et ExifTool pour la Phase 1. La CLI d’inventaire s’exécute également sur d’autres systèmes avec Python ; les tests automatiques ciblent Windows et Linux. Phase 2 expérimentale : Ollama et NVIDIA RTX 4070 / 12 Go VRAM, description locale (Qwen3-VL 8B quantifié) et OCR PaddleOCR. Les versions de ces outils devront être verrouillées avant leur distribution.
+## Comprendre les résultats et les limites
 
-## Architecture en bref
+- Le pilote de Phase 1 a inventorié **200 copies : 100 HEIC, 50 JPG et 50 PNG**, sans empreinte modifiée.
+- L’évaluation actuelle contient **54 observations sur 3 photos privées**, issues de cinq fichiers d’analyse.
+- **Zéro référence humaine d’évaluation** est remplie ; les mesures de qualité restent indéfinies (`null`).
+- Les décisions de mots-clés forment une revue distincte ; elles ne remplacent pas les références d’évaluation.
+- La vision a accepté deux essais HEIC sur trois et refusé une réponse incomplète ; cela ne prouve aucune précision générale.
+- Le README vise une compréhension en **30 secondes**. Aucun essai chronométré avec un lecteur n’a été réalisé.
+- L’export XMP concerne seulement de nouvelles copies. Les copies gardent leurs métadonnées intégrées et restent privées.
+- Le test dans l’interface graphique digiKam et l’aller-retour des annotations restent en attente.
+- Aucune version binaire signée n’est disponible. Les objectifs de lisibilité et d’accessibilité ne constituent pas des validations réalisées.
 
-Interfaces contractuelles de ligne de commande ou de processus : `inventory -> observations -> validation -> export`. Chaque composant peut être exécuté, remplacé, testé et mis à jour indépendamment ; aucune importation circulaire. Le modèle de données conserve les informations d'origine, les observations IA et la validation humaine séparément.
+Le [bilan de révision](docs/redaction/audit.md) donne les résultats des contrôles et les vérifications restantes.
 
-## Démarrer la Phase 1
+## Découvrir la suite et participer
 
-Depuis la racine du dépôt, avec Python 3.12+ et ExifTool installé localement :
-
-```powershell
-py -m photosemantique scan "C:\Photos\Pilote" --db "C:\PhotoSemantique-Etat\inventaire.sqlite" --exiftool "C:\Outils\ExifTool\exiftool.exe"
-py -m photosemantique report --db "C:\PhotoSemantique-Etat\inventaire.sqlite"
-py -m unittest discover -s tests -p 'test_*.py'
-```
-
-Pour tester sans ExifTool, `--no-exif` effectue l'inventaire **sans extraction documentaire**, ce qui est explicitement indiqué dans les résultats. La base doit être placée **en dehors du répertoire photo et du dépôt Git**. Le programme ne suit pas les liens symboliques et conserve séparément les chemins et les empreintes SHA-256.
-
-**[Tutoriel illustré étape par étape](docs/tutorial/phase-1.md)** : explications, diagrammes SVG, exécution synthétique vérifiée et contrôle d’intégrité PowerShell.
-
-![Pipeline en lecture seule de GNU APMG](docs/images/phase1-pipeline.svg)
-
-## Exemple de sortie conceptuelle de Phase 2 (non généré)
-
-```json
-{"photo_id":"sha256:<empreinte>","observation":{"type":"object","concept":"aircraft","label_fr":"avion","source":"qwen3-vl-8b","status":"suggested","confidence":null},"text_ocr":[{"literal":"C-FABC","status":"suggested"}]}
-```
-
-La confiance n'est pas une probabilité calibrée par défaut : `null` signifie absence d'étalonnage. Le code ne doit pas transformer une hypothèse en fait acquis.
-
-## Installer, contribuer, vérifier
-
-- [INSTALL.md](INSTALL.md) — préparation et limites de l'installation.
-- [ROADMAP.md](ROADMAP.md) — objectifs, critères de succès, responsables.
-- [Architecture](docs/architecture/overview.md) — modules et contrats.
-- [Protocole pilote](docs/validation/pilot-protocol.md) — 100 à 200 photographies privées, hors Git.
-- [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md).
-- [Sources, licences et réserves](docs/legal/licenses.md).
-
-**Courte vidéo de démonstration (maximum 4 min) :** non disponible à ce stade. [Storyboard et critères de publication](docs/demo/README.md). Aucun faux lien vidéo.
-
-## À propos de la licence
-
-Tout code original du projet est proposé sous `GPL-3.0-only`. Les outils tiers ne changent pas de licence ; leurs obligations sont recensées séparément. La compatibilité d'un ensemble distribué n'est pas automatiquement garantie par la présence d'une licence compatible sur une page d'accueil.
+- [Installer GNU APMG](INSTALL.md) et [choisir une tâche dans le manuel](docs/manual/README.md).
+- [Lire les sources DITA du manuel](docs/dita/README.md), un format de documentation organisé par sujets.
+- [Manuel PDF français](output/pdf/gnu-apmg-manual-fr.pdf) et [manuel PDF anglais](output/pdf/gnu-apmg-manual-en.pdf).
+- Ces PDF sont produits depuis DITA avec LaTeX/XeLaTeX, des outils de composition. Les pages rendues et les commandes ont été vérifiées. La certification PDF/UA reste ouverte.
+- [Résoudre un problème](docs/manual/troubleshooting.md) et [consulter les questions fréquentes](FAQ.md).
+- [Contribuer au projet](CONTRIBUTING.md) et [lire le code de conduite](CODE_OF_CONDUCT.md).
+- [Consulter les changements](CHANGELOG.md) et [les travaux prévus](ROADMAP.md).
+- [Signaler un problème sur GitHub Issues](https://github.com/steveprudhomme/gnu-apmg/issues).
+- [Comprendre la gouvernance](GOVERNANCE.md) et [protéger les données privées](PRIVACY.md).
+- [Consulter les licences propres aux vocabulaires](third_party/vocabularies/README.md) et [le dépôt public GNU APMG](https://github.com/steveprudhomme/gnu-apmg).

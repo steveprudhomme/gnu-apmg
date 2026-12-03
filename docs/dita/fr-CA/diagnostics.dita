@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="diagnostics" xml:lang="fr-CA">
+  <title>Dépannage par symptôme</title>
+  <shortdesc>Chaque symptôme propose une action et un résultat vérifiable.</shortdesc>
+  <refbody>
+    <section>
+      <title>Symptômes courants</title>
+      <simpletable>
+        <sthead>
+          <stentry>Symptôme</stentry>
+          <stentry>Cause possible</stentry>
+          <stentry>Action</stentry>
+          <stentry>Résultat attendu</stentry>
+        </sthead>
+        <strow>
+          <stentry>ExifTool introuvable</stentry>
+          <stentry>Chemin local absent ou incorrect.</stentry>
+          <stentry>Vérifiez la version avec le chemin réel et -ver.</stentry>
+          <stentry>Un numéro de version apparaît.</stentry>
+        </strow>
+        <strow>
+          <stentry>Code de scan 2</stentry>
+          <stentry>Au moins un fichier a une erreur.</stentry>
+          <stentry>Examinez les erreurs privées dans scan_items.</stentry>
+          <stentry>Chaque échec a une cause identifiée.</stentry>
+        </strow>
+        <strow>
+          <stentry>Sortie refusée</stentry>
+          <stentry>Emplacement interdit ou sortie déjà présente.</stentry>
+          <stentry>Choisissez une sortie neuve hors des sources et de Git.</stentry>
+          <stentry>Le nouvel emplacement est accepté.</stentry>
+        </strow>
+        <strow>
+          <stentry>incomplete_response</stentry>
+          <stentry>La réponse de vision est tronquée.</stentry>
+          <stentry>Conservez ce résultat comme échec.</stentry>
+          <stentry>Aucune observation tronquée n’est acceptée.</stentry>
+        </strow>
+        <strow>
+          <stentry>Choix non conservés</stentry>
+          <stentry>Les clics sont encore un brouillon.</stentry>
+          <stentry>Importez le fichier de décisions exporté.</stentry>
+          <stentry>La révision de session augmente.</stentry>
+        </strow>
+        <strow>
+          <stentry>Ancienne révision refusée</stentry>
+          <stentry>Le brouillon vient d’une page périmée.</stentry>
+          <stentry>Repartez de review.html à la révision actuelle.</stentry>
+          <stentry>Le nouveau brouillon vise cette révision.</stentry>
+        </strow>
+        <strow>
+          <stentry>Annulation refusée</stentry>
+          <stentry>Un fichier ne correspond plus au journal.</stentry>
+          <stentry>Comparez le lot aux empreintes du journal privé.</stentry>
+          <stentry>La modification externe est identifiée.</stentry>
+        </strow>
+        <strow>
+          <stentry>Mesure null</stentry>
+          <stentry>Référence absente ou dénominateur nul.</stentry>
+          <stentry>Vérifiez les champs réellement annotés.</stentry>
+          <stentry>Absence vérifiée et champ non annoté restent distincts.</stentry>
+        </strow>
+        <strow>
+          <stentry>Aucun résultat de recherche</stentry>
+          <stentry>Mot absent ou filtre trop restrictif.</stentry>
+          <stentry>Vérifiez le mot et le type recherchés.</stentry>
+          <stentry>La requête correspond au texte réellement proposé.</stentry>
+        </strow>
+        <strow>
+          <stentry>FTS5 absent</stentry>
+          <stentry>SQLite ne fournit pas le moteur textuel requis.</stentry>
+          <stentry>Utilisez une installation SQLite avec FTS5.</stentry>
+          <stentry>La création d’index réussit sans téléchargement d’extension.</stentry>
+        </strow>
+      </simpletable>
+      <p>Les noms, chemins, photos et textes privés restent locaux. Un résumé public ne doit pas les révéler.</p>
+    </section>
+  </refbody>
+</reference>

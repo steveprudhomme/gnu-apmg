@@ -115,15 +115,15 @@ def render():
     getty_lines = ['# Getty AAT — sélection pour les objets et la nature', '',
         'Contains information from the J. Paul Getty Trust, Getty Research Institute, Art & Architecture Thesaurus, which is made available under the ODC Attribution License.',
         'Licence : https://opendatacommons.org/licenses/by/1-0/. Français ci-dessous : traduction éditoriale GNU APMG, pas libellé officiel Getty. Sélection limitée, non exhaustive.', '',
-        '| Présentation française GNU APMG | Libellé anglais Getty | Identifiant officiel |', '| --- | --- | --- |']
+        '| Présentation française GNU APMG | Libellé anglais Getty | Identifiant officiel / Official identifier |', '| --- | --- | --- |']
     for c in getty_concepts:
         getty_lines.append('| '+c['editorial_label_fr']+' | '+c['labels']['en']+' | ['+c['uri'].rsplit('/',1)[-1]+']('+c['uri']+') |')
     getty_lines += ['', '## Ambiguïtés exclues', '',
         'Les résultats de recherche bruts incluaient des oiseaux décoratifs, des dogs utilisés en menuiserie, des gliders de mobilier, des plants industriels et des bridges de musique. Ils ne sont pas des équivalents des animaux, plantes ou moyens de transport. Aucun exactMatch entre IPTC et Getty n’est ajouté.']
     outputs[DOCS/'GETTY-SELECTION.md'] = '\n'.join(getty_lines)+'\n'
     # Static offline catalogue: public vocabulary data only, no image or runtime CDN.
-    options = '<option value="">Tous les thèmes officiels</option>'+''.join(
-        '<option value="'+html.escape(g['id'])+'">'+html.escape(g['label_fr'])+'</option>' for g in profiles['groups'])
+    options = '<option value="">Tous les thèmes / All topics</option>'+''.join(
+        '<option value="'+html.escape(g['id'])+'">'+html.escape(g['label_fr']+' / '+g['label_en'])+'</option>' for g in profiles['groups'])
     rows = []
     for c in concepts:
         terms = label(c)+' '+c['labels'].get('en-US','')+' '+c['code']
@@ -131,11 +131,11 @@ def render():
         rows.append('<tr data-id="'+html.escape(c['uri'])+'" data-search="'+html.escape(normalize(terms),quote=True)+'" data-retired="'+str(bool(c['retired'])).lower()+'"><td>'+html.escape(label(c))+('</td><td>'+html.escape(c['labels'].get('en-US','')))+('</td><td>'+html.escape(parents))+'</td><td><a href="'+html.escape(c['uri'],quote=True)+'">'+html.escape(c['code'])+'</a>'+(' · RETIRÉ' if c['retired'] else '')+'</td></tr>')
     page = '''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNU APMG · Catalogue IPTC</title>
 <style>body{font:17px system-ui;max-width:1450px;margin:35px auto;padding:0 20px;color:#172b42;background:#f4f7fb}input,select{font:inherit;padding:12px;margin:6px}table{border-collapse:collapse;width:100%;background:white}td,th{padding:12px;text-align:left;border-bottom:1px solid #d9e1e9}th{background:#19324c;color:white}a{color:#115c9d}tr[hidden]{display:none}</style>
-<h1>GNU APMG · Catalogue des thèmes IPTC</h1><p>Consultation locale, sans photo ni requête réseau automatique. Copyright IPTC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Présentation adaptée FR/EN par GNU APMG. Version '''+html.escape(original['dateReleased'])+'''.</p>
-<p>Les vues « vie personnelle » sont une sélection éditoriale GNU APMG, pas une nouvelle hiérarchie IPTC. Un thème n'est pas une preuve visuelle ni une identification d'espèce.</p>
-<input id="q" aria-label="Rechercher un thème" placeholder="Mariage, jardinage, anniversaire…"><select id="group" aria-label="Situation de vie">'''+options+'''</select><label><input type="checkbox" id="retired">Inclure les termes retirés</label><p id="count" aria-live="polite"></p>
-<table><thead><tr><th>Français (ou anglais si absent)</th><th>Anglais</th><th>Parents officiels</th><th>Identifiant officiel</th></tr></thead><tbody>'''+''.join(rows)+'''</tbody></table>
-<script>const groups='''+json.dumps(memberships,ensure_ascii=True).replace('<','\\u003c')+''';const rows=[...document.querySelectorAll('tbody tr')];function update(){const q=document.getElementById('q').value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const group=document.getElementById('group').value;const members=group?new Set(groups[group]):null;const retired=document.getElementById('retired').checked;let n=0;for(const row of rows){row.hidden=(!retired&&row.dataset.retired==='true')||!row.dataset.search.includes(q)||(members&&!members.has(row.dataset.id));if(!row.hidden)n++;}document.getElementById('count').textContent=n+' concepts affichés';}for(const id of ['q','group','retired'])document.getElementById(id).addEventListener('input',update);update();</script></html>'''
+<h1>GNU APMG · Thèmes IPTC / IPTC topics</h1><p>Consultation locale, sans photo ni envoi automatique. / Local lookup, no photos or automatic uploads. Copyright IPTC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Présentation adaptée FR/EN par GNU APMG. Version '''+html.escape(original['dateReleased'])+'''.</p>
+<p>Les groupes personnels sont nos choix de navigation. / Personal groups are our navigation choices. Un thème ne prouve pas le contenu d’une photo. / A topic does not prove photo content.</p>
+<input id="q" aria-label="Rechercher un thème / Find a topic" placeholder="Chercher / Search"><select id="group" aria-label="Situation de vie / Life situation">'''+options+'''</select><label><input type="checkbox" id="retired">Inclure les termes retirés / Include retired terms</label><p id="count" aria-live="polite"></p>
+<table><thead><tr><th>Français ou anglais / French or English</th><th>English</th><th>Parents officiels / Broader concepts</th><th>Identifiant officiel / Official identifier</th></tr></thead><tbody>'''+''.join(rows)+'''</tbody></table>
+<script>const groups='''+json.dumps(memberships,ensure_ascii=True).replace('<','\\u003c')+''';const rows=[...document.querySelectorAll('tbody tr')];function update(){const q=document.getElementById('q').value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const group=document.getElementById('group').value;const members=group?new Set(groups[group]):null;const retired=document.getElementById('retired').checked;let n=0;for(const row of rows){row.hidden=(!retired&&row.dataset.retired==='true')||!row.dataset.search.includes(q)||(members&&!members.has(row.dataset.id));if(!row.hidden)n++;}document.getElementById('count').textContent=n+' concepts affichés / displayed concepts';}for(const id of ['q','group','retired'])document.getElementById(id).addEventListener('input',update);update();</script></html>'''
     outputs[DOCS/'catalogue.html'] = page
     return outputs
 

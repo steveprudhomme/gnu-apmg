@@ -1,0 +1,984 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\usepackage{longtable,array,fvextra,xcolor}
+\usepackage{titlesec,fancyhdr,hyperref,needspace}
+\definecolor{navy}{HTML}{18314A}
+\definecolor{teal}{HTML}{17674E}
+\definecolor{blue}{HTML}{115C9D}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={GNU APMG contributors}}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.7em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{16pt}
+\renewcommand{\arraystretch}{1.25}
+\linespread{1.1}
+\emergencystretch=3em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{GNU APMG}\fancyhead[R]{0.3.0a3}
+\fancyfoot[C]{\thepage}
+\hypersetup{pdftitle={GNU APMG - User manual},pdflang={en-CA}}
+\begin{document}
+\begin{titlepage}
+\vspace*{20mm}
+{\Huge\bfseries\color{navy} GNU APMG}\par
+{\LARGE User manual}\par
+{\large Describe and find your photos locally}\par
+\vspace{10mm}
+Version 0.3.0a3 - 2026-12-03\par
+\vspace{8mm}
+Experimental pre-release. Examples are fictional. Original photos stay unchanged.\par
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\centering Photos  ->  Suggestions  ->  Human decisions  ->  Copies + XMP}}
+\end{center}
+The diagram follows a photo: analyze, choose, then export on copies.\par
+\vfill
+DITA validity does not prove PDF accessibility. A beginner trial remains pending.\par
+\end{titlepage}
+\renewcommand{\contentsname}{Find a task}
+\tableofcontents\clearpage
+\Needspace{8\baselineskip}\section{Prepare a first installation}\label{topic-installation}
+Prepare Python and ExifTool before inventory.\par
+
+    
+      Windows 11, PowerShell and project sources available. Paths are fictional.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Open PowerShell at the project root.}\par
+
+        \begin{quote}README.md and pyproject.toml are in the current folder.\end{quote}
+
+      
+
+      \item 
+        \textbf{Check Python.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+py --version
+\end{Verbatim}
+
+        
+        \begin{quote}The version is 3.12 or later.\end{quote}
+
+      
+
+      \item 
+        \textbf{Check GNU APMG.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+py -m photosemantique --version
+\end{Verbatim}
+
+        
+        \begin{quote}The command displays GNU APMG 0.3.0a3.\end{quote}
+
+      
+
+      \item 
+        \textbf{Install ExifTool from its official site, exiftool.org.}\par
+
+        \begin{quote}The executable and its exiftool\_files folder remain together.\end{quote}
+
+      
+
+      \item 
+        \textbf{Check your local executable.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& 'C:\Outils\ExifTool\exiftool.exe' -ver
+\end{Verbatim}
+
+        
+        \begin{quote}A version number appears; the recorded pilot used 13.63.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      The core is ready for inventory. No model installation is needed for this step.\par
+
+    
+  
+    \href{https://exiftool.org/}{Official ExifTool site and installation instructions}\par
+
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Complete a first inventory}\label{topic-inventory}
+Create a private database without changing photos.\par
+
+    
+      Python and ExifTool are ready. Use a small folder of copies and an independent backup.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Put copies in C:\textbackslash{}Photos\textbackslash{}Pilote.}\par
+
+        \begin{quote}Only selected photos are present.\end{quote}
+
+      
+
+      \item 
+        \textbf{Create C:\textbackslash{}PhotoSemantique-Etat outside Git.}\par
+
+        \begin{quote}Outputs are separate from photos.\end{quote}
+
+      
+
+      \item 
+        \textbf{Record initial fingerprints.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json' -Encoding utf8
+\end{Verbatim}
+
+        
+        \begin{quote}avant.json contains private fingerprints.\end{quote}
+
+      
+
+      \item 
+        \textbf{Run the scan.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+py -m photosemantique scan 'C:\Photos\Pilote' --db 'C:\PhotoSemantique-Etat\inventaire.sqlite' --jsonl 'C:\PhotoSemantique-Etat\inventaire.jsonl' --exiftool 'C:\Outils\ExifTool\exiftool.exe'
+\end{Verbatim}
+
+        
+        \begin{quote}The database and manifest are created; code 2 indicates a partial result.\end{quote}
+
+      
+
+      \item 
+        \textbf{Read the summary.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+py -m photosemantique report --db 'C:\PhotoSemantique-Etat\inventaire.sqlite'
+\end{Verbatim}
+
+        
+        \begin{quote}Aggregate counts appear without private paths.\end{quote}
+
+      
+
+      \item 
+        \textbf{Record final fingerprints.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json' -Encoding utf8
+\end{Verbatim}
+
+        
+        \begin{quote}apres.json describes the same stable file set.\end{quote}
+
+      
+
+      \item 
+        \textbf{Compare the records.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+Compare-Object (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json') (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json')
+\end{Verbatim}
+
+        
+        \begin{quote}No difference should appear.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      SHA-256 is a content fingerprint. Exact copies share contents without being physically merged.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Analyse a copy locally}\label{topic-phase2}
+Obtain vision and text suggestions.\par
+
+    
+      Python available, sufficient free space and a private copy ready. Downloads can use several Go.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Prepare optional dependencies and models.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Setup-Phase2.ps1 -DownloadVisionModel -DownloadOcrModels
+\end{Verbatim}
+
+        
+        \begin{quote}The .venv-phase2 environment and local models are available.\end{quote}
+
+      
+
+      \item 
+        \textbf{Run analysis into a new private folder.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-Phase2.ps1 -SourceFile 'D:\Photos\essai.heic' -OutputDirectory 'D:\EtatPrive\essai-001' -Vision -Ocr
+\end{Verbatim}
+
+        
+        \begin{quote}prepared, vision.jsonl and ocr.jsonl are available if each step succeeds.\end{quote}
+
+      
+
+      \item 
+        \textbf{Check operation summaries.}\par
+
+        \begin{quote}Each success reports completed; incomplete\_response remains a failure.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      The derivative is a working image reduced to 1 600 pixels on its longest edge. HDR fidelity is not guaranteed.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Review and save keywords}\label{topic-review}
+Keep human decisions separate from suggestions.\par
+
+    
+      Phase 2 environment and private analyses available. Paths are fictional.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Create a private session.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open
+\end{Verbatim}
+
+        
+        \begin{quote}review.sqlite and review.html are created; the page opens.\end{quote}
+
+      
+
+      \item 
+        \textbf{Examine each object preview.}\par
+
+        \begin{quote}You can compare the suggestion with the photo.\end{quote}
+
+      
+
+      \item 
+        \textbf{Read candidate concept definitions.}\par
+
+        \begin{quote}The selected meaning is justified; planeur can match Getty 300211102, gliders (aircraft).\end{quote}
+
+      
+
+      \item 
+        \textbf{Choose relevant concepts.}\par
+
+        \begin{quote}Only intended choices are selected.\end{quote}
+
+      
+
+      \item 
+        \textbf{Choose “Valider ces mots-clés / Confirm these keywords” or “Rejeter la proposition / Reject the suggestion”.}\par
+
+        \begin{quote}A pending decision appears.\end{quote}
+
+      
+
+      \item 
+        \textbf{Choose “Exporter mes décisions / Export my decisions”.}\par
+
+        \begin{quote}A draft JSON file is downloaded.\end{quote}
+
+      
+
+      \item 
+        \textbf{Import the downloaded file.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -DecisionsFile 'C:\Telechargements\gnu-apmg-decisions-EXEMPLE-r0.json' -Actor 'moi'
+\end{Verbatim}
+
+        
+        \begin{quote}A new revision contains decisions. The download path must match the actual file.\end{quote}
+
+      
+
+      \item 
+        \textbf{Close the old tab.}\par
+
+        \begin{quote}The outdated page is no longer used.\end{quote}
+
+      
+
+      \item 
+        \textbf{Reopen review.html.}\par
+
+        \begin{quote}The new revision is visible.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      Clicks alone do not change the database. The actor is declared without authentication.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Export XMP sidecars on copies}\label{topic-export}
+A plan precedes creation of copies and keyword files.\par
+
+    
+      Phase 2 environment, reviewed session and matching photos available. Outputs must be new.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Prepare the plan.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\plan-xmp.json' -PlanOnly
+\end{Verbatim}
+
+        
+        \begin{quote}The plan describes located contents and concepts; no copy is created.\end{quote}
+
+      
+
+      \item 
+        \textbf{Inspect plan errors.}\par
+
+        \begin{quote}Every required content is located by its SHA-256 fingerprint.\end{quote}
+
+      
+
+      \item 
+        \textbf{Create the copy batch.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\export-xmp-001'
+\end{Verbatim}
+
+        
+        \begin{quote}files, journal.json and backups when needed appear.\end{quote}
+
+      
+
+      \item 
+        \textbf{Compare the summary with the plan.}\par
+
+        \begin{quote}Exported concepts match decisions; originals remain unchanged.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      Sidecars follow image.ext.xmp. Copies keep private embedded metadata. The visual digiKam trial remains open.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Roll back a keyword export}\label{topic-rollback}
+Remove new sidecars or restore their backed-up versions within the batch.\par
+
+    
+      The export batch and its journal are available without external changes. This task is optional.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Run rollback if you want to remove this export.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-xmp-001'
+\end{Verbatim}
+
+        
+        \begin{quote}Batch sidecars are removed or restored; photo copies remain.\end{quote}
+
+      
+
+      \item 
+        \textbf{Check the summary.}\par
+
+        \begin{quote}Rollback is complete; a changed fingerprint causes rejection requiring inspection.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      The journal is not tamper-proof cryptographic evidence. Do not apply it to the separate digiKam laboratory.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Prepare and score human references}\label{topic-evaluation}
+Verified absence remains different from an unannotated field.\par
+
+    
+      Phase 2 environment, consistent analyses and viewable private photos. Keyword references do not replace this annotation.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Define existing analyses.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')
+\end{Verbatim}
+
+        
+        \begin{quote}The variable identifies files to evaluate.\end{quote}
+
+      
+
+      \item 
+        \textbf{Create blank references.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-AnalysisTools.ps1 -Action PrepareEvaluation -ObservationFiles $analyses -Output 'D:\EtatPrive\annotations\references.json'
+\end{Verbatim}
+
+        
+        \begin{quote}Annotation fields are null without copying suggestions.\end{quote}
+
+      
+
+      \item 
+        \textbf{Create the local page.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-AnalysisTools.ps1 -Action EvaluationPage -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references.json' -Output 'D:\EtatPrive\page-001\index.html'
+\end{Verbatim}
+
+        
+        \begin{quote}index.html is created without changing references.\end{quote}
+
+      
+
+      \item 
+        \textbf{Open index.html.}\par
+
+        \begin{quote}The page presents represented photos; without previews, consult private photos separately.\end{quote}
+
+      
+
+      \item 
+        \textbf{Enter your name or pseudonym in “Annotateur / Annotator”.}\par
+
+        \begin{quote}annotation\_actor identifies the declared annotator.\end{quote}
+
+      
+
+      \item 
+        \textbf{Examine the relevant photo.}\par
+
+        \begin{quote}Your judgment is based on the photo.\end{quote}
+
+      
+
+      \item 
+        \textbf{Enter one expected object per line.}\par
+
+        \begin{quote}planeur and arbre occupy two separate lines in this example.\end{quote}
+
+      
+
+      \item 
+        \textbf{Select “Objets relus / Objects reviewed” after inspection.}\par
+
+        \begin{quote}A checked empty list means verified absence, not null.\end{quote}
+
+      
+
+      \item 
+        \textbf{Transcribe text in observation order.}\par
+
+        \begin{quote}The transcription provides an independent reference.\end{quote}
+
+      
+
+      \item 
+        \textbf{Select “Texte relu / Text reviewed” after inspection.}\par
+
+        \begin{quote}Checked empty text means verified absence.\end{quote}
+
+      
+
+      \item 
+        \textbf{Evaluate the description in its section, if present.}\par
+
+        \begin{quote}Adequacy and invented assertions each have a judgment.\end{quote}
+
+      
+
+      \item 
+        \textbf{Choose “Exporter les références / Export references” before closing the page.}\par
+
+        \begin{quote}A JSON file is downloaded; no draft is saved automatically.\end{quote}
+
+      
+
+      \item 
+        \textbf{Keep this file at D:\textbackslash{}EtatPrive\textbackslash{}annotations\textbackslash{}references-reviewed.json.}\par
+
+        \begin{quote}Reviewed references remain separate from the initial template.\end{quote}
+
+      
+
+      \item 
+        \textbf{Calculate measurements.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-AnalysisTools.ps1 -Action Score -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references-reviewed.json' -Output 'D:\EtatPrive\rapports\evaluation-001.json'
+\end{Verbatim}
+
+        
+        \begin{quote}The private report contains measurements and coverage; undefined values remain null.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      References without predictions are excluded from scores and counted separately. A photo without observations is outside the corpus.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Search words in suggestions}\label{topic-search}
+The index retrieves text; it does not confirm accuracy.\par
+
+    
+      Phase 2 environment, JSONL files and SQLite with FTS5 available. FTS5 is a text search engine.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Define existing analyses.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')
+\end{Verbatim}
+
+        
+        \begin{quote}The variable identifies files to index.\end{quote}
+
+      
+
+      \item 
+        \textbf{Create a new private index.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-AnalysisTools.ps1 -Action BuildSearch -ObservationFiles $analyses -Output 'D:\EtatPrive\index-001'
+\end{Verbatim}
+
+        
+        \begin{quote}search.sqlite and sources.json are created.\end{quote}
+
+      
+
+      \item 
+        \textbf{Search for planeur.}\par
+
+        
+          
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single]
+& .\scripts\Invoke-AnalysisTools.ps1 -Action Search -Index 'D:\EtatPrive\index-001' -Query 'planeur' -Kind object -Limit 20
+\end{Verbatim}
+
+        
+        \begin{quote}Available matches keep suggested status and provenance.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      Search covers suggested words without vectors or synonyms. Validated decisions and XMP are not indexed.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Resolve an observed problem}\label{topic-troubleshooting}
+Start from the symptom before running an operation again.\par
+
+    
+      Keep private sources and local journals available. Do not publish personal details.\par
+
+    
+    
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Examples use PowerShell from the project root. Adapt fictional paths before execution.\par
+
+    
+    
+\begin{enumerate}
+
+      \item 
+        \textbf{Find the symptom in the troubleshooting reference.}\par
+
+        \begin{quote}A possible cause and check are associated with the symptom.\end{quote}
+
+      
+
+      \item 
+        \textbf{Apply the listed action on a copy or fresh output.}\par
+
+        \begin{quote}Expected and observed results can be compared.\end{quote}
+
+      
+
+      \item 
+        \textbf{Record the result without private data.}\par
+
+        \begin{quote}A summary describes success, failure or the remaining limit.\end{quote}
+
+      
+
+    \end{enumerate}
+
+    
+      A persistent failure requires cause analysis. No technical result automatically confirms a descriptive suggestion.\par
+
+    
+  
+    \hyperref[topic-options]{Options reference}\par
+
+    \hyperref[topic-diagnostics]{Help by symptom}\par
+
+  \Needspace{8\baselineskip}\section{Options and result reference}\label{topic-options}
+Machine identifiers and values remain identical in both languages.\par
+
+    
+      \Needspace{6\baselineskip}\subsection{Commands and parameters}
+
+      Run commands from the root in PowerShell. Replace symbolic parameters.\par
+
+      
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.46499999999999997\linewidth}>{\raggedright\arraybackslash}p{0.46499999999999997\linewidth}}
+\textbf{Option} & \textbf{Meaning} \\ \hline
+\endhead
+
+            \texttt{scan SOURCE --db DB}
+           & Inventories files; required database outside photos and Git. \\ \hline
+
+            \texttt{--exiftool EXE}
+           & Selects the local ExifTool executable. \\ \hline
+
+            \texttt{--no-exif}
+           & Deliberately skips metadata; does not validate ExifTool. \\ \hline
+
+            \texttt{--jsonl MANIFEST}
+           & Writes a private manifest, one JSON record per line. \\ \hline
+
+            \texttt{report --db DB}
+           & Displays aggregate counts without private paths. \\ \hline
+
+            \texttt{--version}
+           & Displays GNU APMG 0.3.0a3. \\ \hline
+
+            \texttt{Invoke-Phase2.ps1 -SourceFile -OutputDirectory}
+           & Requires a source and a new output folder. \\ \hline
+
+            \texttt{-Vision -Ocr}
+           & Adds vision and text recognition; without these options, preparation only. \\ \hline
+
+            \texttt{-Model}
+           & Vision model; default qwen3-vl:8b, installed locally. \\ \hline
+
+            \texttt{-DetectionModel -RecognitionModel}
+           & Local OCR model folders; defaults use the PaddleX cache. \\ \hline
+
+            \texttt{New-KeywordReview.ps1 -Observations -SessionDirectory}
+           & Reads JSONL and creates a fresh private session. \\ \hline
+
+            \texttt{-PreparedDirectory -Open}
+           & Adds checked previews and opens the review page. \\ \hline
+
+            \texttt{Import-KeywordDecisions.ps1 -DecisionsFile -Actor}
+           & Imports the draft; declared actor without authentication. \\ \hline
+
+            \texttt{Export-ValidatedKeywords.ps1 -SessionDirectory -ImagesDirectory -Output}
+           & Exports accepted or corrected concepts on copies. \\ \hline
+
+            \texttt{-PlanOnly}
+           & Produces only the plan, without copies or XMP. \\ \hline
+
+            \texttt{Undo-KeywordExport.ps1 -ExportDirectory}
+           & Rolls back batch sidecars; keeps photo copies. \\ \hline
+
+            \texttt{Invoke-AnalysisTools.ps1 -Action}
+           & PrepareEvaluation, EvaluationPage, Score, BuildSearch or Search. \\ \hline
+
+            \texttt{-ObservationFiles -Output}
+           & JSONL inputs; new private output outside sources. \\ \hline
+
+            \texttt{-References}
+           & References required for Score and EvaluationPage. \\ \hline
+
+            \texttt{-PreparedDirectories}
+           & Optional page previews; 25 Mo limit. \\ \hline
+
+            \texttt{-Index -Query}
+           & Index and text required for Search. \\ \hline
+
+            \texttt{-Kind}
+           & Optional filter: object, description or text. \\ \hline
+
+            \texttt{-Limit}
+           & 20 results by default; maximum 100. \\ \hline
+\end{longtable}
+
+    
+    
+      \Needspace{6\baselineskip}\subsection{Interpret values}
+
+      
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.46499999999999997\linewidth}>{\raggedright\arraybackslash}p{0.46499999999999997\linewidth}}
+\textbf{Value} & \textbf{Meaning} \\ \hline
+\endhead
+
+            \texttt{null}
+           & Unannotated or undefined result; not zero accuracy. \\ \hline
+
+            \texttt{[] / ""}
+           & Verified absence of objects or text after review. \\ \hline
+
+            \texttt{precision / recall / F1}
+           & Object-label measurements from totals; no automatic synonyms. \\ \hline
+
+            \texttt{CER / WER}
+           & Character or word errors divided by the reference; can exceed 1. \\ \hline
+
+            \texttt{coverage}
+           & References without predictions counted separately and excluded from scores. \\ \hline
+
+            \texttt{BM25}
+           & Text ranking, not confidence. \\ \hline
+\end{longtable}
+
+      Objects normalize Unicode, spaces and case. Text keeps case and accents after Unicode and space normalization.\par
+
+      A query accepts 1 to 12 terms and 500 characters. All terms are searched together; operators are not executed.\par
+
+      Scan returns 0 without errors, 2 for a partial result and 1 for a fatal error.\par
+
+    
+  \Needspace{8\baselineskip}\section{Help by symptom}\label{topic-diagnostics}
+Each symptom gives an action and a checkable result.\par
+
+    
+      \Needspace{6\baselineskip}\subsection{Common symptoms}
+
+      
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}}
+\textbf{Symptom} & \textbf{Possible cause} & \textbf{Action} & \textbf{Expected result} \\ \hline
+\endhead
+ExifTool not found & Missing or incorrect local path. & Check the version using the actual path and -ver. & A version number appears. \\ \hline
+Scan code 2 & At least one file has an error. & Inspect private errors in scan\_items. & Each failure has an identified cause. \\ \hline
+Output rejected & Forbidden location or existing output. & Choose a fresh output outside sources and Git. & The new location is accepted. \\ \hline
+incomplete\_response & The vision response is truncated. & Keep this result as a failure. & No truncated observation is accepted. \\ \hline
+Choices not saved & Clicks are still a draft. & Import the exported decision file. & The session revision increases. \\ \hline
+Old revision rejected & The draft comes from an outdated page. & Start from review.html at the current revision. & The new draft targets that revision. \\ \hline
+Rollback rejected & A file no longer matches the journal. & Compare the batch with private journal fingerprints. & The external change is identified. \\ \hline
+Measurement is null & Missing reference or zero denominator. & Check actually annotated fields. & Verified absence and unannotated fields remain distinct. \\ \hline
+No search result & Missing word or restrictive filter. & Check the searched word and type. & The query matches actual suggested text. \\ \hline
+FTS5 missing & SQLite lacks the required text engine. & Use a SQLite installation with FTS5. & Index creation succeeds without downloading an extension. \\ \hline
+\end{longtable}
+
+      Private names, paths, photos and text remain local. A public summary must not expose them.\par
+
+    
+  \Needspace{8\baselineskip}\section{Understand GNU APMG}\label{topic-introduction}
+GNU APMG describes photos locally, then lets you decide which keywords to keep.\par
+
+    
+      \Needspace{6\baselineskip}\subsection{Available functions}
+
+      Version 0.3.0a3 is experimental. The project name does not imply official GNU affiliation.\par
+
+      Metadata is information that describes a photo. Inventory reads files without changing originals.\par
+
+      Vision suggests objects and a description. Optical character recognition (OCR) suggests text.\par
+
+      Review stores human keyword decisions. Export produces XMP sidecars, metadata files on new copies.\par
+
+    
+    
+      \Needspace{6\baselineskip}\subsection{Results and limits}
+
+      The review record gives the latest test results and remaining limits.\par
+
+      The inventory pilot covers 200 copies: 100 HEIC, 50 JPG and 50 PNG. No fingerprint changed.\par
+
+      Evaluation represents 54 observations across 3 photos. No human evaluation reference is filled; real measurements remain undefined.\par
+
+      The visual digiKam test remains open. Geocoding, face recognition, vector search and the event graph are not implemented.\par
+
+    
+  \Needspace{8\baselineskip}\section{Protect private data}\label{topic-privacy}
+Photos and working results remain private, even when metadata is removed.\par
+
+    
+      \Needspace{6\baselineskip}\subsection{Separate folders}
+
+      Keep private outputs outside photos and every Git repository. Git stores the public code history.\par
+
+      Use working copies and an independent backup of originals. An inventory database does not back up photos.\par
+
+    
+    
+      \Needspace{6\baselineskip}\subsection{Understand retained data}
+
+      Exported copies keep embedded source metadata. A preview without metadata can still show a person or private text.\par
+
+      Databases, analyses, references, local pages, indexes and journals can contain private data. Do not publish them.\par
+
+      Installation can download models. Synchronization software can transfer folders independently of the engine.\par
+
+    
+  
+\end{document}

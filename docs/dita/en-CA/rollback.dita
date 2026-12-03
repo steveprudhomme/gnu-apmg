@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="rollback" xml:lang="en-CA">
+  <title>Roll back a keyword export</title>
+  <shortdesc>Remove new sidecars or restore their backed-up versions within the batch.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>The export batch and its journal are available without external changes. This task is optional.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Run rollback if you want to remove this export.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-xmp-001'</codeblock>
+        </info>
+        <stepresult>Batch sidecars are removed or restored; photo copies remain.</stepresult>
+      </step>
+      <step>
+        <cmd>Check the summary.</cmd>
+        <stepresult>Rollback is complete; a changed fingerprint causes rejection requiring inspection.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>The journal is not tamper-proof cryptographic evidence. Do not apply it to the separate digiKam laboratory.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

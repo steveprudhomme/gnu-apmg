@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -226,7 +227,7 @@ def rollback(output):
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description='GNU APMG private XMP export on copies')
+    parser=BilingualParser(description='Exporter les mots-clés sur des copies privées / Export keywords on private copies')
     sub=parser.add_subparsers(dest='command',required=True)
     for name in ('plan','export'):
         p=sub.add_parser(name);p.add_argument('--session',type=Path,required=True);p.add_argument('--images',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
@@ -243,7 +244,7 @@ def main(argv=None):
         else:result=rollback(a.output)
         print(json.dumps(result));return 0
     except Exception as exc:
-        print(json.dumps({'status':'failed','error_type':type(exc).__name__}));return 1
+        print(json.dumps({'status':'failed','error_type':type(exc).__name__,**error_messages(exc)},ensure_ascii=False));return 1
 
 
 if __name__=='__main__':raise SystemExit(main())

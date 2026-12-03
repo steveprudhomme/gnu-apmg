@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="export" xml:lang="fr-CA">
+  <title>Exporter des compagnons XMP sur copies</title>
+  <shortdesc>Un plan précède la création des copies et des fichiers de mots-clés.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Environnement Phase 2, session relue et photos correspondantes disponibles. Les sorties doivent être nouvelles.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Préparez le plan.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\plan-xmp.json' -PlanOnly</codeblock>
+        </info>
+        <stepresult>Le plan décrit les contenus retrouvés et les concepts ; aucune copie n’est créée.</stepresult>
+      </step>
+      <step>
+        <cmd>Examinez les erreurs du plan.</cmd>
+        <stepresult>Chaque contenu nécessaire est retrouvé par son empreinte SHA-256.</stepresult>
+      </step>
+      <step>
+        <cmd>Créez le lot de copies.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\Photos\Pilote' -Output 'D:\EtatPrive\export-xmp-001'</codeblock>
+        </info>
+        <stepresult>files, journal.json et backups si nécessaire apparaissent.</stepresult>
+      </step>
+      <step>
+        <cmd>Comparez le bilan au plan.</cmd>
+        <stepresult>Les concepts exportés correspondent aux décisions ; les originaux restent inchangés.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Les compagnons suivent image.ext.xmp. Les copies gardent les métadonnées intégrées privées. L’essai visuel digiKam reste ouvert.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

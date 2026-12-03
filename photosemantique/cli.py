@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import json
 import sqlite3
 import sys
@@ -17,7 +18,7 @@ from .storage import summary
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="gnu-apmg", description="Inventaire photo local, sans écriture sur les originaux")
+    p = BilingualParser(prog="gnu-apmg", description="Inventorier les photos sans les modifier / Inventory photos without changing them")
     p.add_argument("--version", action="version", version=f"GNU APMG {__version__}")
     cmds = p.add_subparsers(dest="command", required=True)
     s = cmds.add_parser("scan", help="Découvrir, hacher et inventorier un dossier photo")
@@ -48,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except (OSError, ValueError, ExifToolError, sqlite3.Error) as exc:
         # Pas de trace complète ni de contenu EXIF dans la console par défaut.
-        print(f"Erreur : {exc}", file=sys.stderr)
+        print(error_text(exc), file=sys.stderr, end="")
         return 1
 
 

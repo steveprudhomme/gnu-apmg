@@ -17,22 +17,22 @@ Push-Location -LiteralPath $root
 try {
     if ($Action -eq 'Prepare') {
         & $python -X utf8 -m photosemantique.digikam_lab prepare --export $ReferenceExport --lab $LabDirectory
-        if ($LASTEXITCODE) { throw 'Preparation refusee.' }
+        if ($LASTEXITCODE) { throw 'Preparation refusee. Consultez le diagnostic. / Preparation refused. Read the diagnostic.' }
     } elseif ($Action -eq 'Compare') {
         & $python -X utf8 -m photosemantique.digikam_lab compare --lab $LabDirectory
-        if ($LASTEXITCODE) { throw 'Comparaison refusee.' }
+        if ($LASTEXITCODE) { throw 'Comparaison refusee. Consultez le diagnostic. / Comparison refused. Read the diagnostic.' }
     } else {
-        if (Get-Process -Name digikam -ErrorAction SilentlyContinue) { throw 'Fermez digiKam avant de lancer le laboratoire.' }
+        if (Get-Process -Name digikam -ErrorAction SilentlyContinue) { throw 'Fermez digiKam avant cet essai. / Close digiKam before this trial.' }
         $lab = (Resolve-Path -LiteralPath $LabDirectory).Path
         $config = Join-Path $lab 'config\digikamrc'
         $database = Join-Path $lab 'database'
         foreach ($item in @($DigiKam,$config,(Join-Path $lab 'baseline.json'))) {
-            if (-not (Test-Path -LiteralPath $item -PathType Leaf)) { throw "Fichier manquant : $item" }
+            if (-not (Test-Path -LiteralPath $item -PathType Leaf)) { throw "Fichier manquant / Missing file: $item" }
         }
-        if (-not (Test-Path -LiteralPath $database -PathType Container)) { throw 'Base du laboratoire manquante.' }
-        Write-Host "Collection unique a choisir dans l'assistant : $(Join-Path $lab 'collection')"
-        Write-Host "Base SQLite a confirmer : $database"
-        Write-Host 'Suivre docs/tutorial/digikam-lab.md avant toute synchronisation.'
+        if (-not (Test-Path -LiteralPath $database -PathType Container)) { throw 'Base du laboratoire manquante. / Laboratory database missing.' }
+        Write-Host "Collection a choisir / Collection to choose: $(Join-Path $lab 'collection')"
+        Write-Host "Base SQLite a confirmer / SQLite database to confirm: $database"
+        Write-Host 'Lire docs/tutorial/digikam-lab.md avant la suite. / Read docs/tutorial/digikam-lab.en.md before continuing.'
         # Windows Start-Process joins arguments: quote paths containing spaces.
         Start-Process -FilePath $DigiKam -ArgumentList @('--config',('"'+$config+'"'),'--database-directory',('"'+$database+'"')) -WindowStyle Hidden
     }

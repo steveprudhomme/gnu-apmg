@@ -27,6 +27,18 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Cohérence des notices
         run: python scripts/generate_notice.py --check
+      - name: Documentation bilingue et liens locaux / Bilingual docs and local links
+        run: python scripts/check_documentation.py
+      - name: Structure DITA / DITA structure
+        run: python scripts/validate_dita.py
+      - name: Grammaires OASIS vérifiées / Verified OASIS grammars
+        run: python scripts/fetch_dita_grammars.py --output ../dita-grammars
+      - name: Validation DTD hors ligne / Offline DTD validation
+        run: python scripts/validate_dita.py --grammars ../dita-grammars/tech-content-grammars
+      - name: Sources LaTeX et PDF synchronisés / Synchronized LaTeX and PDF sources
+        run: |
+          python scripts/export_manual_tex.py --check
+          python scripts/manual_artifacts.py
       # TODO: Gitleaks/secret scanning avec historique, REUSE, SBOM CycloneDX,
       # ScanCode/ORT et vérification des licences pour distributions exécutables.
       # Les actions doivent être épinglées à des SHA de commit avant la 1re release.

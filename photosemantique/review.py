@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from __future__ import annotations
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import base64
 from contextlib import closing
 import hashlib
@@ -210,7 +211,7 @@ def render(folder):
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description='GNU APMG offline keyword review')
+    parser=BilingualParser(description='Relire les mots-clés hors ligne / Review keywords offline')
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('create');p.add_argument('--input',type=Path,action='append',required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--prepared',type=Path,action='append',default=[])
@@ -236,7 +237,7 @@ def main(argv=None):
             'Use correction for manual concepts':('manual_correction_required','Un choix manuel doit être enregistré comme correction.'),
             'Batch identity reused with different content':('batch_conflict','Ce lot a déjà été importé avec un contenu ou acteur différent.')}
         code,message=messages.get(str(exc),('invalid_review','Opération refusée. Vérifiez les fichiers, leurs champs et les chemins privés indiqués dans le tutoriel.'))
-        print(json.dumps({'status':'failed','error_type':type(exc).__name__,'error_code':code,'message':message},ensure_ascii=False));return 1
+        print(json.dumps({'status':'failed','error_type':type(exc).__name__,'error_code':code,'message':message,**error_messages(exc)},ensure_ascii=False));return 1
 
 
 if __name__=='__main__':raise SystemExit(main())

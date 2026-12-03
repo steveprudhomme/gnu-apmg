@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="phase2" xml:lang="en-CA">
+  <title>Analyse a copy locally</title>
+  <shortdesc>Obtain vision and text suggestions.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Python available, sufficient free space and a private copy ready. Downloads can use several Go.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Prepare optional dependencies and models.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Setup-Phase2.ps1 -DownloadVisionModel -DownloadOcrModels</codeblock>
+        </info>
+        <stepresult>The .venv-phase2 environment and local models are available.</stepresult>
+      </step>
+      <step>
+        <cmd>Run analysis into a new private folder.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-Phase2.ps1 -SourceFile 'D:\Photos\essai.heic' -OutputDirectory 'D:\EtatPrive\essai-001' -Vision -Ocr</codeblock>
+        </info>
+        <stepresult>prepared, vision.jsonl and ocr.jsonl are available if each step succeeds.</stepresult>
+      </step>
+      <step>
+        <cmd>Check operation summaries.</cmd>
+        <stepresult>Each success reports completed; incomplete_response remains a failure.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>The derivative is a working image reduced to 1 600 pixels on its longest edge. HDR fidelity is not guaranteed.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

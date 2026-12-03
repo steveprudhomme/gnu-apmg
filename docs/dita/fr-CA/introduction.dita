@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="introduction" xml:lang="fr-CA">
+  <title>Comprendre GNU APMG</title>
+  <shortdesc>GNU APMG décrit des photos localement, puis vous laisse décider des mots-clés.</shortdesc>
+  <conbody>
+    <section>
+      <title>Fonctions disponibles</title>
+      <p>La version 0.3.0a3 est expérimentale. Le nom du projet ne signifie aucun rattachement officiel à GNU.</p>
+      <p>Les métadonnées sont les informations qui décrivent une photo. L’inventaire lit les fichiers sans modifier les originaux.</p>
+      <p>La vision propose des objets et une description. La reconnaissance optique de caractères (OCR) propose du texte.</p>
+      <p>La revue conserve les décisions humaines de mots-clés. L’export produit des compagnons XMP, des fichiers de métadonnées sur de nouvelles copies.</p>
+    </section>
+    <section>
+      <title>Résultats et limites</title>
+      <p>Le bilan de révision donne les derniers résultats des tests et les limites restantes.</p>
+      <p>Le pilote d’inventaire porte sur 200 copies : 100 HEIC, 50 JPG et 50 PNG. Aucune empreinte n’a changé.</p>
+      <p>L’évaluation représente 54 observations sur 3 photos. Aucune référence humaine d’évaluation n’est remplie ; les mesures réelles restent indéfinies.</p>
+      <p>Le test visuel digiKam reste ouvert. Géocodage, reconnaissance faciale, recherche vectorielle et graphe d’événements ne sont pas implémentés.</p>
+    </section>
+  </conbody>
+</concept>

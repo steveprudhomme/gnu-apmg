@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="inventory" xml:lang="en-CA">
+  <title>Complete a first inventory</title>
+  <shortdesc>Create a private database without changing photos.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Python and ExifTool are ready. Use a small folder of copies and an independent backup.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Put copies in C:\Photos\Pilote.</cmd>
+        <stepresult>Only selected photos are present.</stepresult>
+      </step>
+      <step>
+        <cmd>Create C:\PhotoSemantique-Etat outside Git.</cmd>
+        <stepresult>Outputs are separate from photos.</stepresult>
+      </step>
+      <step>
+        <cmd>Record initial fingerprints.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json' -Encoding utf8</codeblock>
+        </info>
+        <stepresult>avant.json contains private fingerprints.</stepresult>
+      </step>
+      <step>
+        <cmd>Run the scan.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique scan 'C:\Photos\Pilote' --db 'C:\PhotoSemantique-Etat\inventaire.sqlite' --jsonl 'C:\PhotoSemantique-Etat\inventaire.jsonl' --exiftool 'C:\Outils\ExifTool\exiftool.exe'</codeblock>
+        </info>
+        <stepresult>The database and manifest are created; code 2 indicates a partial result.</stepresult>
+      </step>
+      <step>
+        <cmd>Read the summary.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique report --db 'C:\PhotoSemantique-Etat\inventaire.sqlite'</codeblock>
+        </info>
+        <stepresult>Aggregate counts appear without private paths.</stepresult>
+      </step>
+      <step>
+        <cmd>Record final fingerprints.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Get-ChildItem -LiteralPath 'C:\Photos\Pilote' -File -Recurse | Get-FileHash -Algorithm SHA256 | Sort-Object Path | Select-Object Path, Hash | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json' -Encoding utf8</codeblock>
+        </info>
+        <stepresult>apres.json describes the same stable file set.</stepresult>
+      </step>
+      <step>
+        <cmd>Compare the records.</cmd>
+        <info>
+          <codeblock outputclass="powershell">Compare-Object (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\avant.json') (Get-Content -LiteralPath 'C:\PhotoSemantique-Etat\apres.json')</codeblock>
+        </info>
+        <stepresult>No difference should appear.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>SHA-256 is a content fingerprint. Exact copies share contents without being physically merged.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

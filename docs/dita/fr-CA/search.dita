@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="search" xml:lang="fr-CA">
+  <title>Rechercher des mots dans les propositions</title>
+  <shortdesc>L’index retrouve des textes ; il ne confirme pas leur exactitude.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Environnement Phase 2, fichiers JSONL et SQLite avec FTS5 disponibles. FTS5 est un moteur de recherche textuelle.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Définissez les analyses existantes.</cmd>
+        <info>
+          <codeblock outputclass="powershell">$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')</codeblock>
+        </info>
+        <stepresult>La variable désigne les fichiers à indexer.</stepresult>
+      </step>
+      <step>
+        <cmd>Créez un nouvel index privé.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action BuildSearch -ObservationFiles $analyses -Output 'D:\EtatPrive\index-001'</codeblock>
+        </info>
+        <stepresult>search.sqlite et sources.json sont créés.</stepresult>
+      </step>
+      <step>
+        <cmd>Recherchez planeur.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action Search -Index 'D:\EtatPrive\index-001' -Query 'planeur' -Kind object -Limit 20</codeblock>
+        </info>
+        <stepresult>Les correspondances disponibles gardent le statut suggested et leur provenance.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>La recherche porte sur les mots proposés, sans vecteurs ni synonymes. Les décisions validées et les XMP ne sont pas indexés.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

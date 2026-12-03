@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="troubleshooting" xml:lang="en-CA">
+  <title>Resolve an observed problem</title>
+  <shortdesc>Start from the symptom before running an operation again.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Keep private sources and local journals available. Do not publish personal details.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Find the symptom in the troubleshooting reference.</cmd>
+        <stepresult>A possible cause and check are associated with the symptom.</stepresult>
+      </step>
+      <step>
+        <cmd>Apply the listed action on a copy or fresh output.</cmd>
+        <stepresult>Expected and observed results can be compared.</stepresult>
+      </step>
+      <step>
+        <cmd>Record the result without private data.</cmd>
+        <stepresult>A summary describes success, failure or the remaining limit.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>A persistent failure requires cause analysis. No technical result automatically confirms a descriptive suggestion.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 from contextlib import closing
 import json
 from pathlib import Path
@@ -58,7 +59,7 @@ def query(folder, text, *, kind=None, limit=20):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = BilingualParser(description="Rechercher les propositions sur cet ordinateur / Search suggestions on this computer")
     sub = parser.add_subparsers(dest='command',required=True)
     create = sub.add_parser('build')
     create.add_argument('--observations',type=Path,nargs='+',required=True)
@@ -73,7 +74,7 @@ def main():
         result = build(args.observations,args.output) if args.command=='build' else query(args.index,args.text,kind=args.kind,limit=args.limit)
         print(json.dumps(result,ensure_ascii=False,indent=2))
     except (OSError,ValueError,sqlite3.Error) as error:
-        parser.exit(1,f'Search refused: {error}\n')
+        parser.exit(1,error_text(error))
 
 
 if __name__ == '__main__':

@@ -1,12 +1,17 @@
 # Mainteneurs
 
-| Domaine | Responsable initial | Rôle | État |
-|---|---|---|---|
-| Direction, architecture, documentation | [@steveprudhomme](https://github.com/steveprudhomme) | Mainteneur fondateur proposé | À confirmer à la création du dépôt |
-| Python / inventaire | Non attribué | Révision technique | Ouvert |
-| Vision IA / OCR | Non attribué | Tests et modèles | Ouvert |
-| Standards et ontologie | Non attribué | IPTC, SKOS, PROV-O | Ouvert |
-| Confidentialité / sécurité | Non attribué | Audit avant release | Ouvert |
-| Traduction et documentation | Non attribué | Français / anglais | Ouvert |
+[English](MAINTAINERS.en.md)
 
-Les courriels personnels ne sont pas publiés. Les demandes publiques passent par Issues/Discussions ; les divulgations de failles doivent utiliser un canal privé vérifié avant l'ouverture du dépôt.
+| Domaine | Responsable | Situation |
+| --- | --- | --- |
+| Direction, architecture et documentation | [Steve Prud’homme](https://github.com/steveprudhomme) | Mainteneur fondateur |
+| Inventaire Python | Non attribué | Contribution recherchée |
+| Vision et reconnaissance de texte | Non attribué | Contribution recherchée |
+| Vocabulaires et standards | Non attribué | Contribution recherchée |
+| Confidentialité et sécurité | Non attribué | Contribution recherchée |
+| Documentation française et anglaise | Non attribué | Contribution recherchée |
+
+Les demandes publiques passent par les [demandes du projet](https://github.com/steveprudhomme/gnu-apmg/issues).
+Aucun courriel personnel n’est publié ici.
+Pour une faille ou une situation personnelle, consultez la [sécurité](SECURITY.md) ou le [code de conduite](CODE_OF_CONDUCT.md).
+Aucun canal privé n’est déclaré vérifié par cette page.

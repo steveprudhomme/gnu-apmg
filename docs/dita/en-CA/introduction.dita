@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="introduction" xml:lang="en-CA">
+  <title>Understand GNU APMG</title>
+  <shortdesc>GNU APMG describes photos locally, then lets you decide which keywords to keep.</shortdesc>
+  <conbody>
+    <section>
+      <title>Available functions</title>
+      <p>Version 0.3.0a3 is experimental. The project name does not imply official GNU affiliation.</p>
+      <p>Metadata is information that describes a photo. Inventory reads files without changing originals.</p>
+      <p>Vision suggests objects and a description. Optical character recognition (OCR) suggests text.</p>
+      <p>Review stores human keyword decisions. Export produces XMP sidecars, metadata files on new copies.</p>
+    </section>
+    <section>
+      <title>Results and limits</title>
+      <p>The review record gives the latest test results and remaining limits.</p>
+      <p>The inventory pilot covers 200 copies: 100 HEIC, 50 JPG and 50 PNG. No fingerprint changed.</p>
+      <p>Evaluation represents 54 observations across 3 photos. No human evaluation reference is filled; real measurements remain undefined.</p>
+      <p>The visual digiKam test remains open. Geocoding, face recognition, vector search and the event graph are not implemented.</p>
+    </section>
+  </conbody>
+</concept>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manual" xml:lang="fr-CA">
+  <title>Manuel GNU APMG 0.3.0a3</title>
+  <topichead navtitle="Apprendre par un premier exemple">
+    <topicref href="fr-CA/installation.dita" type="task" format="dita" />
+    <topicref href="fr-CA/inventory.dita" type="task" format="dita" />
+  </topichead>
+  <topichead navtitle="Réaliser une tâche">
+    <topicref href="fr-CA/phase2.dita" type="task" format="dita" />
+    <topicref href="fr-CA/review.dita" type="task" format="dita" />
+    <topicref href="fr-CA/export.dita" type="task" format="dita" />
+    <topicref href="fr-CA/rollback.dita" type="task" format="dita" />
+    <topicref href="fr-CA/evaluation.dita" type="task" format="dita" />
+    <topicref href="fr-CA/search.dita" type="task" format="dita" />
+    <topicref href="fr-CA/troubleshooting.dita" type="task" format="dita" />
+  </topichead>
+  <topichead navtitle="Vérifier une référence">
+    <topicref href="fr-CA/options.dita" type="reference" format="dita" />
+    <topicref href="fr-CA/diagnostics.dita" type="reference" format="dita" />
+  </topichead>
+  <topichead navtitle="Comprendre les explications">
+    <topicref href="fr-CA/introduction.dita" type="concept" format="dita" />
+    <topicref href="fr-CA/privacy.dita" type="concept" format="dita" />
+  </topichead>
+</map>

@@ -1,7 +1,18 @@
-# Géocodage 100 % local — module de phase 3
+# Géocodage local : conception future
 
-L’API publique Nominatim n’est pas compatible avec l’objectif de non-divulgation des coordonnées privées. Sa politique limite aussi l’usage de masse. Utiliser au début un référentiel OSM local pour ville/province/pays. Un Nominatim auto-hébergé, avec PostgreSQL/PostGIS et import de données, pourra être évalué ultérieurement pour les adresses fines. Installer cette infrastructure serait disproportionné au stade de 150 photos.
+[English](offline-geocoding.en.md)
 
-Le GPS EXIF indique une position estimée de prise de vue ; il ne décrit pas nécessairement les lieux visibles. Une adresse déduite du voisin le plus proche n’est pas une adresse civile certaine. Conserver incertitude, précision, source et date du jeu de données.
+Le géocodage transforme une position ou une adresse en information de lieu.
+Ce module n’est pas implémenté dans GNU APMG 0.3.0a3.
+Aucune commande de géocodage n’est disponible.
 
-Références : https://operations.osmfoundation.org/policies/nominatim/ ; https://github.com/osm-search/Nominatim .
+Le GPS d’une photo estime sa position de prise de vue. Il ne décrit pas forcément le lieu visible.
+Un point habité proche ne prouve pas une adresse civile.
+Une future proposition devra conserver méthode, précision, incertitude et date de la source.
+
+La conception privilégie des données OpenStreetMap locales.
+Un service Nominatim auto-hébergé reste une option à étudier, avec son coût de stockage et d’entretien.
+Aucune coordonnée privée ne doit être envoyée au service public.
+Les conditions d’un service devront être vérifiées au moment de son usage.
+
+Consultez la [politique officielle Nominatim](https://operations.osmfoundation.org/policies/nominatim/), la [confidentialité](../../PRIVACY.md) et la [feuille de route](../../ROADMAP.md).

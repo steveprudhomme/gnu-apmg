@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="diagnostics" xml:lang="en-CA">
+  <title>Help by symptom</title>
+  <shortdesc>Each symptom gives an action and a checkable result.</shortdesc>
+  <refbody>
+    <section>
+      <title>Common symptoms</title>
+      <simpletable>
+        <sthead>
+          <stentry>Symptom</stentry>
+          <stentry>Possible cause</stentry>
+          <stentry>Action</stentry>
+          <stentry>Expected result</stentry>
+        </sthead>
+        <strow>
+          <stentry>ExifTool not found</stentry>
+          <stentry>Missing or incorrect local path.</stentry>
+          <stentry>Check the version using the actual path and -ver.</stentry>
+          <stentry>A version number appears.</stentry>
+        </strow>
+        <strow>
+          <stentry>Scan code 2</stentry>
+          <stentry>At least one file has an error.</stentry>
+          <stentry>Inspect private errors in scan_items.</stentry>
+          <stentry>Each failure has an identified cause.</stentry>
+        </strow>
+        <strow>
+          <stentry>Output rejected</stentry>
+          <stentry>Forbidden location or existing output.</stentry>
+          <stentry>Choose a fresh output outside sources and Git.</stentry>
+          <stentry>The new location is accepted.</stentry>
+        </strow>
+        <strow>
+          <stentry>incomplete_response</stentry>
+          <stentry>The vision response is truncated.</stentry>
+          <stentry>Keep this result as a failure.</stentry>
+          <stentry>No truncated observation is accepted.</stentry>
+        </strow>
+        <strow>
+          <stentry>Choices not saved</stentry>
+          <stentry>Clicks are still a draft.</stentry>
+          <stentry>Import the exported decision file.</stentry>
+          <stentry>The session revision increases.</stentry>
+        </strow>
+        <strow>
+          <stentry>Old revision rejected</stentry>
+          <stentry>The draft comes from an outdated page.</stentry>
+          <stentry>Start from review.html at the current revision.</stentry>
+          <stentry>The new draft targets that revision.</stentry>
+        </strow>
+        <strow>
+          <stentry>Rollback rejected</stentry>
+          <stentry>A file no longer matches the journal.</stentry>
+          <stentry>Compare the batch with private journal fingerprints.</stentry>
+          <stentry>The external change is identified.</stentry>
+        </strow>
+        <strow>
+          <stentry>Measurement is null</stentry>
+          <stentry>Missing reference or zero denominator.</stentry>
+          <stentry>Check actually annotated fields.</stentry>
+          <stentry>Verified absence and unannotated fields remain distinct.</stentry>
+        </strow>
+        <strow>
+          <stentry>No search result</stentry>
+          <stentry>Missing word or restrictive filter.</stentry>
+          <stentry>Check the searched word and type.</stentry>
+          <stentry>The query matches actual suggested text.</stentry>
+        </strow>
+        <strow>
+          <stentry>FTS5 missing</stentry>
+          <stentry>SQLite lacks the required text engine.</stentry>
+          <stentry>Use a SQLite installation with FTS5.</stentry>
+          <stentry>Index creation succeeds without downloading an extension.</stentry>
+        </strow>
+      </simpletable>
+      <p>Private names, paths, photos and text remain local. A public summary must not expose them.</p>
+    </section>
+  </refbody>
+</reference>

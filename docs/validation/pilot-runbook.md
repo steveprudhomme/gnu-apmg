@@ -1,30 +1,53 @@
-# Pilote privé — préparation et conditions de lancement
+# Relancer un pilote privé
 
-Ce guide décrit la relance privée. Un premier pilote de 200 copies, dont 100 HEIC, a été validé ; voir le tutoriel pour le résultat agrégé. Le dossier source et les sorties doivent être confirmés pour toute nouvelle exécution.
+[English](pilot-runbook.en.md)
 
-## 1. Conditions préalables
+Prérequis : [installation prête](../../INSTALL.md), copies privées, espace libre et sauvegarde indépendante.
+Un premier pilote de 200 copies est enregistré ; cette réussite n’autorise pas automatiquement un nouvel essai sur tous les originaux.
 
-- Disposer d'assez d'espace pour ExifTool, la base et les rapports. Une première extraction a échoué faute de place, puis l'installation a réussi après nettoyage ; le ZIP nécessite 34 674 174 octets décompressés, sans compter les autres besoins du système.
-- Réussir d'abord le test ExifTool réel décrit dans le tutoriel (réussi lors de la validation du 15 novembre 2026).
-- Fournir explicitement le dossier pilote (100 à 200 photos) et le dossier de sortie privé. Le second doit être hors du répertoire photographique et hors de tout dépôt Git.
-- Conserver une sauvegarde indépendante des originaux. Ne pas déplacer ni réorganiser les sources durant le scan.
+1. Choisissez le dossier de copies à analyser.
 
-## 2. État de référence indépendant
+   Résultat attendu : le corpus contient entre 100 et 200 fichiers choisis selon le [protocole](pilot-protocol.md).
 
-Relever le nombre de fichiers éligibles et leurs empreintes SHA-256 avant l'analyse. Le tutoriel Phase 1 fournit une commande PowerShell. Conserver ce relevé dans le dossier privé de sortie, jamais dans le dépôt. Les fichiers non pris en charge ne doivent pas être comptés comme des erreurs d'inventaire : comparer les extensions avec la liste de `photosemantique/inventory.py`.
+2. Choisissez un dossier de sortie hors des photos et de Git.
 
-Noter localement la version Python, la version ExifTool, les permissions de lecture et l'espace disque disponible. Les noms et chemins, dates, personnes et GPS sont privés.
+   Résultat attendu : base, manifeste et relevés ne peuvent pas entrer dans le dépôt public.
 
-## 3. Analyse et contrôles
+3. Vérifiez ExifTool avec le script de tests synthétiques.
 
-Exécuter `scan` avec `--exiftool` explicite, sans `--no-exif`, puis `report`. Les modèles de commandes sont dans INSTALL.md ; remplacer les chemins d'exemple par les dossiers confirmés. Ne pas lancer de commande d'écriture ExifTool sur le corpus privé.
+   ```powershell
+   & .\scripts\Test-ExifTool.ps1
+   ```
 
-Comparer les empreintes après analyse au relevé préalable ; vérifier le nombre de fichiers découverts et examiner les erreurs individuelles dans SQLite localement. Un code de sortie 2 signifie résultat partiel, pas validation du pilote. Un doublon exact est un contenu identique, pas une photo simplement ressemblante.
+   Résultat attendu : le test réel ExifTool réussit ; les éventuels tests ignorés sont identifiés.
 
-Arrêter et diagnostiquer en cas de modification des sources, de manque d'espace, d'erreur d'accès systématique, de nombre de fichiers inexpliqué ou de sortie placée dans les sources. Toute erreur doit être comprise avant de déclarer le pilote validé.
+4. Relevez les empreintes initiales selon le [tutoriel d’inventaire](../tutorial/phase-1.md).
 
-## 4. Compte rendu autorisé
+   Résultat attendu : chaque fichier attendu possède un relevé privé.
 
-Seuls les nombres agrégés, versions et conclusions sans identifiants privés peuvent être repris dans la documentation publique. Les bases SQLite, manifestes, relevés d'empreintes, copies de photos et journaux restent locaux. La réussite du pilote n'autorise pas automatiquement la Phase 2 ni l'écriture de métadonnées.
+5. Exécutez le scan avec le chemin ExifTool explicite.
 
-![Procédure de validation, état du 14 novembre 2026](../images/exiftool-validation.svg)
+   Résultat attendu : le code de sortie est `0` ; tout code `2` impose une revue des erreurs.
+
+6. Consultez le rapport avec la commande `report` du tutoriel.
+
+   Résultat attendu : les nombres correspondent à la liste indépendante.
+
+7. Comparez les empreintes finales au relevé initial.
+
+   Résultat attendu : aucune différence inexpliquée.
+
+8. Rédigez un bilan agrégé sans identifiants privés.
+
+   Résultat attendu : seuls nombres, versions, erreurs résumées et limites peuvent être partagés.
+
+Les fichiers admissibles suivent les extensions de `photosemantique/inventory.py`.
+Une base SQLite ne sauvegarde pas les photographies.
+Le manque d’espace, une modification source ou une erreur d’accès systématique imposent un arrêt pour diagnostic.
+Le logiciel de synchronisation du dossier peut transférer des fichiers indépendamment de GNU APMG.
+
+![Les copies du pilote sont contrôlées avant et après les scans.](../images/exiftool-validation.svg)
+
+L’essai enregistré contient 100 HEIC, 50 JPG et 50 PNG, avec ExifTool 13.63.
+Les empreintes sont restées inchangées. Les bases, chemins, copies et journaux restent privés.
+La [Phase 2](../tutorial/phase-2.md) et l’[export](../tutorial/export-xmp.md) ont leurs propres conditions.

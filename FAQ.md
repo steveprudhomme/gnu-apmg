@@ -1,29 +1,69 @@
-# FAQ
+# Questions fréquentes
 
-**Pourquoi pas directement digiKam ou Immich ?** Nous souhaitons un moteur modulaire de métadonnées documentaires et de provenance interopérable, pas une galerie alternative. Étudier et réutiliser leurs standards lorsqu'ils conviennent.
+[English](FAQ.en.md)
 
-**Pourquoi le projet ne contient-il aucune photo ?** Les archives incluent souvent des visages, des coordonnées GPS et des informations familiales. Le pilote privé reste exclusivement hors Git.
+## Les résultats sont-ils confirmés ?
 
-**Tout fonctionne-t-il sur 12 Go de VRAM ?** Non démontré. La vision 8B quantifiée est une hypothèse à mesurer ; OCR et vision ne devront pas monopoliser simultanément le GPU.
+Non. Les analyses restent des propositions, avec leur source et leur statut `suggested`.
+La revue des mots-clés conserve vos décisions séparément. Elle ne confirme pas les descriptions complètes.
 
-**Pourquoi SQLite et non un graphe RDF natif ?** SQLite facilite un pilote solo ; exporter plus tard un graphe RDF normalisé n'exige pas d'emblée une infrastructure de serveur.
+## Les photos quittent-elles mon ordinateur ?
 
-**Les résultats IA sont-ils vrais ?** Non, ce sont des observations avec provenance et état de vérification. Seul un contrôle humain approprié transforme un candidat en donnée confirmée.
+L’analyse utilise des outils locaux. L’installation peut télécharger des paquets et des modèles.
+Un dossier synchronisé peut aussi déclencher des transferts par son propre logiciel.
+Les sorties contiennent des informations privées : gardez-les hors de Git.
+Consultez la [politique de confidentialité](PRIVACY.md).
 
-**Puis-je distribuer commercialement ?** La GPL 3 l'autorise, sous réserve de respecter ses obligations et celles des tiers. Une analyse juridique reste nécessaire pour un paquet binaire final.
+## Les HEIC fonctionnent-ils ?
 
+Le pilote a lu les métadonnées de 100 copies HEIC sans changer leurs empreintes.
+Dix HEIC ont produit des images de travail réduites. Trois ont servi aux essais de vision et de texte.
+Ces essais ne couvrent pas tous les HEIC, les couleurs HDR ou l’affichage digiKam.
+Le [tutoriel Phase 2](docs/tutorial/phase-2.md) explique ces limites.
 
-## Les HEIC sont-ils compatibles ?
+## Une carte graphique de 12 Go suffit-elle ?
 
-La Phase 1 inventorie et extrait les métadonnées des HEIC via ExifTool. Le pilote a validé 100 HEIC avec empreintes originales inchangées. Cela ne garantit pas encore le décodage pour affichage, miniatures, OCR ou vision, ni tous les fichiers HEIC/HEIF possibles. Voir le tutoriel Phase 1 pour les résultats et limites.
+Ce n’est pas garanti. Deux essais privés de vision ont abouti ; un troisième a produit une réponse incomplète.
+La reconnaissance optique de caractères (OCR) utilise le processeur dans les essais enregistrés.
+Consultez le [budget mémoire](docs/architecture/vram.md).
 
+## Comment conserver mes choix ?
 
-## Les HEIC peuvent-ils servir à la Phase 2 ?
+Les clics de la page de revue restent un brouillon.
+L’export puis l’import du fichier de décisions enregistrent vos choix dans la base privée.
+Le [guide de revue](docs/tutorial/revue-mots-cles.md) donne les étapes.
 
-Dix copies ont été décodées en dérivés RGB réduits sans métadonnées. Trois ont servi aux essais OCR et vision ; une réponse de vision tronquée a été refusée. HDR, couleur et qualité sémantique nécessitent encore une validation humaine. Voir le tutoriel Phase 2.
-## Comment valider les mots-clés proposés ?
+## Comment transporter les mots-clés ?
 
-Créer une session de revue privée et ouvrir review.html. Choisir des concepts puis valider, corriger ou rejeter. Exporter le lot JSON et l'importer explicitement avec le script fourni. Les clics seuls ne modifient pas la base ; les mots-clés ne sont pas encore écrits dans les images. Voir le [tutoriel de revue](docs/tutorial/revue-mots-cles.md).
-## Les mots-clés validés sont-ils portables ?
+L’export crée des copies et des compagnons XMP, des fichiers de métadonnées séparés.
+ExifTool a relu les champs sur deux copies HEIC. L’aller-retour digiKam reste à tester.
+Les copies gardent leurs informations privées intégrées.
+Consultez le [guide d’export](docs/tutorial/export-xmp.md).
 
-Un export XMP sur copies est disponible : libellés, hiérarchies et identifiants de concepts, avec contrôle d'intégrité et annulation. Il n'écrit pas les originaux et ne rend pas leurs copies anonymes. La relecture ExifTool est testée ; la lecture GUI digiKam reste à vérifier. Voir le [tutoriel XMP](docs/tutorial/export-xmp.md).
+## Pourquoi la mesure de qualité affiche-t-elle `null` ?
+
+`null` signifie une valeur indéfinie, notamment faute de référence humaine.
+Le corpus actuel contient 54 observations sur 3 photos et aucune annotation humaine d’évaluation remplie.
+Un champ vide vérifié a un autre sens qu’un champ non annoté.
+Consultez le [guide d’évaluation](docs/tutorial/evaluation-recherche.md).
+
+## Où sont les visages, les lieux et la recherche par sens ?
+
+Ces fonctions restent à développer. La recherche actuelle trouve des mots dans les propositions.
+Il n’existe ni recherche vectorielle ni graphe d’événements implémenté.
+La [feuille de route](ROADMAP.md) distingue les travaux livrés et prévus.
+
+## Le projet remplace-t-il une galerie ?
+
+Non. Il prépare des informations utilisables avec d’autres outils.
+Le [comparatif d’architecture](docs/architecture/comparative-study.md) décrit le rôle de digiKam, Immich et ExifTool.
+
+## Puis-je redistribuer le projet ?
+
+Consultez la [licence intégrale du code](COPYING) et les [licences des composants et données](docs/legal/licenses.md).
+Cette FAQ n’accorde aucune autorisation supplémentaire.
+
+## Une commande échoue : où chercher ?
+
+Consultez le [dépannage par symptôme](docs/manual/troubleshooting.md).
+Les guides donnent aussi le résultat attendu et les limites de chaque étape.

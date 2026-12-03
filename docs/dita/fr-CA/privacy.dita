@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="privacy" xml:lang="fr-CA">
+  <title>Protéger les données privées</title>
+  <shortdesc>Les photos et les résultats de travail restent privés, même quand les métadonnées sont retirées.</shortdesc>
+  <conbody>
+    <section>
+      <title>Séparer les dossiers</title>
+      <p id="private-output">Gardez les sorties privées hors des photos et de tout dépôt Git. Git conserve l’historique public du code.</p>
+      <p>Utilisez des copies de travail et une sauvegarde indépendante des originaux. Une base d’inventaire ne sauvegarde pas les photos.</p>
+    </section>
+    <section>
+      <title>Comprendre les traces</title>
+      <p>Les copies exportées gardent les métadonnées intégrées de la source. Un aperçu sans métadonnées peut encore montrer une personne ou du texte privé.</p>
+      <p>Les bases, analyses, références, pages locales, index et journaux peuvent contenir des données privées. Ne les publiez pas.</p>
+      <p>L’installation peut télécharger des modèles. Un logiciel de synchronisation peut transférer des dossiers indépendamment du moteur.</p>
+    </section>
+  </conbody>
+</concept>

@@ -1,5 +1,18 @@
-# GNU APMG — ocr
+# Composant : Reconnaissance de texte
 
-PaddleOCR CPU : implémentation expérimentale dans photosemantique/phase2.py, avec dossiers locaux explicites PP-OCRv5_mobile_det et latin_PP-OCRv5_mobile_rec. Connexions sockets Python bloquées durant import/inférence, oneDNN désactivé sur cette configuration. Mire et trois dérivés HEIC testés ; scores bruts non calibrés.
+[English](README.en.md)
 
-Observations suggested privées ; pas de validation humaine automatique ni export. Voir [le tutoriel Phase 2](../../docs/tutorial/phase-2.md) et [les contrats](../../docs/architecture/contracts.md).
+**État dans 0.3.0a3 :** Expérimental. Une mire et trois dérivés HEIC ont été traités avec PaddleOCR sur le processeur.
+
+| Élément | Référence |
+| --- | --- |
+| Code réel | `photosemantique/phase2.py` |
+| Entrée | Dérivé vérifié ; modèles locaux `PP-OCRv5_mobile_det` et `latin_PP-OCRv5_mobile_rec`. |
+| Sortie | Texte proposé, polygones et scores bruts en JSONL. |
+
+OCR signifie reconnaissance optique de caractères. Un score brut ne confirme pas le texte.
+
+JSONL contient un enregistrement JSON par ligne. Les résultats privés restent hors de Git.
+Les originaux restent inchangés.
+
+Consultez le [guide du traitement](../../docs/tutorial/phase-2.md), les [contrats réels](../../docs/architecture/contracts.md) et la [vue d’ensemble](../../docs/architecture/overview.md).

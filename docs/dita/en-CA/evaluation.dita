@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="evaluation" xml:lang="en-CA">
+  <title>Prepare and score human references</title>
+  <shortdesc>Verified absence remains different from an unannotated field.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Phase 2 environment, consistent analyses and viewable private photos. Keyword references do not replace this annotation.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Define existing analyses.</cmd>
+        <info>
+          <codeblock outputclass="powershell">$analyses = @('D:\EtatPrive\analyses\vision.jsonl', 'D:\EtatPrive\analyses\ocr.jsonl')</codeblock>
+        </info>
+        <stepresult>The variable identifies files to evaluate.</stepresult>
+      </step>
+      <step>
+        <cmd>Create blank references.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action PrepareEvaluation -ObservationFiles $analyses -Output 'D:\EtatPrive\annotations\references.json'</codeblock>
+        </info>
+        <stepresult>Annotation fields are null without copying suggestions.</stepresult>
+      </step>
+      <step>
+        <cmd>Create the local page.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action EvaluationPage -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references.json' -Output 'D:\EtatPrive\page-001\index.html'</codeblock>
+        </info>
+        <stepresult>index.html is created without changing references.</stepresult>
+      </step>
+      <step>
+        <cmd>Open index.html.</cmd>
+        <stepresult>The page presents represented photos; without previews, consult private photos separately.</stepresult>
+      </step>
+      <step>
+        <cmd>Enter your name or pseudonym in “Annotateur / Annotator”.</cmd>
+        <stepresult>annotation_actor identifies the declared annotator.</stepresult>
+      </step>
+      <step>
+        <cmd>Examine the relevant photo.</cmd>
+        <stepresult>Your judgment is based on the photo.</stepresult>
+      </step>
+      <step>
+        <cmd>Enter one expected object per line.</cmd>
+        <stepresult>planeur and arbre occupy two separate lines in this example.</stepresult>
+      </step>
+      <step>
+        <cmd>Select “Objets relus / Objects reviewed” after inspection.</cmd>
+        <stepresult>A checked empty list means verified absence, not null.</stepresult>
+      </step>
+      <step>
+        <cmd>Transcribe text in observation order.</cmd>
+        <stepresult>The transcription provides an independent reference.</stepresult>
+      </step>
+      <step>
+        <cmd>Select “Texte relu / Text reviewed” after inspection.</cmd>
+        <stepresult>Checked empty text means verified absence.</stepresult>
+      </step>
+      <step>
+        <cmd>Evaluate the description in its section, if present.</cmd>
+        <stepresult>Adequacy and invented assertions each have a judgment.</stepresult>
+      </step>
+      <step>
+        <cmd>Choose “Exporter les références / Export references” before closing the page.</cmd>
+        <stepresult>A JSON file is downloaded; no draft is saved automatically.</stepresult>
+      </step>
+      <step>
+        <cmd>Keep this file at D:\EtatPrive\annotations\references-reviewed.json.</cmd>
+        <stepresult>Reviewed references remain separate from the initial template.</stepresult>
+      </step>
+      <step>
+        <cmd>Calculate measurements.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action Score -ObservationFiles $analyses -References 'D:\EtatPrive\annotations\references-reviewed.json' -Output 'D:\EtatPrive\rapports\evaluation-001.json'</codeblock>
+        </info>
+        <stepresult>The private report contains measurements and coverage; undefined values remain null.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>References without predictions are excluded from scores and counted separately. A photo without observations is outside the corpus.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Options reference</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Help by symptom</linktext>
+    </link>
+  </related-links>
+</task>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="troubleshooting" xml:lang="fr-CA">
+  <title>Résoudre un problème observé</title>
+  <shortdesc>Partez du symptôme avant de relancer une opération.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Gardez les sources privées et les journaux locaux disponibles. Ne publiez pas leurs détails personnels.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Repérez le symptôme dans la référence de dépannage.</cmd>
+        <stepresult>Une cause possible et un contrôle sont associés au symptôme.</stepresult>
+      </step>
+      <step>
+        <cmd>Appliquez l’action indiquée sur une copie ou une sortie neuve.</cmd>
+        <stepresult>Le résultat attendu peut être comparé au résultat observé.</stepresult>
+      </step>
+      <step>
+        <cmd>Consignez le résultat sans données privées.</cmd>
+        <stepresult>Un résumé décrit succès, échec ou limite restante.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Un échec persistant exige une analyse de sa cause. Aucun résultat technique ne confirme automatiquement une proposition documentaire.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>

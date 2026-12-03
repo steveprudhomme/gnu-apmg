@@ -1,11 +1,33 @@
-# Confidentialité et données sensibles
+# Confidentialité des photos et des résultats
 
-- Traitement sur poste local ; toutes les connexions vers des modèles externes et vers des serveurs de géocodage publics sont **désactivées par conception**.
-- Conservation des originaux sans modification pendant les phases 1/2 ; sortie de travail à l'extérieur du dépôt.
-- Empreintes faciales, identités, GPS et adresse : données sensibles, stockage restreint et effacement possible ; jamais incluses aux logs ou au corpus public.
-- Minimisation des données : ne conserver que le nécessaire ; consentement et droits des personnes photographiées à étudier selon la juridiction et l'usage.
-- Modèles : distinguer l'utilisation de Qwen3-VL pour les scènes et l'utilisation d'un moteur facial spécialisé ; aucune inférence de caractéristiques sensibles.
-- Export : n'inscrire les noms, positions précises et assertions que si l'utilisateur le demande ; masquer les métadonnées privées dans tout export public.
-- Nominatim public : interdit pour les données privées et non conforme au mode 100 % local ; préparer un référentiel local OSM et un service local si nécessaire.
+[English](PRIVACY.en.md)
 
-Ce document exprime une politique d'architecture, pas une certification réglementaire. Une analyse de protection des données pourra être requise avant usage sur les archives d'autrui.
+Les analyses sont conçues pour fonctionner sur votre ordinateur.
+Les modèles nécessaires peuvent être téléchargés pendant l’installation.
+Un logiciel de synchronisation peut transférer un dossier indépendamment de GNU APMG.
+
+## Données à garder privées
+
+- Photos originales, copies et aperçus.
+- Chemins, dates et coordonnées GPS, c’est-à-dire la position enregistrée avec une photo.
+- Texte reconnu, descriptions et propositions de mots-clés.
+- Bases SQLite, fichiers JSONL, pages de revue et d’évaluation.
+- Références humaines, décisions, index de recherche et journaux d’export.
+
+Une empreinte SHA-256 identifie le contenu d’un fichier ; elle ne rend pas toutes les données anonymes.
+Un dérivé sans métadonnées peut toujours montrer une personne ou du texte privé.
+Une copie d’export garde les métadonnées intégrées de sa source.
+
+## Règles d’usage
+
+Gardez les sorties hors des photos et de tout dépôt Git.
+Utilisez des copies pour les essais d’export et une sauvegarde indépendante pour les originaux.
+Ne publiez que des données fictives ou des bilans agrégés sans identifiant privé.
+Les droits et le consentement des personnes photographiées doivent être examinés selon l’usage.
+
+La reconnaissance faciale et le géocodage ne sont pas implémentés.
+Aucune identité, adresse ou caractéristique sensible ne doit être déduite comme un fait certain.
+La suppression d’une base ne supprime pas ses copies, exports ou sauvegardes.
+
+Cette politique n’est pas une certification réglementaire.
+Consultez la [sécurité](SECURITY.md), le [pilote privé](docs/validation/pilot-runbook.md) et le [guide d’export](docs/tutorial/export-xmp.md).

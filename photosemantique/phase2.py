@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from .user_text import BilingualParser, error_messages, error_text
 import base64
 import hashlib
 import http.client
@@ -197,7 +198,7 @@ def ocr(folder: Path, detection: Path, recognition: Path) -> list[dict]:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description='GNU APMG local Phase 2 pre-alpha')
+    parser = BilingualParser(description='Préparer des copies et proposer des textes localement / Prepare copies and suggest text locally')
     commands = parser.add_subparsers(dest='command', required=True)
     p = commands.add_parser('prepare')
     p.add_argument('source', type=Path)
@@ -238,7 +239,7 @@ def main(argv=None) -> int:
     except Exception as exc:
         # Private model/metadata errors must not spill into public terminal logs.
         print(json.dumps({'status': 'failed', 'error_type': type(exc).__name__,
-                          'error_code': 'incomplete_response' if str(exc) == 'Incomplete model response' else 'analysis_failed'}))
+                          'error_code': 'incomplete_response' if str(exc) == 'Incomplete model response' else 'analysis_failed', **error_messages(exc)}, ensure_ascii=False))
         return 1
 
 

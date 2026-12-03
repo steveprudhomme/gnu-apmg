@@ -1,92 +1,94 @@
-# Revue privée des mots-clés — GNU APMG
+# Relire les mots-clés proposés
 
-## 1. Planifier et distinguer les étapes
+[English](revue-mots-cles.en.md)
 
-Le jalon V a été enregistré dans ROADMAP.md au commit `c1a5ba4` avant le code. Il relie les observations existantes aux concepts puis conserve les décisions humaines, sans relancer l'IA ni modifier les images.
+La revue associe vos choix à des concepts, c’est-à-dire des sujets identifiés dans un vocabulaire.
+Elle utilise les analyses existantes sans relancer les modèles.
+Prérequis : [Phase 2 préparée](phase-2.md) et fichiers JSONL privés.
+Les commandes utilisent PowerShell à la racine du projet. Les chemins sont fictifs.
 
-![Parcours de revue, exemple synthétique de planeur](../images/keyword-review.svg)
+![Les propositions deviennent un brouillon, puis un import explicite conserve les décisions.](../images/keyword-review.svg)
 
-Ce schéma est une illustration fictive : aucune photo, description ou identité privée n'y est reproduite.
+## Créer la session
 
-## 2. Construire des candidats, pas des certitudes
+1. Créez une session dans un nouveau dossier privé.
 
-Le rapprochement lit les observations de type `object`. Il cherche des libellés FR/EN et quelques alias explicitement révisés, avec des frontières de mots : « avion » ne correspond pas à « avionique ». Les concepts IPTC retirés sont exclus. Des thèmes sensibles (branches santé, religion et société) sont laissés au choix manuel. Description et OCR sont affichés comme contexte ; ils ne déclenchent pas le rapprochement automatique.
+   ```powershell
+   & .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open
+   ```
 
-Exemple fictif : `planeur` propose Getty AAT `300211102`, `gliders (aircraft)`. Le planeur de mobilier n'est pas introduit comme synonyme. Le libellé, la définition, la source et les parents permettent de choisir le sens. La correspondance lexicale n'est pas une probabilité et ne crée pas d'exactMatch entre vocabulaires.
+   Résultat attendu : `review.sqlite` et `review.html` sont créés ; la page s’ouvre.
 
-Le rapprochement est volontairement limité au vocabulaire embarqué et à quelques alias ; aucun candidat n'est aussi un résultat normal. La recherche manuelle offre les concepts actifs du snapshot, y compris les thèmes que l'automatisme ne propose pas.
+Les aperçus sont facultatifs et vérifiés par leur manifeste.
+La page privée peut contenir des photos, textes et descriptions. Ne l’hébergez pas publiquement.
+Les candidats viennent des mots d’objets, pas des descriptions ou de l’OCR.
+Des thèmes sensibles restent au choix manuel. Un objet sans candidat est possible.
+Exemple fictif : `planeur` peut proposer Getty AAT `300211102`, `gliders (aircraft)`.
+La [définition du concept](../ontology/GETTY-SELECTION.md) aide à distinguer les homonymes.
 
-## 3. Créer une session privée
+## Choisir pour chaque objet
 
-Depuis PowerShell à la racine du dépôt, adapter ces chemins fictifs :
+1. Examinez l’aperçu privé.
 
-```powershell
-& .\scripts\New-KeywordReview.ps1 `
-  -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') `
-  -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') `
-  -SessionDirectory 'D:\EtatPrive\revue-001' -Open
-```
+   Résultat attendu : vous pouvez comparer la proposition à l’image.
 
-Le nouveau dossier contient `review.sqlite` et `review.html`. Il doit être hors des sources et de Git. L'aperçu est facultatif et provient seulement d'un dérivé PNG vérifié par son manifeste ; aucun original n'est transformé pour cette étape. Les analyses originales sont conservées dans la session avec leur provenance ; leurs fichiers ne sont pas réécrits.
+2. Lisez les définitions des candidats.
 
-`-Open` ouvre la page dans le navigateur choisi par Windows. Sans cette option, ouvrir `review.html` par double-clic. Ce n'est pas une page publique : elle peut embarquer aperçus, textes, descriptions et identifiants privés. Ne pas la partager ou la placer sur un hébergement web.
+   Résultat attendu : leur sens est clair avant sélection.
 
-## 4. Accepter, corriger, rejeter
+3. Sélectionnez les concepts pertinents, avec la recherche manuelle si nécessaire.
 
-Pour chaque objet proposé :
+   Résultat attendu : seuls les choix voulus sont cochés.
 
-1. Examiner la photo et, si nécessaire, ouvrir « Descriptions, texte OCR et provenance ».
-2. Lire les concepts candidats et leurs définitions. Aucun mot-clé n'est validé par défaut.
-3. Cocher un ou plusieurs concepts pertinents. « Retirer » enlève un choix du brouillon, sans effacer l'historique.
-4. Si nécessaire, rechercher un autre concept par un mot français/anglais et le sélectionner : cela constitue une correction manuelle.
-5. Cliquer sur **« Valider ces mots-clés »** ou **« Rejeter la proposition »**. Une note privée est facultative.
-6. Toute modification de sélection ou de note après confirmation annule cette confirmation en attente ; confirmer à nouveau avant export.
+4. Choisissez « Valider ces mots-clés / Confirm these keywords » ou « Rejeter la proposition / Reject the suggestion ».
 
-On peut laisser un objet sans décision. Un rejet vise la proposition de mot-clé, pas les octets de la photo ni le texte du modèle. Plusieurs mots-clés peuvent être associés à une observation et plusieurs observations à la même photo. S'il n'existe aucune observation d'objet, la page affiche ce manque au lieu d'inventer des propositions depuis l'OCR.
+   Résultat attendu : une décision en attente apparaît pour cet objet.
 
-## 5. Exporter puis importer les décisions
+Vous pouvez laisser une proposition sans décision.
+Changer la sélection ou la note annule la confirmation en attente ; il faut confirmer à nouveau.
+Ces choix ne valident pas les phrases complètes, les identités ou les coordonnées.
 
-Cliquer **« Exporter mes décisions »**. Le navigateur télécharge un JSON dont le nom contient l'identifiant de session et sa révision. L'export est un brouillon : il ne modifie pas SQLite. Il contient uniquement les changements confirmés de cette page, pas les photos ou l'ensemble du catalogue.
+## Enregistrer les décisions
 
-Importer ensuite ce fichier explicitement :
+1. Choisissez « Exporter mes décisions / Export my decisions ».
 
-```powershell
-& .\scripts\Import-KeywordDecisions.ps1 `
-  -SessionDirectory 'D:\EtatPrive\revue-001' `
-  -DecisionsFile 'C:\Telechargements\gnu-apmg-decisions-EXEMPLE-r0.json' `
-  -Actor 'moi'
-```
+   Résultat attendu : le navigateur télécharge un fichier JSON de brouillon.
 
-Adapter le chemin au fichier réellement téléchargé. Le champ acteur est une déclaration locale, pas une identité authentifiée. Le script contrôle le lot, l'importe, régénère la page et affiche le nombre de décisions. **Fermer puis rouvrir la page** avant de poursuivre, pour charger la nouvelle révision. Un ancien onglet ne se met pas à jour automatiquement.
+2. Importez ce fichier avec son chemin réel.
 
-Le même fichier réimporté avec le même acteur est reconnu comme déjà appliqué. Un lot différent provenant d'une ancienne révision est refusé. Un lot contenant une observation inconnue, un concept inconnu/retiré, un doublon ou une sélection incohérente est rejeté en entier : aucune demi-validation.
+   ```powershell
+   & .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -DecisionsFile 'C:\Telechargements\gnu-apmg-decisions-EXEMPLE-r0.json' -Actor 'moi'
+   ```
 
-Si la régénération HTML échoue après un import réussi, on peut la relancer sans modifier les décisions :
+   Résultat attendu : le script indique le nombre de décisions et une nouvelle révision.
+
+3. Fermez l’ancien onglet.
+
+   Résultat attendu : la page périmée n’est plus utilisée.
+
+4. Rouvrez `review.html`.
+
+   Résultat attendu : la nouvelle révision est visible.
+
+L’acteur est un nom déclaré, pas une identité authentifiée.
+L’import rejette entièrement un lot incohérent ou provenant d’une ancienne révision différente.
+Le même lot avec le même acteur est reconnu sans doubler les événements.
+La base conserve l’historique ; les observations source restent inchangées.
+Cet historique ne résiste pas à toute modification directe de SQLite.
+
+## Dépanner et poursuivre
+
+| Symptôme | Action | Résultat à vérifier |
+| --- | --- | --- |
+| Choix absents après réouverture | Importez le fichier exporté. | La révision de session augmente. |
+| Ancienne révision refusée | Repartez de la page actuelle. | Le nouveau brouillon vise la bonne révision. |
+| Page non régénérée après import réussi | Exécutez la commande de rendu ci-dessous. | La page reprend les décisions enregistrées. |
 
 ```powershell
 & .\.venv-phase2\Scripts\python.exe -m photosemantique.review render 'D:\EtatPrive\revue-001'
 & .\.venv-phase2\Scripts\python.exe -m photosemantique.review status 'D:\EtatPrive\revue-001'
 ```
 
-## 6. Historique et confidentialité
-
-Chaque lot accepté ajoute de nouveaux événements : observation, choix de concepts, action, acteur déclaré, note, date et révision. Une correction ultérieure laisse les événements précédents en place ; le dernier événement donne l'état courant. Les textes initiaux du modèle restent inchangés. L'interface ne modifie pas la taxonomie publique.
-
-L'historique est append-only **via l'application**, pas une preuve cryptographique ou une protection contre l'édition directe du fichier SQLite. Pas de serveur HTTP, de CDN ni de requête de modèle dans cette page. Une politique CSP bloque les connexions et ressources externes ; les aperçus sont des données PNG embarquées. Les textes sont insérés comme texte DOM, sans exécution de HTML issu du modèle.
-
-Une modification du snapshot de vocabulaire exige une nouvelle session et une future procédure de migration à définir ; les anciennes validations ne sont pas silencieusement réinterprétées.
-
-## 7. Essais de ce jalon
-
-- Session réelle : **47 observations**, dont **15 objets**, issues des deux photos déjà décrites et de leur OCR ; **3 objets ont au moins un candidat lexical**. Deux aperçus réduits sont embarqués. **Zéro décision réelle enregistrée** ; aucune proposition n'a été acceptée à la place de l'utilisateur.
-- Démonstration fictive « planeur » : tests DOM de sélection, invalidation après modification, acceptation, rejet, recherche manuelle, correction et export JSON. Le script d'import a appliqué une correction fictive et la session réelle est restée à révision 0.
-- L'accès au navigateur de test était indisponible au lancement. Les interactions ont été vérifiées dans un DOM simulé avec jsdom, pas par une inspection visuelle de navigateur ; aucune capture réelle n'est revendiquée. jsdom est un outil de test installé hors dépôt, pas une dépendance du produit.
-- Tests backend : transactions, historique, rejouabilité, révisions obsolètes, changement de vocabulaire, homonymes, frontières de mots, contenus HTML malveillants, identités et sorties privées.
-
-Les mots-clés ne sont pas encore écrits dans les images ou sidecars XMP. L'export documentaire et la migration des décisions entre sessions restent des jalons distincts.
-
-
-Suite locale complète : **47 tests exécutés, 45 réussis, 2 ignorés** pour restrictions de liens symboliques. Les tests de décisions n’utilisent que des données synthétiques.
-
-
-Publication : commit `acca1b7`. Les [contrôles GitHub Windows et Linux](https://github.com/steveprudhomme/gnu-apmg/actions/runs/43696176557) ont réussi. Le modèle HTML et le module de revue sont présents dans la wheel de développement construite, sans publication de release. La page réelle et ses données privées ne figurent dans aucun commit.
+Un changement de vocabulaire exige une nouvelle session ; aucune migration automatique n’est disponible.
+La revue a des tests synthétiques et des interactions simulées, sans validation visuelle complète.
+Poursuivez avec l’[export XMP sur copies](export-xmp.md). Les références d’[évaluation](evaluation-recherche.md) restent séparées.

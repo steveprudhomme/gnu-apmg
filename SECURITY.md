@@ -1,9 +1,38 @@
-# Politique de sécurité
+# Signaler une faille
 
-Pré-alpha sans déploiement disponible. Par défaut : pas de télémétrie, pas d'API cloud, aucun téléversement photo, aucun port exposé à l'extérieur, aucune authentification distante, aucun modèle téléchargé au lancement sans consentement explicite.
+[English](SECURITY.en.md)
 
-Ne publiez pas de signalement contenant des photos, des visages, des coordonnées, des empreintes faciales ou des secrets dans GitHub Issues. Lors de l'ouverture du dépôt, activer GitHub Private Vulnerability Reporting et publier le canal vérifié ; jusque-là, suspendre les rapports privés plutôt que demander des informations sensibles dans un canal public.
+Une faille est un défaut qui peut compromettre les données ou le fonctionnement du programme.
+La version 0.3.0a3 est expérimentale ; aucune version de production signée n’est disponible.
 
-Mesures planifiées : analyse de secrets sur PR et historique, contrôles de dépendances et hashes, détection d'archives suspectes, chemins canonisés, extraction EXIF isolée, limites de taille, lecture seule par défaut, contrôle d'accès aux embeddings, interdiction de logging de données biométriques, sauvegardes chiffrées, suppression vérifiable des données dérivées.
+## Choisir un canal
 
-Incident d'exemple **hypothétique** : une photo de démonstration anodine conserve des coordonnées GPS EXIF de domicile. Une fois poussée sur un dépôt public, la suppression du dernier commit est insuffisante : forks et caches peuvent exister. La règle est de n'ajouter que des données synthétiques et de vérifier **avant** le premier commit.
+1. Vérifiez si le dépôt propose un canal privé de signalement de sécurité.
+
+   Résultat attendu : un canal explicitement publié et vérifiable, avant tout envoi sensible.
+
+2. Transmettez un exemple fictif par ce canal vérifié.
+
+   Résultat attendu : le défaut peut être compris sans photo, identité, coordonnées ou secret réels.
+
+Si aucun canal privé n’est disponible, suspendez l’envoi sensible.
+Cette page ne confirme pas l’activation du signalement privé GitHub.
+Les demandes publiques ne doivent contenir aucune donnée personnelle.
+
+## Protections et limites
+
+L’inventaire lit les originaux et écrit ses résultats hors des sources et de Git.
+La vision utilise Ollama sur l’adresse locale `127.0.0.1:11434`.
+L’OCR, la reconnaissance optique de caractères, utilise des modèles locaux explicitement indiqués.
+Son blocage des connexions Python ne remplace pas un pare-feu du système.
+L’installation peut télécharger des outils et modèles ; l’analyse ne télécharge pas automatiquement un modèle absent.
+
+Les tests de chemins et de fichiers ne constituent pas un audit de sécurité complet.
+Le chiffrement, les sauvegardes et les permissions du poste restent à gérer selon l’usage.
+Les journaux privés ne sont pas des preuves cryptographiques inviolables.
+
+## Si une donnée privée a été publiée
+
+La suppression d’un fichier dans le dernier commit peut laisser des copies dans l’historique, les caches ou les copies du dépôt.
+Prévenez le mainteneur par un canal privé vérifié, sans répéter la donnée exposée publiquement.
+Consultez la [politique de confidentialité](PRIVACY.md) et les [conditions de publication](docs/release-checklist.md).

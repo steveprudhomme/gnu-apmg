@@ -3,7 +3,7 @@
 Contains information from the J. Paul Getty Trust, Getty Research Institute, Art & Architecture Thesaurus, which is made available under the ODC Attribution License.
 Licence : https://opendatacommons.org/licenses/by/1-0/. Français ci-dessous : traduction éditoriale GNU APMG, pas libellé officiel Getty. Sélection limitée, non exhaustive.
 
-| Présentation française GNU APMG | Libellé anglais Getty | Identifiant officiel |
+| Présentation française GNU APMG | Libellé anglais Getty | Identifiant officiel / Official identifier |
 | --- | --- | --- |
 | Bâtiments | buildings (structures) | [300004792](http://vocab.getty.edu/aat/300004792) |
 | Ponts | bridges (built works) | [300007836](http://vocab.getty.edu/aat/300007836) |

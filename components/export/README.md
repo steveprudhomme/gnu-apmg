@@ -1,11 +1,18 @@
-# Contrat préliminaire : export
+# Composant : Export sur copies
 
-**Statut : export de mots-clés implémenté sur copies privées.** `photosemantique.xmp_export` prépare un plan, résout les contenus par SHA-256 et écrit dc:subject, lr:hierarchicalSubject et IPTC AboutCvTerm dans des sidecars image.ext.xmp. Aucun original ni décision modifié. Fusion conservatrice d'un compagnon existant, sauvegarde et journal d'annulation avec reprise après interruption.
+[English](README.en.md)
 
-Relecture réelle ExifTool 13.63 vérifiée sur deux copies HEIC ; test GUI digiKam non effectué. Pas d'export des descriptions/OCR/noms/GPS, pas d'écriture intégrée dans les photos. Voir le [tutoriel](../../docs/tutorial/export-xmp.md).
+**État dans 0.3.0a3 :** Implémenté pour les mots-clés acceptés ou corrigés. Relecture ExifTool vérifiée sur deux copies HEIC.
 
-- Entrée prévue : Métadonnées autorisées et confirmées.
-- Sortie prévue : Sidecars et copies explicitement demandées.
-- Aucun appel réseau externe, aucune donnée du pilote dans Git.
-- Les schémas sont documentés dans `schemas/` et `docs/architecture/contracts.md`.
-- Contrats de CLI et tests indépendants à rédiger avant implémentation.
+| Élément | Référence |
+| --- | --- |
+| Code réel | `photosemantique/xmp_export.py` |
+| Entrée | Session de revue et dossier des images correspondantes. |
+| Sortie | Plan, copies, compagnons XMP, sauvegardes et journal d’annulation. |
+
+Un compagnon XMP stocke les métadonnées séparément. Les copies gardent les métadonnées intégrées privées ; le test digiKam reste ouvert.
+
+JSONL contient un enregistrement JSON par ligne. Les résultats privés restent hors de Git.
+Les originaux restent inchangés.
+
+Consultez le [guide du traitement](../../docs/tutorial/export-xmp.md), les [contrats réels](../../docs/architecture/contracts.md) et la [vue d’ensemble](../../docs/architecture/overview.md).

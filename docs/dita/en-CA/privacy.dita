@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="privacy" xml:lang="en-CA">
+  <title>Protect private data</title>
+  <shortdesc>Photos and working results remain private, even when metadata is removed.</shortdesc>
+  <conbody>
+    <section>
+      <title>Separate folders</title>
+      <p id="private-output">Keep private outputs outside photos and every Git repository. Git stores the public code history.</p>
+      <p>Use working copies and an independent backup of originals. An inventory database does not back up photos.</p>
+    </section>
+    <section>
+      <title>Understand retained data</title>
+      <p>Exported copies keep embedded source metadata. A preview without metadata can still show a person or private text.</p>
+      <p>Databases, analyses, references, local pages, indexes and journals can contain private data. Do not publish them.</p>
+      <p>Installation can download models. Synchronization software can transfer folders independently of the engine.</p>
+    </section>
+  </conbody>
+</concept>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="installation" xml:lang="fr-CA">
+  <title>Préparer une première installation</title>
+  <shortdesc>Préparez Python et ExifTool avant l’inventaire.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Windows 11, PowerShell et sources du projet disponibles. Les chemins sont fictifs.</p>
+    </prereq>
+    <context>
+      <p conref="privacy.dita#privacy/private-output" />
+      <p>Les exemples utilisent PowerShell depuis la racine du projet. Adaptez les chemins fictifs avant exécution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Ouvrez PowerShell à la racine du projet.</cmd>
+        <stepresult>Les fichiers README.md et pyproject.toml sont dans le dossier courant.</stepresult>
+      </step>
+      <step>
+        <cmd>Vérifiez Python.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py --version</codeblock>
+        </info>
+        <stepresult>La version est 3.12 ou plus récente.</stepresult>
+      </step>
+      <step>
+        <cmd>Vérifiez GNU APMG.</cmd>
+        <info>
+          <codeblock outputclass="powershell">py -m photosemantique --version</codeblock>
+        </info>
+        <stepresult>La commande affiche GNU APMG 0.3.0a3.</stepresult>
+      </step>
+      <step>
+        <cmd>Installez ExifTool depuis son site officiel, exiftool.org.</cmd>
+        <stepresult>L’exécutable et son dossier exiftool_files restent ensemble.</stepresult>
+      </step>
+      <step>
+        <cmd>Vérifiez votre exécutable local.</cmd>
+        <info>
+          <codeblock outputclass="powershell">&amp; 'C:\Outils\ExifTool\exiftool.exe' -ver</codeblock>
+        </info>
+        <stepresult>Un numéro de version apparaît ; le pilote enregistré utilisait 13.63.</stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>Le noyau est prêt pour un inventaire. Aucune installation de modèle n’est nécessaire pour cette étape.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="https://exiftool.org/" scope="external" format="html">
+      <linktext>Site officiel ExifTool et instructions d’installation</linktext>
+    </link>
+    <link href="options.dita">
+      <linktext>Référence des options</linktext>
+    </link>
+    <link href="diagnostics.dita">
+      <linktext>Dépannage par symptôme</linktext>
+    </link>
+  </related-links>
+</task>
