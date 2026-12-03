@@ -69,12 +69,12 @@ jobs:
                   assert not stat.S_ISLNK(item.external_attr >> 16)
               archive.extractall(target)
       - name: Publier les huit sorties sans LaTeX / Publish eight outputs without LaTeX
-        run: python scripts/publish_manual.py --dita-home ../dita-toolkit/dita-ot-4.4.2 --backend native --output ../manual-publication
+        run: python scripts/publish_manual.py --dita-home ../dita-toolkit/dita-ot-4.4.2 --backend native --output "${{ runner.temp }}/gnu-apmg-manual-publication"
       - name: Conserver les sorties / Keep generated outputs
         uses: actions/upload-artifact@v4
         with:
           name: manual-four-formats
           path: |
-            ../manual-publication/fr-CA/
-            ../manual-publication/en-CA/
-            ../manual-publication/publication.json
+            ${{ runner.temp }}/gnu-apmg-manual-publication/fr-CA/
+            ${{ runner.temp }}/gnu-apmg-manual-publication/en-CA/
+            ${{ runner.temp }}/gnu-apmg-manual-publication/publication.json

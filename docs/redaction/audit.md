@@ -126,3 +126,6 @@ Le navigateur graphique reste indisponible ; EWW vérifie uniquement la lecture 
 Les clics dans un lecteur PDF graphique n’ont pas été testés.
 Les essais débutants, clavier, contraste, écran étroit et lecteur d’écran restent ouverts.
 Aucune conformité complète WCAG, STE, ISO ou PDF/UA n’est annoncée.
+
+Premier contrôle GitHub : tests Windows et Linux, puis génération des huit sorties réussis.
+Le transfert a refusé un chemin relatif. La configuration utilise maintenant un chemin temporaire absolu.

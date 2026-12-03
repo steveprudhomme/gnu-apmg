@@ -126,3 +126,6 @@ The graphical browser remains unavailable; EWW checks text reading and links onl
 Clicks in a graphical PDF reader were not tested.
 Beginner, keyboard, contrast, narrow-screen and screen-reader trials remain open.
 No full WCAG, STE, ISO or PDF/UA conformity is claimed.
+
+First GitHub check: Windows and Linux tests, then all eight outputs generated successfully.
+Artifact upload rejected a relative path. Configuration now uses an absolute temporary path.

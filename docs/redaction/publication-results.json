@@ -168,6 +168,11 @@
   },
   "latex_used": false,
   "ci": {
-    "status": "pending publication"
+    "first_run": "https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196109738",
+    "policies_windows": "passed",
+    "policies_linux": "passed",
+    "four_format_generation": "passed",
+    "artifact_upload": "failed: relative parent path rejected; switched to absolute runner.temp path",
+    "confirmation_run": "pending"
   }
 }
