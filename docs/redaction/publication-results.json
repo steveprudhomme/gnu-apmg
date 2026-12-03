@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-03",
+  "version": "0.4.0a1",
+  "tools": {
+    "dita_ot": "DITA-OT version 4.4.2",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "texinfo": "texi2any (GNU texinfo) 7.1",
+    "fop_jars": [
+      "fop-core-2.11.jar",
+      "fop-events-2.11.jar",
+      "fop-pdf-images-2.11.jar",
+      "fop-util-2.11.jar"
+    ],
+    "backend": "wsl"
+  },
+  "xml": {
+    "files": 32,
+    "links": "checked",
+    "dtd_validation": "not_run"
+  },
+  "dtd_validation": {
+    "status": "passed",
+    "grammar": "Official OASIS DITA 1.3 Technical Content"
+  },
+  "languages": {
+    "fr-CA": {
+      "pdf": {
+        "status": "generated",
+        "path": "fr-CA/pdf/gnu-apmg-manual-fr.pdf",
+        "processor": "DITA-OT PDF2 / Apache FOP"
+      },
+      "html5": {
+        "status": "generated",
+        "path": "fr-CA/html5/index.html",
+        "checks": {
+          "entry": "index.html",
+          "pages": 16,
+          "reachable_pages": 16,
+          "broken_local_links": 0,
+          "remote_resources": 0
+        }
+      },
+      "man": {
+        "status": "generated",
+        "path": "fr-CA/man",
+        "pages": 43
+      },
+      "info": {
+        "status": "generated",
+        "path": "fr-CA/info/gnu-apmg-fr.info",
+        "texinfo_intermediate": "fr-CA/info/gnu-apmg.texi"
+      }
+    },
+    "en-CA": {
+      "pdf": {
+        "status": "generated",
+        "path": "en-CA/pdf/gnu-apmg-manual-en.pdf",
+        "processor": "DITA-OT PDF2 / Apache FOP"
+      },
+      "html5": {
+        "status": "generated",
+        "path": "en-CA/html5/index.html",
+        "checks": {
+          "entry": "index.html",
+          "pages": 16,
+          "reachable_pages": 16,
+          "broken_local_links": 0,
+          "remote_resources": 0
+        }
+      },
+      "man": {
+        "status": "generated",
+        "path": "en-CA/man",
+        "pages": 43
+      },
+      "info": {
+        "status": "generated",
+        "path": "en-CA/info/gnu-apmg-en.info",
+        "texinfo_intermediate": "en-CA/info/gnu-apmg.texi"
+      }
+    }
+  },
+  "readers": {
+    "visual_review": {
+      "status": "completed",
+      "method": "Poppler rendered every page; contact sheets and enlarged procedure/table pages inspected",
+      "pages": 63,
+      "illustrated_procedure_page": 4,
+      "renderer_diagnostics": [
+        "No display font for Symbol",
+        "No display font for ArialUnicode"
+      ],
+      "observed_missing_characters": false,
+      "graphical_pdf_reader_clicks": false
+    },
+    "languages": {
+      "fr-CA": {
+        "pdf_pages": 32,
+        "pdf_producer": "Apache FOP Version 2.11",
+        "outline_entries": 10,
+        "internal_links": 40,
+        "sample_resolved_link": {
+          "from_page": 2,
+          "to_page": 3
+        },
+        "procedure_text": "Réaliser un premier inventaire",
+        "roff_rendered": 43,
+        "man_pages_opened": 43,
+        "sample_man_page": "gnu-apmg-build-manual.1",
+        "man_warnings": []
+      },
+      "en-CA": {
+        "pdf_pages": 31,
+        "pdf_producer": "Apache FOP Version 2.11",
+        "outline_entries": 10,
+        "internal_links": 40,
+        "sample_resolved_link": {
+          "from_page": 2,
+          "to_page": 3
+        },
+        "procedure_text": "Complete a first inventory",
+        "roff_rendered": 43,
+        "man_pages_opened": 43,
+        "sample_man_page": "gnu-apmg-build-manual.1",
+        "man_warnings": []
+      }
+    },
+    "info_and_offline_html": [
+      {
+        "language": "fr-CA",
+        "format": "info",
+        "status": "passed",
+        "reader": "GNU Emacs Info",
+        "top": "Top",
+        "menu_target": "overview",
+        "cross_reference_target": "inventory"
+      },
+      {
+        "language": "fr-CA",
+        "format": "html5",
+        "status": "passed",
+        "reader": "GNU Emacs EWW text browser",
+        "entry": "index.html",
+        "followed_target": "overview.html"
+      },
+      {
+        "language": "en-CA",
+        "format": "info",
+        "status": "passed",
+        "reader": "GNU Emacs Info",
+        "top": "Top",
+        "menu_target": "overview",
+        "cross_reference_target": "inventory"
+      },
+      {
+        "language": "en-CA",
+        "format": "html5",
+        "status": "passed",
+        "reader": "GNU Emacs EWW text browser",
+        "entry": "index.html",
+        "followed_target": "overview.html"
+      }
+    ]
+  },
+  "existing_output_refusal": {
+    "exit_code": 1,
+    "previous_report_unchanged": true
+  },
+  "latex_used": false,
+  "ci": {
+    "status": "pending publication"
+  }
+}

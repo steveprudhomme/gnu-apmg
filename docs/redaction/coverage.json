@@ -1,10 +1,11 @@
 {
   "date": "2026-12-03",
-  "version": "0.3.0a3",
+  "version": "0.4.0a1",
   "editorial_review": {
     "full_documentation_agent": "completed; 51 existing Markdown pages revised and 52 new Markdown pages reported",
     "scaled_readme_agent": "completed; README.md and README.en.md revised",
-    "integrator": "writing policy, manual entry points, forms, help, checks, illustrated tutorial and PDF workflow"
+    "integrator": "writing policy, manual entry points, forms, help, checks, illustrated tutorial and PDF workflow",
+    "manual_migration": "documentation agent and integrator; DITA single-source publishing; agreed bilingual writing rules retained"
   },
   "checks": {
     "pages": [
@@ -753,6 +754,18 @@
         "long_sentence_candidates": 0
       },
       {
+        "path": "third_party/manual-publication/README.en.md",
+        "mode": "paired",
+        "partner": "third_party/manual-publication/README.md",
+        "long_sentence_candidates": 0
+      },
+      {
+        "path": "third_party/manual-publication/README.md",
+        "mode": "paired",
+        "partner": "third_party/manual-publication/README.en.md",
+        "long_sentence_candidates": 0
+      },
+      {
         "path": "third_party/vocabularies/README.en.md",
         "mode": "paired",
         "partner": "third_party/vocabularies/README.md",
@@ -767,36 +780,29 @@
     ],
     "errors": [],
     "warnings": [],
-    "command_pairs_checked": 57,
+    "command_pairs_checked": 58,
     "limits": "Offline links only; anchors, reading level, STE vocabulary and WCAG conformity require further review."
   },
   "scope_counts": {
     "inline": 5,
-    "paired": 112,
+    "paired": 114,
     "historical": 6,
     "generated": 2,
     "redirect": 1
   },
   "dita": {
-    "files": 28,
-    "topic_pairs": 13,
+    "files": 32,
+    "topic_pairs": 15,
     "map_pairs": 1,
     "official_dtd_validation": "passed with native XML reader",
     "grammar_archive_sha256": "2189a73cdc8f1d10b9045418ad46c81c355eb52cad721116978a87a3006467dd"
   },
-  "pdf": {
-    "french_pages": 16,
-    "english_pages": 15,
-    "rendered_page_review": "completed",
-    "command_blocks_per_language": 22,
-    "pdfua_verified": false,
-    "language_metadata": "fr-CA and en-CA"
-  },
   "local_tests": {
-    "run": 85,
-    "passed": 83,
+    "run": 98,
+    "passed": 96,
     "skipped": 2,
-    "skip_reason": "symbolic-link permissions"
+    "skip_reason": "symbolic-link permissions",
+    "real_exiftool": "passed with separately installed ExifTool 13.63 and synthetic images"
   },
   "pending": [
     "beginner reader trial",
@@ -809,9 +815,15 @@
     "formal ISO 26514 verification",
     "PDF/UA verification"
   ],
-  "ci": {
-    "url": "https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010",
-    "windows": "success",
-    "linux": "success"
+  "publication": {
+    "status": "completed",
+    "formats": [
+      "pdf2/fop",
+      "html5",
+      "man",
+      "info"
+    ],
+    "latex_used": false,
+    "evidence": "docs/redaction/publication-results.json"
   }
 }

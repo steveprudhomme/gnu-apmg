@@ -61,7 +61,7 @@ Le téléchargement est explicite et vérifié par SHA-256.
 La validation suivante travaille avec les fichiers locaux.
 PowerShell doit être disponible pour le contrôle DTD.
 
-Lisez le [tutoriel de cette révision](review-tutorial.md) pour le parcours DITA vers LaTeX et PDF.
+Lisez le [tutoriel de cette révision](review-tutorial.md) pour publier les quatre formats depuis DITA.
 Les comptes finaux et les commits figurent dans [la feuille de route](../../ROADMAP.md).
 
 
@@ -84,3 +84,45 @@ Le test de réutilisation utilise maintenant un chemin résolu. Cela couvre les 
 
 
 Publication : [contrôles Windows et Linux réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). La préversion 0.3.0a3 contient les deux manuels PDF et leurs sources LaTeX.
+
+
+## Bilan de migration — 0.4.0a1
+
+Les règles bilingues de langage clair restent applicables au manuel, aux guides et aux README.
+Les 32 sources DITA passent la grammaire officielle OASIS 1.3.
+Le contrôle XML bien formé est enregistré séparément de cette validation DTD.
+Les sujets conservent les procédures, exemples, tableaux, références et descriptions des images.
+Deux illustrations DITA remplacent les ajouts de l’ancien exportateur.
+Les images réutilisées par `conref` gardent leur description dans Info et man.
+Les anciennes sources LaTeX et leur exportateur ont été retirés après vérification du PDF FOP.
+
+La suite locale compte 98 tests : 96 réussis et deux ignorés pour les liens symboliques.
+ExifTool 13.63 a été testé sur des images fictives.
+La commande retourne le code 1 quand le dossier de sortie existe déjà.
+Le manifeste précédent reste inchangé.
+
+Le dossier local vérifié est `../publication-manuels/0.4.0a1-final-checked/`, depuis la racine du dépôt.
+Les chemins ci-dessous partent de ce dossier.
+
+| Langue | Format | Chemin | Génération et vérifications réelles |
+| --- | --- | --- | --- |
+| FR | PDF | `fr-CA/pdf/gnu-apmg-manual-fr.pdf` | FOP 2.11 ; 32 pages rendues et inspectées ; accents, illustration page 4, signets et 40 liens internes vérifiés. |
+| FR | HTML5 | `fr-CA/html5/index.html` | 16 pages accessibles ; ressources locales ; entrée et lien suivis dans EWW. |
+| FR | man | `fr-CA/man/*.1` | 43 pages rendues avec groff et ouvertes avec man ; aucun avertissement. |
+| FR | Info | `fr-CA/info/gnu-apmg-fr.info` | Emacs Info : Top, menu vers overview, renvoi vers inventory. |
+| EN | PDF | `en-CA/pdf/gnu-apmg-manual-en.pdf` | FOP 2.11 ; 31 pages rendues et inspectées ; illustration page 4, signets et 40 liens internes vérifiés. |
+| EN | HTML5 | `en-CA/html5/index.html` | 16 pages accessibles ; ressources locales ; entrée et lien suivis dans EWW. |
+| EN | man | `en-CA/man/*.1` | 43 pages rendues avec groff et ouvertes avec man ; aucun avertissement. |
+| EN | Info | `en-CA/info/gnu-apmg-en.info` | Emacs Info : Top, menu vers overview, renvoi vers inventory. |
+
+Le Texinfo intermédiaire est `info/gnu-apmg.texi` dans chaque langue.
+L’[archive publique des huit sorties](../../output/manual/gnu-apmg-manuals-0.4.0a1.zip) contient les licences et les notices.
+Les journaux et caches locaux sont exclus.
+Les [preuves structurées](publication-results.json) distinguent les générateurs et les lecteurs.
+
+Poppler signale deux polices de substitution indisponibles : Symbol et ArialUnicode.
+La revue des pages rendues n’a montré aucun caractère manquant.
+Le navigateur graphique reste indisponible ; EWW vérifie uniquement la lecture textuelle et les liens.
+Les clics dans un lecteur PDF graphique n’ont pas été testés.
+Les essais débutants, clavier, contraste, écran étroit et lecteur d’écran restent ouverts.
+Aucune conformité complète WCAG, STE, ISO ou PDF/UA n’est annoncée.

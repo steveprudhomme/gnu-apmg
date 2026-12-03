@@ -44,8 +44,8 @@ EN: plan L was committed as `ac2eece` before changes. The DITA supplement was co
 - Essai de lecture avec un débutant. / Beginner reading trial.
 - Navigation réelle au clavier. / Actual keyboard navigation.
 - Contraste et lecture sur écran étroit. / Contrast and narrow-screen reading.
-- Publication HTML depuis DITA. / HTML publication from DITA.
-- Certification PDF/UA ; les PDF LaTeX sont produits. / PDF/UA certification; LaTeX PDFs are produced.
+- Revue graphique du HTML publié depuis DITA. / Visual review of HTML published from DITA.
+- Certification PDF/UA des PDF FOP. / PDF/UA certification of FOP PDFs.
 - Vérification formelle ISO avec le texte intégral. / Formal ISO verification with the full text.
 
 FR : aucune conformité intégrale WCAG, STE ou ISO n’est annoncée.
@@ -107,13 +107,13 @@ Plan préalable du 3 décembre 2026. OWNER : agent de documentation et intégrat
 
 | ID | Sous-étape / Step | Résultat vérifiable / Checkable result | État / Status |
 | --- | --- | --- | --- |
-| P1 | Inventorier et préserver / Inventory and preserve | Comparer LaTeX/DITA, illustrations et références ; garder le contenu utile / Compare LaTeX/DITA and retain useful content | En cours / In progress |
-| P2 | Préparer les outils / Prepare tools | DITA-OT PDF2 avec FOP, HTML5, Texinfo, générateur roff et lecteurs réels / DITA-OT PDF2/FOP, HTML5, Texinfo, roff generator and real readers | Planifié / Planned |
-| P3 | Compléter les sources DITA / Complete DITA sources | Carte par langue ; commandes publiques avec syntaxe/options/exemples ; illustration et description terminal / Map per language; public command reference and terminal-readable illustrations | Planifié / Planned |
-| P4 | Commande unique / Single command | Conserver Build-ManualPdf.ps1 comme entrée compatible ; nouveau dossier, quatre sorties, code non nul si incomplet / Retain compatible entry, fresh output, four formats, fail on incomplete generation | Planifié / Planned |
-| P5 | Vérifier les sorties / Verify outputs | DTD officielle séparée ; PDF, HTML hors ligne, lecteur man et Info ; déclarer chaque limite / Separate DTD check; PDF, offline HTML, man and Info readers; record limits | Planifié / Planned |
-| P6 | Retirer LaTeX après vérification / Retire LaTeX after verification | Retirer seulement la chaîne du manuel ; préserver les usages étrangers au manuel et l’historique / Remove only the manual pipeline; preserve unrelated uses and history | Planifié / Planned |
-| P7 | Documenter et publier / Document and publish | FR/EN, tutoriel illustré, prérequis, chemins, tableau des preuves, version et commits / FR/EN, illustrated tutorial, requirements, paths, evidence table, version and commits | Planifié / Planned |
+| P1 | Inventorier et préserver / Inventory and preserve | Comparer LaTeX/DITA, illustrations et références ; garder le contenu utile / Compare LaTeX/DITA and retain useful content | Fait / Done |
+| P2 | Préparer les outils / Prepare tools | DITA-OT PDF2 avec FOP, HTML5, Texinfo, générateur roff et lecteurs réels / DITA-OT PDF2/FOP, HTML5, Texinfo, roff generator and real readers | Fait / Done |
+| P3 | Compléter les sources DITA / Complete DITA sources | Carte par langue ; commandes publiques avec syntaxe/options/exemples ; illustration et description terminal / Map per language; public command reference and terminal-readable illustrations | Fait / Done |
+| P4 | Commande unique / Single command | Conserver Build-ManualPdf.ps1 comme entrée compatible ; nouveau dossier, quatre sorties, code non nul si incomplet / Retain compatible entry, fresh output, four formats, fail on incomplete generation | Fait / Done |
+| P5 | Vérifier les sorties / Verify outputs | DTD officielle séparée ; PDF, HTML hors ligne, lecteur man et Info ; déclarer chaque limite / Separate DTD check; PDF, offline HTML, man and Info readers; record limits | Fait / Done |
+| P6 | Retirer LaTeX après vérification / Retire LaTeX after verification | Retirer seulement la chaîne du manuel ; préserver les usages étrangers au manuel et l’historique / Remove only the manual pipeline; preserve unrelated uses and history | Fait / Done |
+| P7 | Documenter et publier / Document and publish | FR/EN, tutoriel illustré, prérequis, chemins, tableau des preuves, version et commits / FR/EN, illustrated tutorial, requirements, paths, evidence table, version and commits | Vérifié localement ; publication à suivre / Checked locally; publication pending |
 
 FR : les sorties finales seront reconstruites depuis les cartes DITA. Le Texinfo est un intermédiaire généré, pas une nouvelle source éditoriale. Aucun lecteur, générateur ou contrôle indisponible ne sera annoncé comme réussi. La nouvelle instruction du mainteneur remplace la règle précédente imposant LaTeX au manuel.
 
@@ -125,3 +125,14 @@ EN: final outputs will be rebuilt from DITA maps. Texinfo is a generated interme
 FR : l’inspection HTML révèle deux feuilles de style DITA-OT par langue. Avant de les redistribuer, préserver leur licence et leurs notices. Ajouter leurs chemins au manifeste. Distinguer ces ressources des outils installés séparément. Vérifier les notices et reconstruire les sorties.
 
 EN: HTML inspection found two DITA-OT style sheets per language. Before redistribution, preserve their licence and notices. Add their paths to the manifest. Distinguish these resources from separately installed tools. Check notices and rebuild outputs.
+
+
+### Bilan local P — 0.4.0a1 / Local P record
+
+FR : plan initial commité dans `9f4d41d` ; attribution des styles planifiée dans `42efcac`. Manuel DITA en quatre formats, sans LaTeX. Les 32 sources passent la DTD officielle. Les PDF de 32 et 31 pages ont été rendus et inspectés. Chaque langue fournit 16 pages HTML et 43 pages man. Menus Info et liens HTML suivis dans Emacs. Pages man ouvertes avec man ; aucun avertissement groff. Les 98 tests donnent 96 succès et deux omissions de liens symboliques.
+
+EN: initial plan committed as `9f4d41d`; style-sheet attribution planned as `42efcac`. Four-format DITA manual without LaTeX. All 32 sources pass the official DTD. The 32-page and 31-page PDFs were rendered and inspected. Each language has 16 HTML pages and 43 man pages. Info menus and HTML links followed in Emacs. Man pages opened with man; no groff warnings. The 98 tests give 96 passes and two symbolic-link skips.
+
+FR : les règles de rédaction choisies restent actives. Le [bilan](docs/redaction/audit.md) et ses [preuves](docs/redaction/publication-results.json) précisent les contrôles réels et leurs limites. Les essais débutants et la revue graphique complète restent ouverts.
+
+EN: the agreed writing rules remain active. The [review record](docs/redaction/audit.en.md) and its [evidence](docs/redaction/publication-results.json) state actual checks and limits. Beginner trials and complete graphical review remain open.
