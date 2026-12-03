@@ -825,5 +825,13 @@
     ],
     "latex_used": false,
     "evidence": "docs/redaction/publication-results.json"
+  },
+  "ci": {
+    "url": "https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306",
+    "windows": "success",
+    "linux": "success",
+    "manual_publication": "success",
+    "artifact_upload": "success",
+    "source_commit": "36539090a16f905ddbb380e3416f139cd3d9963d"
   }
 }

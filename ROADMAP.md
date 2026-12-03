@@ -113,7 +113,7 @@ Plan préalable du 3 décembre 2026. OWNER : agent de documentation et intégrat
 | P4 | Commande unique / Single command | Conserver Build-ManualPdf.ps1 comme entrée compatible ; nouveau dossier, quatre sorties, code non nul si incomplet / Retain compatible entry, fresh output, four formats, fail on incomplete generation | Fait / Done |
 | P5 | Vérifier les sorties / Verify outputs | DTD officielle séparée ; PDF, HTML hors ligne, lecteur man et Info ; déclarer chaque limite / Separate DTD check; PDF, offline HTML, man and Info readers; record limits | Fait / Done |
 | P6 | Retirer LaTeX après vérification / Retire LaTeX after verification | Retirer seulement la chaîne du manuel ; préserver les usages étrangers au manuel et l’historique / Remove only the manual pipeline; preserve unrelated uses and history | Fait / Done |
-| P7 | Documenter et publier / Document and publish | FR/EN, tutoriel illustré, prérequis, chemins, tableau des preuves, version et commits / FR/EN, illustrated tutorial, requirements, paths, evidence table, version and commits | Vérifié localement ; publication à suivre / Checked locally; publication pending |
+| P7 | Documenter et publier / Document and publish | FR/EN, tutoriel illustré, prérequis, chemins, tableau des preuves, version et commits / FR/EN, illustrated tutorial, requirements, paths, evidence table, version and commits | Publié ; CI réussie / Published; CI passed |
 
 FR : les sorties finales seront reconstruites depuis les cartes DITA. Le Texinfo est un intermédiaire généré, pas une nouvelle source éditoriale. Aucun lecteur, générateur ou contrôle indisponible ne sera annoncé comme réussi. La nouvelle instruction du mainteneur remplace la règle précédente imposant LaTeX au manuel.
 
@@ -136,3 +136,8 @@ EN: initial plan committed as `9f4d41d`; style-sheet attribution planned as `42e
 FR : les règles de rédaction choisies restent actives. Le [bilan](docs/redaction/audit.md) et ses [preuves](docs/redaction/publication-results.json) précisent les contrôles réels et leurs limites. Les essais débutants et la revue graphique complète restent ouverts.
 
 EN: the agreed writing rules remain active. The [review record](docs/redaction/audit.en.md) and its [evidence](docs/redaction/publication-results.json) state actual checks and limits. Beginner trials and complete graphical review remain open.
+
+
+FR : livraison 0.4.0a1 publiée. [Contrôles Windows, Linux et publication DITA réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306). Tag : `v0.4.0a1`.
+
+EN: 0.4.0a1 published. [Windows, Linux and DITA publication checks passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306). Tag: `v0.4.0a1`.

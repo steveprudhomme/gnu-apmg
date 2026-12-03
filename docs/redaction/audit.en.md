@@ -129,3 +129,7 @@ No full WCAG, STE, ISO or PDF/UA conformity is claimed.
 
 First GitHub check: Windows and Linux tests, then all eight outputs generated successfully.
 Artifact upload rejected a relative path. Configuration now uses an absolute temporary path.
+
+Confirmation: [Windows, Linux and all eight publication outputs passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306).
+Commits `513efd8` and `091193d` separate migration from local evidence.
+Commit `3653909` fixes artifact upload. Version marker: `v0.4.0a1`.

@@ -129,3 +129,7 @@ Aucune conformité complète WCAG, STE, ISO ou PDF/UA n’est annoncée.
 
 Premier contrôle GitHub : tests Windows et Linux, puis génération des huit sorties réussis.
 Le transfert a refusé un chemin relatif. La configuration utilise maintenant un chemin temporaire absolu.
+
+Confirmation : [tests Windows, Linux et reconstruction des huit sorties réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306).
+Les commits `513efd8` et `091193d` séparent la migration et les preuves locales.
+Le commit `3653909` corrige le transfert des résultats. La version est repérée par `v0.4.0a1`.
