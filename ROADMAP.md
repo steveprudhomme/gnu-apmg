@@ -33,7 +33,7 @@ OWNER : mainteneur, agent de documentation et agent intégrateur. / Maintainer, 
 | L3 — révision déléguée / delegated review | README, guides, référence et gouvernance / READMEs, guides, reference and governance | Révisé / Reviewed |
 | L4 — aide des outils / tool help | Aide, erreurs et formulaires bilingues / Bilingual help, errors and forms | Tests ciblés réussis / Targeted tests passed |
 | L5 — vérification / verification | Liens, paires de langues et limites consignés / Links, language pairs and limits recorded | Vérifié localement / Checked locally |
-| L6 — livraison / delivery | Tutoriel illustré FR/EN, version, commits et CI / Illustrated FR/EN tutorial, version, commits and CI | En cours / In progress |
+| L6 — livraison / delivery | Tutoriel illustré FR/EN, version, commits et CI / Illustrated FR/EN tutorial, version, commits and CI | Publié ; CI réussie / Published; CI passed |
 | L7 — DITA 1.3 | Cartes et sujets validés contre les DTD officielles / Maps and topics validated against official DTDs | 28 fichiers validés ; faux sujet refusé / 28 validated files; invalid fixture rejected |
 
 FR : le plan L a été commité dans `ac2eece`, avant les changements. Le complément DITA a été commité dans `b9e4387`.
@@ -84,11 +84,18 @@ FR : PDF français de 16 pages et anglais de 15 pages, compilés depuis LaTeX av
 
 EN: French PDF, 16 pages; English PDF, 15 pages; compiled from LaTeX with existing XeLaTeX. Every rendered page was inspected. All 22 command blocks per language are present. A hash manifest connects sources and PDFs. Final logs report no overflow or missing glyph. The PDFs are not PDF/UA-certified.
 
-FR : 85 tests locaux, 83 réussis et 2 ignorés pour permissions de liens symboliques. Revue DOM bilingue testée sur données fictives. Navigateur graphique bloqué par un profil déjà utilisé ; clavier, contraste complet, écran étroit et essai débutant restent ouverts. Aucun contenu privé ajouté. Publication et CI finales à confirmer.
+FR : 85 tests locaux, 83 réussis et 2 ignorés pour permissions de liens symboliques. Revue DOM bilingue testée sur données fictives. Navigateur graphique bloqué par un profil déjà utilisé ; clavier, contraste complet, écran étroit et essai débutant restent ouverts. Aucun contenu privé ajouté. Publication effectuée ; CI Windows et Linux réussie.
 
-EN: 85 local tests, 83 passed and 2 skipped for symbolic-link permissions. Bilingual review DOM tested with synthetic data. Browser blocked by an already-used profile; keyboard, full contrast, narrow-screen and beginner trials remain open. No private content added. Final publication and CI still to confirm.
+EN: 85 local tests, 83 passed and 2 skipped for symbolic-link permissions. Bilingual review DOM tested with synthetic data. Browser blocked by an already-used profile; keyboard, full contrast, narrow-screen and beginner trials remain open. No private content added. Published; Windows and Linux CI passed.
 
 
 FR : correction de compatibilité des empreintes texte après échec de la CI Linux. Les sources sont normalisées en UTF-8/LF ; les PDF restent vérifiés octet par octet. Un test de régression couvre cette distinction.
 
 EN: source-text hash compatibility fixed after Linux CI failed. Text uses UTF-8/LF normalization; PDFs remain byte-exact. A regression test covers this distinction.
+
+
+## Publication 0.3.0a3 / Publication 0.3.0a3
+
+FR : [contrôles GitHub Windows et Linux réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). Les deux PDF et leurs sources LaTeX sont publiés dans Git. Le tag de préversion v0.3.0a3 repère cette livraison. Il ne constitue pas une signature GnuPG ni une certification.
+
+EN: [Windows and Linux GitHub checks passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). Both PDFs and their LaTeX sources are published in Git. Pre-release tag v0.3.0a3 identifies this delivery. It is not a GnuPG signature or certification.

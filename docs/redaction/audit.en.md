@@ -81,3 +81,6 @@ These checks do not establish PDF/UA, WCAG, STE or reading-level conformity.
 Source-text hashes use UTF-8 and LF line endings. PDF hashes check exact bytes. This rule fixes an observed Linux CI failure.
 
 The reuse test now uses a resolved path. This covers Windows short names on the CI runner.
+
+
+Publication: [Windows and Linux checks passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). Pre-release 0.3.0a3 contains both PDF manuals and their LaTeX sources.

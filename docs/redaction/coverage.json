@@ -808,5 +808,10 @@
     "STE dictionary audit",
     "formal ISO 26514 verification",
     "PDF/UA verification"
-  ]
+  ],
+  "ci": {
+    "url": "https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010",
+    "windows": "success",
+    "linux": "success"
+  }
 }
