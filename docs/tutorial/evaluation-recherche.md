@@ -91,3 +91,5 @@ Cliquer « Exporter les références », vérifier le fichier téléchargé puis
 Tests locaux : états non annoté/absence vérifiée, annotateur obligatoire dès qu’un champ est évalué, saisie, export, texte contenant une fausse balise script, import de l’export synthétique dans le calculateur. Simulation DOM avec jsdom installé hors dépôt ; aucune validation visuelle, de téléchargement effectif par un vrai navigateur ou d’accessibilité complète revendiquée.
 
 Sur le pilote existant : cinq JSONL, 54 observations, trois photos ; références vierges, index privé et page avec trois aperçus créés. Recherche vérifiée et sources inchangées. Les scores de qualité restent `null` ; les modèles n’ont pas été relancés. La première étape a passé les [contrôles GitHub Windows/Linux](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47161961699).
+
+Livraison 0.3.0a2 : 73 tests locaux (71 réussis, 2 ignorés), [CI Windows/Linux réussie](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47163342087), wheel construite hors ligne et contenu vérifié. Tags Git de préversion ; aucune release binaire signée.

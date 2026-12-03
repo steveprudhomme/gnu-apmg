@@ -91,3 +91,5 @@ Click “Export references”, verify the downloaded file, then copy it under a 
 Local tests cover unannotated/verified-empty states, required annotator when a field is rated, editing, export, fake script text, and successful synthetic-export scoring. These are simulated DOM interactions with jsdom installed outside the repository, not actual visual browser, real download or complete accessibility verification.
 
 Existing pilot integration: five JSONL files, 54 observations, three photos; blank references, private index and a page with three previews created. Retrieval and unchanged sources verified. Quality metrics remain `null`; models were not rerun. The first milestone passed [Windows/Linux GitHub checks](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47161961699).
+
+0.3.0a2 delivery: 73 local tests (71 passed, 2 skipped), [Windows/Linux CI passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47163342087), development wheel built offline and contents verified. Git pre-release tags only; no signed binary release.
