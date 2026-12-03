@@ -318,3 +318,13 @@ OBJECTIVE : progresser vers la base de connaissances du prompt initial sans tran
 | Q7 | Commits et publication | Contrôles locaux puis GitHub Windows/Linux ; aucun fichier privé dans Git ; bilan des limites et étapes suivantes | Planifié |
 
 D3–D5 restent ouverts : le test visuel digiKam n’est pas remplacé par ce jalon indépendant. Le géocodage local exige un référentiel et des règles d’incertitude ; ne pas improviser une ville depuis le seul point peuplé voisin. Reconnaissance faciale, géocodage, index vectoriel et propagation d’hypothèses restent hors de ce jalon. L’évaluation ne valide pas automatiquement les descriptions ni les décisions de mots-clés. La capacité « 50 % de ChatGPT » n’est pas une limite mesurable par ce projet ; avancer par livrables complets, sans pourcentage d’avancement inventé.
+
+
+### Complément Q — documentation bilingue et versionnement / Bilingual documentation and versioning
+
+Demande du mainteneur du 3 décembre 2026, avant changement de version :
+
+- Q8 : documenter chaque nouveau livrable en français et en anglais, avec liens réciproques et schéma commun sans données privées ; enregistrer un commit par étape vérifiée.
+- Q9 : porter la version de développement à `0.3.0a1` dans le paquet et le projet, ajouter un journal bilingue des changements ; créer le tag de préversion seulement après contrôles. Ce tag ne constitue pas une release binaire signée.
+
+Maintainer request, December 3, 2026: document every new deliverable in French and English, link both guides and a shared privacy-safe diagram, commit each verified milestone, synchronize package/project development version `0.3.0a1`, and add bilingual change notes. Tag the pre-release only after checks; no signed binary release is implied. Historical documentation is not automatically translated by this milestone.
