@@ -6,7 +6,7 @@ GNU APMG inventorie vos photos et propose des métadonnées, les informations qu
 Vous choisissez les mots-clés ; les propositions automatiques ne garantissent pas leur exactitude et les photos originales restent inchangées.
 
 **Gratuit, libre et open source**, sous [GNU GPL version 3 uniquement](COPYING), sans garantie.
-**Préalpha 0.3.0a3** : logiciel expérimental, sans cadence de publication promise ni rattachement officiel à GNU.
+**Préalpha 0.4.0a1** : logiciel expérimental, sans cadence de publication promise ni rattachement officiel à GNU.
 
 ![Les photos sont lues ; un inventaire local est écrit dans un dossier séparé.](docs/images/phase1-pipeline.svg)
 
@@ -43,7 +43,7 @@ Elles ne créent aucune sortie privée et n’installent rien sur votre ordinate
    py -m photosemantique --version
    ```
 
-   Résultat attendu : `GNU APMG 0.3.0a3`.
+   Résultat attendu : `GNU APMG 0.4.0a1`.
 
 3. Affichez l’aide.
 
@@ -86,8 +86,8 @@ Le [bilan de révision](docs/redaction/audit.md) donne les résultats des contr�
 
 - [Installer GNU APMG](INSTALL.md) et [choisir une tâche dans le manuel](docs/manual/README.md).
 - [Lire les sources DITA du manuel](docs/dita/README.md), un format de documentation organisé par sujets.
-- [Manuel PDF français](output/pdf/gnu-apmg-manual-fr.pdf) et [manuel PDF anglais](output/pdf/gnu-apmg-manual-en.pdf).
-- Ces PDF sont produits depuis DITA avec LaTeX/XeLaTeX, des outils de composition. Les pages rendues et les commandes ont été vérifiées. La certification PDF/UA reste ouverte.
+- [Construire PDF, HTML5, man et Info](docs/redaction/review-tutorial.md) depuis les mêmes sources DITA, sans LaTeX.
+- Les publications 0.4.0a1 restent hors Git, dans `../publication-manuels/0.4.0a1/{fr-CA,en-CA}/`.
 - [Résoudre un problème](docs/manual/troubleshooting.md) et [consulter les questions fréquentes](FAQ.md).
 - [Contribuer au projet](CONTRIBUTING.md) et [lire le code de conduite](CODE_OF_CONDUCT.md).
 - [Consulter les changements](CHANGELOG.md) et [les travaux prévus](ROADMAP.md).

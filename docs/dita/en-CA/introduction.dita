@@ -6,7 +6,7 @@
   <conbody>
     <section>
       <title>Available functions</title>
-      <p>Version 0.3.0a3 is experimental. The project name does not imply official GNU affiliation.</p>
+      <p>Version 0.4.0a1 is experimental. The project name does not imply official GNU affiliation.</p>
       <p>Metadata is information that describes a photo. Inventory reads files without changing originals.</p>
       <p>Vision suggests objects and a description. Optical character recognition (OCR) suggests text.</p>
       <p>Review stores human keyword decisions. Export produces XMP sidecars, metadata files on new copies.</p>

@@ -28,7 +28,7 @@
         <info>
           <codeblock outputclass="powershell">py -m photosemantique --version</codeblock>
         </info>
-        <stepresult>La commande affiche GNU APMG 0.3.0a3.</stepresult>
+        <stepresult>La commande affiche GNU APMG 0.4.0a1.</stepresult>
       </step>
       <step>
         <cmd>Installez ExifTool depuis son site officiel, exiftool.org.</cmd>

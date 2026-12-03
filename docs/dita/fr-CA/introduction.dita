@@ -6,7 +6,7 @@
   <conbody>
     <section>
       <title>Fonctions disponibles</title>
-      <p>La version 0.3.0a3 est expérimentale. Le nom du projet ne signifie aucun rattachement officiel à GNU.</p>
+      <p>La version 0.4.0a1 est expérimentale. Le nom du projet ne signifie aucun rattachement officiel à GNU.</p>
       <p>Les métadonnées sont les informations qui décrivent une photo. L’inventaire lit les fichiers sans modifier les originaux.</p>
       <p>La vision propose des objets et une description. La reconnaissance optique de caractères (OCR) propose du texte.</p>
       <p>La revue conserve les décisions humaines de mots-clés. L’export produit des compagnons XMP, des fichiers de métadonnées sur de nouvelles copies.</p>

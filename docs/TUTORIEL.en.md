@@ -22,3 +22,9 @@ DITA is a topic-based documentation format; its sources are not generated from t
 
 The November 2026 recovery is historical: read the [preserved archives](archive/reprise-readme.en.md) and the [roadmap](../ROADMAP.md).
 The historical repository creation command is not a step to repeat when using the software.
+
+
+## Publish the manual
+
+The [illustrated publication tutorial](redaction/review-tutorial.en.md) builds four formats from DITA sources.
+The command preserves previous outputs and uses a fresh directory.

@@ -2,7 +2,7 @@
 
 [English](INSTALL.en.md)
 
-**Version : 0.3.0a3.** Ce guide utilise Windows 11 et PowerShell.
+**Version : 0.4.0a1.** Ce guide utilise Windows 11 et PowerShell.
 Python 3.12 ou plus récent est requis. ExifTool lit les métadonnées, les informations enregistrées avec une photo.
 Les chemins ci-dessous sont fictifs. Adaptez-les avant exécution, depuis la racine du projet.
 
@@ -22,7 +22,7 @@ Les chemins ci-dessous sont fictifs. Adaptez-les avant exécution, depuis la rac
    py -m photosemantique --version
    ```
 
-   Résultat attendu : `GNU APMG 0.3.0a3`.
+   Résultat attendu : `GNU APMG 0.4.0a1`.
 
 3. Installez ExifTool selon le [guide officiel ExifTool](https://exiftool.org/).
 
@@ -88,7 +88,7 @@ Le lancement depuis les sources reste possible sans cette installation.
    .\.venv\Scripts\gnu-apmg.exe --version
    ```
 
-   Résultat attendu : `GNU APMG 0.3.0a3`. L’alias `photosemantique` reste disponible après installation.
+   Résultat attendu : `GNU APMG 0.4.0a1`. L’alias `photosemantique` reste disponible après installation.
 
 ## Ajouter les fonctions expérimentales
 
@@ -123,3 +123,21 @@ Ne supprimez pas la cible d’une éventuelle jonction `.venv-phase2` comme un s
 
 Le [bilan de révision](docs/redaction/audit.md) donne les derniers résultats des tests et les limites restantes.
 Le paquet de développement a été construit hors ligne ; aucune installation globale ni version binaire signée n’est revendiquée.
+
+## Préparer la publication des manuels
+
+La publication utilise Python 3.12 ou plus, DITA-OT 4.4.2, Java 17 ou plus et GNU Texinfo.
+Apache FOP produit les PDF ; la transformation HTML5 produit les pages Web.
+`makeinfo` ou `texi2any --info` compile les sources Texinfo.
+Les lecteurs GNU Info et man servent aux contrôles de lecture ; groff compose les pages man.
+Sous Windows, le parcours prévu utilise Ubuntu dans WSL pour Java, DITA-OT et Texinfo.
+Les outils locaux et leur configuration JSON restent hors Git.
+Aucun outil LaTeX n’est nécessaire.
+
+```powershell
+& .\scripts\Build-ManualPdf.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1'
+```
+
+Résultat attendu : `fr-CA/{pdf,html5,man,info}` et `en-CA/{pdf,html5,man,info}` sous le dossier demandé.
+Le nom historique du script est conservé ; il publie les quatre formats.
+Le [tutoriel de publication](docs/redaction/review-tutorial.md) décrit les sources, les contrôles et les limites.

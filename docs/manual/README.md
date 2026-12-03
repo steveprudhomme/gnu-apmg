@@ -65,15 +65,18 @@ Il donne une action sûre et le résultat attendu.
 Le [bilan de revue](../redaction/audit.md) indique les vérifications réalisées.
 Les essais non réalisés restent ouverts.
 
+## Choisir un format du manuel
 
-## Lire le manuel imprimé
+Les cartes DITA font autorité pour les quatre publications.
+Les guides Markdown restent des pages autonomes ; leur synchronisation exige une revue bilingue.
 
-- [Ouvrir le PDF français](../../output/pdf/gnu-apmg-manual-fr.pdf).
-- [Ouvrir le PDF anglais](../../output/pdf/gnu-apmg-manual-en.pdf).
-- [Lire le guide des sources DITA](../dita/README.md).
-- [Reconstruire avec LaTeX et vérifier les PDF](../redaction/review-tutorial.md).
+| Besoin | Format |
+| --- | --- |
+| Lire ou imprimer un document | PDF |
+| Naviguer dans les sujets | HTML5 |
+| Consulter une commande au terminal | man, section 1 |
+| Parcourir le manuel textuel et ses renvois | GNU Info |
 
-Le manuel PDF provient des sujets DITA.
-Les guides Markdown sont maintenus à côté.
-Aucune synchronisation automatique entre Markdown et DITA n'est annoncée.
-La certification PDF/UA et les essais débutants restent ouverts.
+Les sorties 0.4.0a1 sont dans `../publication-manuels/0.4.0a1-final-checked/{fr-CA,en-CA}/{pdf,html5,man,info}`, depuis la racine du dépôt.
+Consultez les [sources DITA](../dita/README.md) et le [tutoriel de construction sans LaTeX](../redaction/review-tutorial.md).
+Les essais débutants et les certifications d’accessibilité restent ouverts.

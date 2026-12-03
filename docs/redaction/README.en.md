@@ -116,5 +116,8 @@ The target requires a reader trial; sentence counts do not measure reading time.
 Use [OASIS DITA 1.3](https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html) maps and topics for the manual.
 Update matching French and English topics together.
 Validate against official grammars before publication.
-Regenerate LaTeX and PDF outputs after source changes.
-The [build tutorial](review-tutorial.en.md) explains the supported exporter and its limits.
+Regenerate PDF, HTML5, man and Info from DITA maps after source changes.
+The [build tutorial](review-tutorial.en.md) explains publication tools and their limits.
+
+Essential SVG descriptions stay in DITA topics, so they remain readable in Info and man.
+Keep topic, reuse and command identifiers stable in both languages.

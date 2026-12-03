@@ -19,10 +19,14 @@ class RepositoryPolicyTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts/generate_notice.py"), "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_legal_manifest_has_no_bundled_software(self):
+    def test_bundled_components_have_licenses_and_no_runtime_software(self):
         components = json.loads((ROOT / "third_party/manifest.json").read_text(encoding="utf-8"))["components"]
         self.assertTrue(components)
-        self.assertFalse(any(c["bundled"] for c in components if c.get('kind') != 'data'))
+        bundled=[c for c in components if c['bundled'] and c.get('kind')!='data']
+        self.assertEqual([c['kind'] for c in bundled],['documentation-resource'])
+        for component in bundled:
+            self.assertTrue(component['license'] and component['source'])
+            for path in component['notices']:self.assertTrue((ROOT/path).is_file())
         self.assertTrue(all(c['license'] and c['source'] for c in components if c.get('kind') == 'data'))
 
 if __name__ == "__main__": unittest.main()

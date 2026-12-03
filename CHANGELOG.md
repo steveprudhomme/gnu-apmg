@@ -1,5 +1,11 @@
 # Changements / Changes
 
+## 0.4.0a1 — 2026-12-03
+
+**FR.** Manuel bilingue depuis une carte DITA par langue. Une commande produit PDF2/FOP, HTML5 hors ligne, 43 pages man et GNU Info par langue. Les illustrations et leur description textuelle viennent de DITA. Les options publiques sont comparées aux vrais outils. La chaîne LaTeX du manuel est retirée. Les styles HTML conservent leurs notices. La documentation garde les règles de langage clair et les limites d’accessibilité.
+
+**EN.** Bilingual manual from one DITA map per language. One command produces PDF2/FOP, offline HTML5, 43 man pages and GNU Info per language. Illustrations and their text descriptions come from DITA. Public options are checked against actual tools. The manual LaTeX pipeline is removed. HTML style sheets retain their notices. Documentation keeps the plain-language rules and accessibility limits.
+
 ## 0.3.0a3 — 2026-12-03
 
 **FR.** Documentation active révisée par des agents documentaires. README à présentation graduée, guides bilingues et règles de langage clair. Manuel OASIS DITA 1.3 : deux cartes et 26 sujets validés. PDF français et anglais produits depuis LaTeX. Aide, messages et formulaires bilingues. Contrôles de liens, de traductions, de sources et tests ajoutés. Archives et textes officiels préservés avec explications. Les essais débutants et la conformité complète restent ouverts.

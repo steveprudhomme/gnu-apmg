@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-13",
-  "scope": "architecture-and-optional-runtime-references; no third-party binaries bundled",
+  "updated": "2026-12-03",
+  "scope": "runtime references, vocabulary data and generated documentation resources; no third-party runtime binaries bundled",
   "components": [
     {
       "name": "Python",
@@ -109,6 +109,18 @@
       "source": "https://github.com/RDFLib/rdflib",
       "bundled": false,
       "status": "optional validation dependency, 7.6.0 observed; not bundled in code repository"
+    },
+    {
+      "name": "DITA Open Toolkit 4.4.2 HTML style sheets",
+      "kind": "documentation-resource",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dita-ot/dita-ot/tree/4.4.2",
+      "bundled": true,
+      "status": "Only generated HTML CSS is distributed; DITA-OT, Java and FOP remain separately installed tools",
+      "notices": [
+        "third_party/manual-publication/DITA-OT-LICENSE",
+        "third_party/manual-publication/DITA-OT-NOTICES.txt"
+      ]
     }
   ]
 }

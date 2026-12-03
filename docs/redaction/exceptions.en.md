@@ -15,7 +15,7 @@ Preserving them does not remove the need for a simple explanation.
 | Generated IPTC and Getty catalogues | Official labels and identifiers preserved. English help accompanies the lists. |
 | Data in `third_party/vocabularies/` | Third-party sources and licences unchanged. They do not become a project translation. |
 | JSON keys, commands and error codes | Software identifiers preserved. Human help explains them in both languages. |
-| Generated LaTeX sources | Regenerated from DITA. Fixes belong in DITA topics or the exporter. |
+| Generated PDF, HTML5, man and Info | Regenerated from DITA. Editorial fixes belong in DITA topics. |
 
 The generated catalogues are `IPTC-CATALOGUE.md` and `GETTY-SELECTION.md` in `docs/ontology/`.
 Regeneration must remain reproducible.
@@ -28,3 +28,6 @@ Downloaded standards and grammars stay outside the repository.
 
 The [review record](audit.en.md) separates automatic checks, editorial review and unperformed trials.
 An exception preserves a source; it does not claim conformity.
+
+Legacy LaTeX sources were removed after verification of the FOP PDF.
+The `.texi` files are generated; only GNU Texinfo produces `.info` files.

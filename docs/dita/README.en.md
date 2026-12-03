@@ -1,72 +1,102 @@
-# Use the DITA manual
+# Maintain the DITA manual
 
-[Français](README.md)
+[Français](README.md) · [Choose a task](../manual/README.en.md)
 
-DITA means Darwin Information Typing Architecture: an XML format for topic-based documentation.
-A topic explains an idea, describes a task or supplies a reference.
-A map organizes these topics for the reader.
-Sources target **OASIS DITA 1.3 Technical Content**, using `fr-CA` and `en-CA`.
+DITA is an XML format for documentation topics.
+Maps organize OASIS DITA 1.3 topics in Canadian French and Canadian English.
+They are authoritative for PDF, HTML5, man and GNU Info.
 
-## Open the appropriate source
+## Open the right source
 
-- [French manual map](manual.fr-CA.ditamap).
-- [English manual map](manual.en-CA.ditamap).
-- [Directly readable Markdown guides](../TUTORIEL.en.md).
-- [General manual entry](../manual/README.en.md).
+- [French map](manual.fr-CA.ditamap).
+- [English map](manual.en-CA.ditamap).
+- [French command reference](fr-CA/commands.dita).
+- [English command reference](en-CA/commands.dita).
+- [Writing and publication guide](../redaction/review-tutorial.en.md).
 
-Maps reference only actual `.dita` topics.
-These XML files are the structured manual sources.
-The project exports these DITA sources into LaTeX and compiles two PDFs.
-LaTeX is a document typesetting system; no third manually written edition is needed.
-All rendered pages and command text have been checked.
-PDF/UA conformity remains unverified.
-A browser can display raw XML; this is not a formatted publication.
+Markdown guides remain readable on GitHub.
+They are reviewed alongside DITA; no automatic synchronization from Markdown is provided.
 
-## Find the reader's need
+## Choose where to edit
 
-| Diátaxis need | DITA type | Topics in each language |
-| --- | --- | --- |
-| Learn through a first example | `task` | `installation.dita`, `inventory.dita` |
-| Complete a task | `task` | `phase2.dita`, `review.dita`, `export.dita`, `rollback.dita`, `evaluation.dita`, `search.dita`, `troubleshooting.dita` |
-| Check information | `reference` | `options.dita`, `diagnostics.dita` |
-| Understand | `concept` | `introduction.dita`, `privacy.dita` |
+| Need | Source |
+| --- | --- |
+| Add or fix a task | Partner topics in `fr-CA/` and `en-CA/` |
+| Change reading order | Both `manual.*.ditamap` maps |
+| Fix a command or option | Sections in `commands.dita` |
+| Fix a reused instruction | The `conref` target, such as `privacy/private-output` |
+| Illustrate a procedure | SVG in `images/`, alternative text and description in the topic |
+| Fix text conversion | `scripts/dita_text_formats.py` and its tests |
 
-The 13 topics per language are in `fr-CA` and `en-CA`.
-Each task has prerequisites, steps with an instruction (`cmd`) and a result (`stepresult`).
-The `codeblock` elements keep identical PowerShell commands in both languages.
-The privacy instruction is reused through `conref`, a reference to an existing passage.
-Its source is `privacy.dita#privacy/private-output` in each language.
+The `task`, `reference` and `concept` types separate procedures, references and explanations.
+Tasks give one action per step, followed by a checkable result.
+Identifiers stay stable across languages.
+Examples keep matching commands, fictional paths, units and results.
 
-## Authoritative sources
+`overview.dita` contains the presentation, photo workflow diagram and caption.
+These contents were previously added by the LaTeX exporter.
+`review.dita` contains an illustrated procedure without photos or private data.
+Essential figure information remains readable without images, including in Info.
 
-Code, schemas and recorded results determine documented behaviour.
-The `.dita` files are the sources for this structured manual.
-Markdown files remain independent editorial guides, readable without DITA tools.
-No bidirectional conversion or synchronization mechanism is provided.
-A procedure change therefore requires review of matching Markdown guides and DITA topics in both languages.
-The [current contracts](../architecture/contracts.en.md) and [roadmap](../../ROADMAP.md) support fact checking.
+## Declare a public command
 
-## Validation and limits
+Each `commands.dita` section with `outputclass="command"` produces a man page.
+Its ASCII identifier sets the filename, such as `gnu-apmg-phase2-prepare.1`.
+It stays identical in both languages.
+The title and synopsis give the actual executable command.
+The man filename creates no new executable.
 
-`DOCTYPE` declarations use OASIS public identifiers and local names `map.dtd`, `concept.dtd`, `task.dtd` and `reference.dtd`.
-Validation must use official grammars offline; no external XML download is necessary.
-The integrator prepares grammars outside Git.
-DTD validity, links and parity must be checked before publication.
-Results of these checks belong in the [review record](../redaction/audit.en.md).
-DTD validation proves neither teaching quality, accessible rendering nor general product conformity.
+A section contains purpose, syntax, parameters, constraints and an example.
+The `purpose`, `syntax` and `example` classes identify these contents for checks.
+Python examples are checked by their parsers, without running private operations.
+PowerShell examples are compared with script declarations.
+These checks do not prove execution on a photo dataset.
 
-Keyboard, contrast, narrow-screen and beginner-reader checks remain pending.
-No WCAG, ISO or ASD-STE100 conformity is claimed.
-The full ISO/IEC/IEEE 26514:2022 text is unavailable.
+## Build all four formats
 
-Primary reference: [OASIS DITA 1.3 base architecture](https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html).
-The [writing rules](../redaction/README.en.md) and [documentation exceptions](../redaction/exceptions.en.md) remain applicable.
+Requirements: Python 3.12 or later, DITA-OT 4.4.2, Java 17 or later and GNU Texinfo.
+DITA-OT produces HTML5 and PDF2 with Apache FOP.
+The standard Python generator produces Texinfo and roff from the same maps.
+GNU Texinfo compiles Info files; no `.info` file is written by hand.
+Publication uses native local tools or Ubuntu in WSL, without LaTeX.
+Tools and their JSON configuration stay outside Git.
 
+```powershell
+& .\scripts\Build-ManualPdf.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1-final-checked'
+```
 
-## Read the generated PDFs
+The historical script name remains compatible with publishing all four formats.
+`Publish-Manual.ps1` is the direct entry; `Setup-ManualPublication.ps1` prepares local WSL configuration.
+The [complete options](en-CA/commands.dita) explain paths and tools.
+The output directory must be new.
 
-The project exporter now produces [English](../../output/pdf/gnu-apmg-manual-en.pdf) and [French](../../output/pdf/gnu-apmg-manual-fr.pdf) manuals.
-It generates LaTeX from the DITA subset used here.
-XeLaTeX compiles the sources with shell escape disabled.
-The [build tutorial](../redaction/review-tutorial.en.md) explains the workflow and limits.
-No general DITA publishing engine or PDF/UA certification is claimed.
+Expected result under the requested directory:
+
+| Language directory | Publication |
+| --- | --- |
+| `fr-CA/pdf/` | `gnu-apmg-manual-fr.pdf` |
+| `en-CA/pdf/` | `gnu-apmg-manual-en.pdf` |
+| `fr-CA/html5/`, `en-CA/html5/` | `index.html` entry and local resources |
+| `fr-CA/man/`, `en-CA/man/` | One `.1` page per declared command |
+| `fr-CA/info/` | `gnu-apmg.texi`, then compiled `gnu-apmg-fr.info` |
+| `en-CA/info/` | `gnu-apmg.texi`, then compiled `gnu-apmg-en.info` |
+
+Version outputs stay in `../publication-manuels/0.4.0a1-final-checked/`, outside Git.
+Paths start from the repository root.
+Legacy LaTeX sources were removed after FOP PDF verification.
+
+## Check before publication
+
+```powershell
+python scripts/validate_dita.py
+python -m unittest discover -s tests -p test_dita_text_formats.py
+```
+
+The first check verifies links, reuse and command parity.
+DTD validation requires official local grammars, using `--grammars`.
+The generator rejects unknown elements, targets outside the source and reuse cycles.
+It handles this project's DITA subset; it is not a general DITA engine.
+
+Reading in Info and man, PDF rendering and HTML5 links require separate checks.
+Observed results belong in the [review record](../redaction/audit.en.md).
+Beginner trials, WCAG, PDF/UA and ISO verification are not inferred from automatic tests.

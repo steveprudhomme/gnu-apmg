@@ -22,3 +22,9 @@ DITA est un format de documentation par sujets ; ses sources ne sont pas génér
 
 La reprise de novembre 2026 est historique : consultez les [archives conservées](archive/reprise-readme.md) et la [feuille de route](../ROADMAP.md).
 La commande historique de création du dépôt n’est pas une étape à répéter pour utiliser le logiciel.
+
+
+## Publier le manuel
+
+Le [tutoriel illustré de publication](redaction/review-tutorial.md) construit quatre formats depuis les sources DITA.
+La commande conserve les sorties précédentes et utilise un dossier neuf.

@@ -16,6 +16,13 @@
         <cmd>Créez une session privée.</cmd>
         <info>
           <codeblock outputclass="powershell">&amp; .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open</codeblock>
+          <fig id="review-procedure">
+            <title>Du choix à la décision enregistrée</title>
+            <image href="../images/review-procedure.svg" width="150mm" scalefit="yes">
+              <alt>Exemple fictif : relire planeur, exporter decisions.json, puis importer et rouvrir review.html.</alt>
+            </image>
+            <p>Le schéma est simplifié. Les clics préparent un brouillon ; seul l’import enregistre les décisions dans review.sqlite.</p>
+          </fig>
         </info>
         <stepresult>review.sqlite et review.html sont créés ; la page s’ouvre.</stepresult>
       </step>

@@ -2,7 +2,7 @@
 
 [Français](INSTALL.md)
 
-**Version: 0.3.0a3.** This guide uses Windows 11 and PowerShell.
+**Version: 0.4.0a1.** This guide uses Windows 11 and PowerShell.
 Python 3.12 or later is required. ExifTool reads metadata: information stored with a photo.
 The paths below are fictional. Adapt them before running commands from the project root.
 
@@ -22,7 +22,7 @@ The paths below are fictional. Adapt them before running commands from the proje
    py -m photosemantique --version
    ```
 
-   Expected result: `GNU APMG 0.3.0a3`.
+   Expected result: `GNU APMG 0.4.0a1`.
 
 3. Install ExifTool using the [official ExifTool guide](https://exiftool.org/).
 
@@ -88,7 +88,7 @@ Running from source remains possible without this installation.
    .\.venv\Scripts\gnu-apmg.exe --version
    ```
 
-   Expected result: `GNU APMG 0.3.0a3`. The `photosemantique` alias remains available after installation.
+   Expected result: `GNU APMG 0.4.0a1`. The `photosemantique` alias remains available after installation.
 
 ## Add experimental functions
 
@@ -123,3 +123,21 @@ Do not delete a possible `.venv-phase2` junction target as if it were a cache.
 
 The [review record](docs/redaction/audit.en.md) gives the latest test results and remaining limits.
 The development package was built offline; no global installation or signed binary release is claimed.
+
+## Prepare manual publication
+
+Publication uses Python 3.12 or later, DITA-OT 4.4.2, Java 17 or later and GNU Texinfo.
+Apache FOP produces PDFs; the HTML5 transformation produces Web pages.
+`makeinfo` or `texi2any --info` compiles Texinfo sources.
+GNU Info and man readers support reading checks; groff formats man pages.
+On Windows, the planned workflow uses Ubuntu in WSL for Java, DITA-OT and Texinfo.
+Local tools and their JSON configuration stay outside Git.
+No LaTeX tool is required.
+
+```powershell
+& .\scripts\Build-ManualPdf.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1'
+```
+
+Expected result: `fr-CA/{pdf,html5,man,info}` and `en-CA/{pdf,html5,man,info}` under the requested directory.
+The script keeps its historical name; it publishes all four formats.
+The [publication tutorial](docs/redaction/review-tutorial.en.md) describes sources, checks and limits.

@@ -10,6 +10,7 @@
     <context>
       <p conref="privacy.dita#privacy/private-output" />
       <p>Examples use PowerShell from the project root. Adapt fictional paths before execution.</p>
+      <fig conref="overview.dita#overview/photo-pipeline" />
     </context>
     <steps>
       <step>

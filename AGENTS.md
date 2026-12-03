@@ -31,5 +31,5 @@ EN: use scaled presentation in READMEs. Show mission, no-cost use, licence, exam
 FR : maintenir le manuel en sujets et cartes OASIS DITA 1.3 dans les deux langues.
 EN: maintain the manual as OASIS DITA 1.3 topics and maps in both languages.
 
-FR : régénérer LaTeX et les PDF depuis DITA. Vérifier le rendu avant livraison, sans annoncer une certification PDF/UA.
-EN: regenerate LaTeX and PDFs from DITA. Check rendering before delivery without claiming PDF/UA certification.
+FR : publier PDF2/FOP, HTML5, man et GNU Info depuis DITA, sans LaTeX. Vérifier les lecteurs et le rendu.
+EN: publish PDF2/FOP, HTML5, man and GNU Info from DITA without LaTeX. Check readers and rendering.

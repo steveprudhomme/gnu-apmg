@@ -16,6 +16,13 @@
         <cmd>Create a private session.</cmd>
         <info>
           <codeblock outputclass="powershell">&amp; .\scripts\New-KeywordReview.ps1 -Observations @('D:\EtatPrive\photo-01-vision.jsonl', 'D:\EtatPrive\photo-01-ocr.jsonl') -PreparedDirectory @('D:\EtatPrive\photo-01-prepared') -SessionDirectory 'D:\EtatPrive\revue-001' -Open</codeblock>
+          <fig id="review-procedure">
+            <title>From a choice to a stored decision</title>
+            <image href="../images/review-procedure.svg" width="150mm" scalefit="yes">
+              <alt>Fictional example: review glider, export decisions.json, then import and reopen review.html.</alt>
+            </image>
+            <p>The diagram is simplified. Clicks prepare a draft; only importing stores decisions in review.sqlite.</p>
+          </fig>
         </info>
         <stepresult>review.sqlite and review.html are created; the page opens.</stepresult>
       </step>

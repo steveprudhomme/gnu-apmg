@@ -33,3 +33,10 @@ Les outils automatiques aident l’inventaire ; ils ne prouvent pas seuls une co
 
 Consultez la [génération de NOTICE](notice-generation.md), le [choix DCO](dco-vs-cla.md) et les [contrôles de publication](../release-checklist.md).
 Sources officielles : [licence Python](https://docs.python.org/3/license.html), [licence PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE), [modèle Qwen officiel](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct), [conditions SQLite](https://www.sqlite.org/copyright.html).
+
+
+## Ressources du manuel HTML
+
+Les styles HTML générés proviennent de DITA-OT 4.4.2, sous Apache-2.0.
+Les [notices conservées](../../third_party/manual-publication/README.md) accompagnent chaque publication HTML.
+Les générateurs restent installés séparément.

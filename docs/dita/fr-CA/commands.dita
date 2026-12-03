@@ -1,0 +1,1570 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="commands" xml:lang="fr-CA">
+  <title>Toutes les commandes publiques</title>
+  <shortdesc>Les exemples sont vérifiés par les analyseurs de commandes, sans exécuter les opérations privées.</shortdesc>
+  <refbody>
+    <section id="command-contract">
+      <title>Utiliser cette référence</title>
+      <p>Les chemins sont fictifs. Remplacez-les avant exécution. Les sorties privées restent hors des photos et de Git.</p>
+      <p>Après installation, gnu-apmg et photosemantique sont des alias de python -m photosemantique.</p>
+      <p>Les commandes Python acceptent -h ou --help. La syntaxe montre les valeurs obligatoires et les crochets facultatifs.</p>
+    </section>
+    <section id="gnu-apmg" outputclass="command">
+      <title>python -m photosemantique</title>
+      <p outputclass="purpose">Inventorier les photos sans les modifier</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique [-h] [--version] {scan,report} ...</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--version</codeph>
+          </stentry>
+          <stentry>Afficher la version</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique --help</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-scan" outputclass="command">
+      <title>python -m photosemantique scan</title>
+      <p outputclass="purpose">Inventorier les photos sans les modifier</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique scan [-h] --db DB [--exiftool EXIFTOOL] [--no-exif] [--jsonl JSONL] source</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>source</codeph>
+          </stentry>
+          <stentry>Dossier ou photo à lire (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--db</codeph>
+          </stentry>
+          <stentry>Base privée hors des photos et de Git (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--exiftool</codeph>
+          </stentry>
+          <stentry>Chemin du lecteur de métadonnées ExifTool (défaut : exiftool)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--no-exif</codeph>
+          </stentry>
+          <stentry>Ignorer la lecture des métadonnées pour cet essai</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--jsonl</codeph>
+          </stentry>
+          <stentry>Liste privée des résultats, une ligne par entrée</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique scan 'D:\PhotosCopies' --db 'D:\EtatPrive\inventaire.sqlite'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-report" outputclass="command">
+      <title>python -m photosemantique report</title>
+      <p outputclass="purpose">Afficher les nombres du dernier inventaire</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique report [-h] --db DB</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--db</codeph>
+          </stentry>
+          <stentry>Base privée hors des photos et de Git (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique report --db 'D:\EtatPrive\inventaire.sqlite'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-phase2-prepare" outputclass="command">
+      <title>python -m photosemantique.phase2 prepare</title>
+      <p outputclass="purpose">Préparer des copies privées</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.phase2 prepare [-h] [--edge EDGE] --output OUTPUT source</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>source</codeph>
+          </stentry>
+          <stentry>Dossier ou photo à lire (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--edge</codeph>
+          </stentry>
+          <stentry>Longueur maximale en pixels, de 256 à 4096 (défaut : 1600)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.phase2 prepare 'D:\PhotosCopies' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-phase2-vision" outputclass="command">
+      <title>python -m photosemantique.phase2 vision</title>
+      <p outputclass="purpose">Proposer une description avec le modèle local</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.phase2 vision [-h] --model MODEL --output OUTPUT prepared</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--model</codeph>
+          </stentry>
+          <stentry>Nom du modèle déjà installé (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.phase2 vision 'D:\EtatPrive\photo-01-prepared' --model 'qwen3-vl:8b' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-phase2-ocr" outputclass="command">
+      <title>python -m photosemantique.phase2 ocr</title>
+      <p outputclass="purpose">Lire le texte dans une copie</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.phase2 ocr [-h] --detection DETECTION --recognition RECOGNITION --output OUTPUT prepared</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--detection</codeph>
+          </stentry>
+          <stentry>Dossier du modèle qui repère le texte (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--recognition</codeph>
+          </stentry>
+          <stentry>Dossier du modèle qui lit le texte (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.phase2 ocr 'D:\EtatPrive\photo-01-prepared' --detection 'D:\Modeles\detection' --recognition 'D:\Modeles\recognition' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-review-create" outputclass="command">
+      <title>python -m photosemantique.review create</title>
+      <p outputclass="purpose">Créer une revue privée des mots-clés</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.review create [-h] --input INPUT --output OUTPUT [--prepared PREPARED]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--input</codeph>
+          </stentry>
+          <stentry>Fichier de propositions à lire (obligatoire; plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (plusieurs valeurs)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.review create --input 'D:\EtatPrive\vision.jsonl' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-review-apply" outputclass="command">
+      <title>python -m photosemantique.review apply</title>
+      <p outputclass="purpose">Importer les décisions humaines exportées</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.review apply [-h] --decisions DECISIONS --actor ACTOR session</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>session</codeph>
+          </stentry>
+          <stentry>Dossier privé de la revue (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--decisions</codeph>
+          </stentry>
+          <stentry>Fichier des choix humains exportés (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--actor</codeph>
+          </stentry>
+          <stentry>Nom ou pseudonyme déclaré (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.review apply 'D:\EtatPrive\revue-001' --decisions 'D:\EtatPrive\decisions.json' --actor moi</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-review-render" outputclass="command">
+      <title>python -m photosemantique.review render</title>
+      <p outputclass="purpose">Actualiser la page de revue</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.review render [-h] session</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>session</codeph>
+          </stentry>
+          <stentry>Dossier privé de la revue (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.review render 'D:\EtatPrive\revue-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-review-status" outputclass="command">
+      <title>python -m photosemantique.review status</title>
+      <p outputclass="purpose">Afficher les nombres de la revue</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.review status [-h] session</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>session</codeph>
+          </stentry>
+          <stentry>Dossier privé de la revue (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.review status 'D:\EtatPrive\revue-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-xmp-export-plan" outputclass="command">
+      <title>python -m photosemantique.xmp_export plan</title>
+      <p outputclass="purpose">Prévoir l'export sans créer de copies</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.xmp_export plan [-h] --session SESSION --images IMAGES --output OUTPUT</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--session</codeph>
+          </stentry>
+          <stentry>Dossier privé de la revue (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--images</codeph>
+          </stentry>
+          <stentry>Dossier des copies de photos (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.xmp_export plan --session 'D:\EtatPrive\revue-001' --images 'D:\PhotosCopies' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-xmp-export-export" outputclass="command">
+      <title>python -m photosemantique.xmp_export export</title>
+      <p outputclass="purpose">Créer des copies avec leurs compagnons XMP</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.xmp_export export [-h] --session SESSION --images IMAGES --output OUTPUT</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--session</codeph>
+          </stentry>
+          <stentry>Dossier privé de la revue (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--images</codeph>
+          </stentry>
+          <stentry>Dossier des copies de photos (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.xmp_export export --session 'D:\EtatPrive\revue-001' --images 'D:\PhotosCopies' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-xmp-export-rollback" outputclass="command">
+      <title>python -m photosemantique.xmp_export rollback</title>
+      <p outputclass="purpose">Annuler les changements XMP du lot</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.xmp_export rollback [-h] output</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.xmp_export rollback 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-evaluation-template" outputclass="command">
+      <title>python -m photosemantique.evaluation template</title>
+      <p outputclass="purpose">Préparer les réponses humaines.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.evaluation template [-h] --observations OBSERVATIONS [OBSERVATIONS ...] [--references REFERENCES] [--prepared [PREPARED ...]] --output OUTPUT {template,score,page}</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--observations</codeph>
+          </stentry>
+          <stentry>Fichiers de propositions de la Phase 2 (obligatoire; plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--references</codeph>
+          </stentry>
+          <stentry>Fichier des réponses humaines vérifiées</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.evaluation template --observations 'D:\EtatPrive\vision.jsonl' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-evaluation-score" outputclass="command">
+      <title>python -m photosemantique.evaluation score</title>
+      <p outputclass="purpose">Mesurer les erreurs sur les réponses humaines.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.evaluation score [-h] --observations OBSERVATIONS [OBSERVATIONS ...] [--references REFERENCES] [--prepared [PREPARED ...]] --output OUTPUT {template,score,page}</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--observations</codeph>
+          </stentry>
+          <stentry>Fichiers de propositions de la Phase 2 (obligatoire; plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--references</codeph>
+          </stentry>
+          <stentry>Fichier des réponses humaines vérifiées</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p>--references est requis pour score et page, même si l’analyseur le présente comme facultatif.</p>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.evaluation score --observations 'D:\EtatPrive\vision.jsonl' --references 'D:\EtatPrive\references.json' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-evaluation-page" outputclass="command">
+      <title>python -m photosemantique.evaluation page</title>
+      <p outputclass="purpose">Créer la page des réponses humaines.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.evaluation page [-h] --observations OBSERVATIONS [OBSERVATIONS ...] [--references REFERENCES] [--prepared [PREPARED ...]] --output OUTPUT {template,score,page}</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--observations</codeph>
+          </stentry>
+          <stentry>Fichiers de propositions de la Phase 2 (obligatoire; plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--references</codeph>
+          </stentry>
+          <stentry>Fichier des réponses humaines vérifiées</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--prepared</codeph>
+          </stentry>
+          <stentry>Dossier des copies déjà préparées (plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p>--references est requis pour score et page, même si l’analyseur le présente comme facultatif.</p>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.evaluation page --observations 'D:\EtatPrive\vision.jsonl' --references 'D:\EtatPrive\references.json' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-search-build" outputclass="command">
+      <title>python -m photosemantique.search build</title>
+      <p outputclass="purpose">Créer un index de recherche privé</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.search build [-h] --observations OBSERVATIONS [OBSERVATIONS ...] --output OUTPUT</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--observations</codeph>
+          </stentry>
+          <stentry>Fichiers de propositions de la Phase 2 (obligatoire; plusieurs valeurs)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.search build --observations 'D:\EtatPrive\vision.jsonl' --output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-search-query" outputclass="command">
+      <title>python -m photosemantique.search query</title>
+      <p outputclass="purpose">Rechercher des mots dans les propositions</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.search query [-h] --index INDEX [--kind {object,description,text}] [--limit LIMIT] text</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--index</codeph>
+          </stentry>
+          <stentry>Dossier de la recherche locale (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>text</codeph>
+          </stentry>
+          <stentry>Mots à rechercher ensemble (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--kind</codeph>
+          </stentry>
+          <stentry>Type : objet, description ou texte lu (object / description / text)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--limit</codeph>
+          </stentry>
+          <stentry>Nombre maximal de résultats, de 1 à 100 (défaut : 20)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.search query --index 'D:\EtatPrive\index-001' planeur</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-taxonomy" outputclass="command">
+      <title>python -m photosemantique.taxonomy</title>
+      <p outputclass="purpose">Chercher les concepts IPTC ou Getty.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.taxonomy [-h] [--source {iptc,getty}] [--include-retired] query</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>query</codeph>
+          </stentry>
+          <stentry>Texte à chercher dans le catalogue (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--source</codeph>
+          </stentry>
+          <stentry>Catalogue : iptc ou getty ; défaut iptc.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--include-retired</codeph>
+          </stentry>
+          <stentry>Inclure les concepts retirés</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.taxonomy planeur</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-digikam-lab-prepare" outputclass="command">
+      <title>python -m photosemantique.digikam_lab prepare</title>
+      <p outputclass="purpose">Préparer deux collections privées pour digiKam.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.digikam_lab prepare [-h] --export EXPORT --lab LAB</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--export</codeph>
+          </stentry>
+          <stentry>Dossier du lot XMP de référence (obligatoire)</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--lab</codeph>
+          </stentry>
+          <stentry>Dossier privé du laboratoire (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.digikam_lab prepare --export 'D:\EtatPrive\export-001' --lab 'D:\EtatPrive\lab-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-digikam-lab-compare" outputclass="command">
+      <title>python -m photosemantique.digikam_lab compare</title>
+      <p outputclass="purpose">Comparer les fichiers du laboratoire</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python -m photosemantique.digikam_lab compare [-h] --lab LAB</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Paramètre ou option</stentry>
+          <stentry>Sens et contraintes</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-h, --help</codeph>
+          </stentry>
+          <stentry>Afficher cette aide, puis quitter</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--lab</codeph>
+          </stentry>
+          <stentry>Dossier privé du laboratoire (obligatoire)</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple de syntaxe vérifié</p>
+      <codeblock outputclass="example">python -m photosemantique.digikam_lab compare --lab 'D:\EtatPrive\lab-001'</codeblock>
+      <p>Résultat attendu après préparation des entrées : opération décrite ci-dessus. Aucun essai avec ces chemins fictifs n’est revendiqué.</p>
+    </section>
+    <section id="gnu-apmg-export-validated-keywords" outputclass="command">
+      <title>&amp; .\scripts\Export-ValidatedKeywords.ps1</title>
+      <p outputclass="purpose">Exporter les choix acceptés ou corrigés sur copies.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory SESSIONDIRECTORY -ImagesDirectory IMAGESDIRECTORY -Output OUTPUT [-PlanOnly]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-SessionDirectory</codeph>
+          </stentry>
+          <stentry>Dossier privé de revue. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-ImagesDirectory</codeph>
+          </stentry>
+          <stentry>Dossier des copies sources. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PlanOnly</codeph>
+          </stentry>
+          <stentry>Créer le plan JSON sans copie. Désactivé par défaut.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Export-ValidatedKeywords.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -ImagesDirectory 'D:\PhotosCopies' -Output 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-import-keyword-decisions" outputclass="command">
+      <title>&amp; .\scripts\Import-KeywordDecisions.ps1</title>
+      <p outputclass="purpose">Importer les choix humains puis actualiser la page.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory SESSIONDIRECTORY -DecisionsFile DECISIONSFILE -Actor ACTOR</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-SessionDirectory</codeph>
+          </stentry>
+          <stentry>Dossier privé de revue. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DecisionsFile</codeph>
+          </stentry>
+          <stentry>Fichier JSON des choix exportés. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Actor</codeph>
+          </stentry>
+          <stentry>Nom déclaré sans authentification. Obligatoire.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Import-KeywordDecisions.ps1 -SessionDirectory 'D:\EtatPrive\revue-001' -DecisionsFile 'D:\EtatPrive\decisions.json' -Actor 'moi'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-invoke-analysis-tools" outputclass="command">
+      <title>&amp; .\scripts\Invoke-AnalysisTools.ps1</title>
+      <p outputclass="purpose">Préparer les références, mesurer les erreurs ou rechercher des propositions.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action ACTION [-ObservationFiles OBSERVATIONFILES] [-Output OUTPUT] [-References REFERENCES] [-PreparedDirectories PREPAREDDIRECTORIES] [-Index INDEX] [-Query QUERY] [-Kind KIND] [-Limit LIMIT]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Action</codeph>
+          </stentry>
+          <stentry>Obligatoire : PrepareEvaluation, EvaluationPage, Score, BuildSearch ou Search.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-ObservationFiles</codeph>
+          </stentry>
+          <stentry>Tableau JSONL requis sauf pour Search. Défaut : tableau vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Output</codeph>
+          </stentry>
+          <stentry>Nouvelle sortie privée. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-References</codeph>
+          </stentry>
+          <stentry>Réponses humaines requises pour Score et EvaluationPage. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PreparedDirectories</codeph>
+          </stentry>
+          <stentry>Aperçus facultatifs pour EvaluationPage. Défaut : tableau vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Index</codeph>
+          </stentry>
+          <stentry>Index requis pour Search. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Query</codeph>
+          </stentry>
+          <stentry>Texte requis pour Search. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Kind</codeph>
+          </stentry>
+          <stentry>Filtre object, description ou text. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Limit</codeph>
+          </stentry>
+          <stentry>De 1 à 100 résultats ; défaut 20.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Invoke-AnalysisTools.ps1 -Action Search -Index 'D:\EtatPrive\index-001' -Query 'planeur' -Limit 20</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-invoke-digi-kam-lab" outputclass="command">
+      <title>&amp; .\scripts\Invoke-DigiKamLab.ps1</title>
+      <p outputclass="purpose">Préparer, ouvrir ou comparer un laboratoire digiKam privé.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Invoke-DigiKamLab.ps1 [-Action ACTION] [-LabDirectory LABDIRECTORY] [-ReferenceExport REFERENCEEXPORT] [-DigiKam DIGIKAM]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Action</codeph>
+          </stentry>
+          <stentry>Action : Prepare, Open ou Compare. Défaut : Open.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-LabDirectory</codeph>
+          </stentry>
+          <stentry>Dossier du laboratoire privé. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-ReferenceExport</codeph>
+          </stentry>
+          <stentry>Dossier du lot XMP de référence. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DigiKam</codeph>
+          </stentry>
+          <stentry>Chemin de l’exécutable digiKam. Défaut : chaîne vide.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Invoke-DigiKamLab.ps1 -Action Compare -LabDirectory 'D:\EtatPrive\lab-001'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-invoke-phase2" outputclass="command">
+      <title>&amp; .\scripts\Invoke-Phase2.ps1</title>
+      <p outputclass="purpose">Préparer une photo puis demander des propositions locales.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Invoke-Phase2.ps1 -SourceFile SOURCEFILE -OutputDirectory OUTPUTDIRECTORY [-Vision] [-Ocr] [-Model MODEL] [-DetectionModel DETECTIONMODEL] [-RecognitionModel RECOGNITIONMODEL]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-SourceFile</codeph>
+          </stentry>
+          <stentry>Photo source à lire. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-OutputDirectory</codeph>
+          </stentry>
+          <stentry>Nouveau dossier de sortie. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Vision</codeph>
+          </stentry>
+          <stentry>Activer les propositions de vision. Désactivé par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Ocr</codeph>
+          </stentry>
+          <stentry>Activer la reconnaissance de texte. Désactivé par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Model</codeph>
+          </stentry>
+          <stentry>Modèle local ; défaut qwen3-vl:8b.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DetectionModel</codeph>
+          </stentry>
+          <stentry>Dossier du modèle de détection ; cache PaddleX par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-RecognitionModel</codeph>
+          </stentry>
+          <stentry>Dossier du modèle de lecture ; cache PaddleX par défaut.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Invoke-Phase2.ps1 -SourceFile 'D:\PhotosCopies\photo-01.jpg' -OutputDirectory 'D:\EtatPrive\resultat-001'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-new-keyword-review" outputclass="command">
+      <title>&amp; .\scripts\New-KeywordReview.ps1</title>
+      <p outputclass="purpose">Créer une page et une base de revue privées.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\New-KeywordReview.ps1 -Observations OBSERVATIONS -SessionDirectory SESSIONDIRECTORY [-PreparedDirectory PREPAREDDIRECTORY] [-Open]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Observations</codeph>
+          </stentry>
+          <stentry>Tableau de propositions JSONL. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-SessionDirectory</codeph>
+          </stentry>
+          <stentry>Dossier privé de revue. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-PreparedDirectory</codeph>
+          </stentry>
+          <stentry>Tableau de dossiers d’aperçus. Défaut : tableau vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Open</codeph>
+          </stentry>
+          <stentry>Ouvrir la page créée. Désactivé par défaut.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\New-KeywordReview.ps1 -Observations 'D:\EtatPrive\vision.jsonl' -SessionDirectory 'D:\EtatPrive\revue-001'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-setup-phase2" outputclass="command">
+      <title>&amp; .\scripts\Setup-Phase2.ps1</title>
+      <p outputclass="purpose">Installer les dépendances et, sur demande, télécharger les modèles.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Setup-Phase2.ps1 [-DownloadVisionModel] [-DownloadOcrModels]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-DownloadVisionModel</codeph>
+          </stentry>
+          <stentry>Télécharger qwen3-vl:8b avec Ollama. Désactivé par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DownloadOcrModels</codeph>
+          </stentry>
+          <stentry>Télécharger les modèles PaddleOCR. Désactivé par défaut.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Setup-Phase2.ps1 </codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-test-dita" outputclass="command">
+      <title>&amp; .\scripts\Test-Dita.ps1</title>
+      <p outputclass="purpose">Valider les sources avec des grammaires DTD locales.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Test-Dita.ps1 -Source SOURCE -Grammars GRAMMARS</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Source</codeph>
+          </stentry>
+          <stentry>Dossier des sources DITA. Obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Grammars</codeph>
+          </stentry>
+          <stentry>Dossier des grammaires DTD locales. Obligatoire.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Test-Dita.ps1 -Source '.\docs\dita' -Grammars '..\outils-locaux\dita-grammars'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-test-exif-tool" outputclass="command">
+      <title>&amp; .\scripts\Test-ExifTool.ps1</title>
+      <p outputclass="purpose">Exécuter les tests avec ExifTool et des données fictives.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Test-ExifTool.ps1 [-ExifTool EXIFTOOL] [-Python PYTHON]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-ExifTool</codeph>
+          </stentry>
+          <stentry>Chemin de l’exécutable ExifTool. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Python</codeph>
+          </stentry>
+          <stentry>Interpréteur Python du projet. Défaut : python.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Test-ExifTool.ps1 </codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-undo-keyword-export" outputclass="command">
+      <title>&amp; .\scripts\Undo-KeywordExport.ps1</title>
+      <p outputclass="purpose">Annuler les changements XMP du lot. Les copies restent présentes.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Undo-KeywordExport.ps1 -ExportDirectory EXPORTDIRECTORY</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-ExportDirectory</codeph>
+          </stentry>
+          <stentry>Dossier du lot XMP. Obligatoire.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Undo-KeywordExport.ps1 -ExportDirectory 'D:\EtatPrive\export-001'</codeblock>
+      <p>Paramètres comparés aux déclarations du script. L’exécution avec ces chemins fictifs reste à faire.</p>
+    </section>
+    <section id="gnu-apmg-validate-dita" outputclass="command">
+      <title>python scripts/validate_dita.py</title>
+      <p outputclass="purpose">Vérifier les liens, la parité et, sur demande, les DTD locales.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/validate_dita.py [--source DIR] [--grammars DIR]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--source</codeph>
+          </stentry>
+          <stentry>Dossier DITA ; défaut docs/dita.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--grammars</codeph>
+          </stentry>
+          <stentry>Grammaires locales ; active la validation DTD.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/validate_dita.py --source docs/dita</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-dita-text-formats" outputclass="command">
+      <title>python scripts/dita_text_formats.py</title>
+      <p outputclass="purpose">Générer Texinfo et roff depuis une carte DITA.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/dita_text_formats.py --source DIR --map FILE --output DIR --version VERSION</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--source</codeph>
+          </stentry>
+          <stentry>Racine DITA obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--map</codeph>
+          </stentry>
+          <stentry>Carte obligatoire ; chemin relatif à --source ou absolu.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Dossier de langue obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--version</codeph>
+          </stentry>
+          <stentry>Version obligatoire.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/dita_text_formats.py --source docs/dita --map manual.fr-CA.ditamap --output '..\publication-manuels\0.4.0a1\fr-CA' --version 0.4.0a1</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-check-documentation" outputclass="command">
+      <title>python scripts/check_documentation.py</title>
+      <p outputclass="purpose">Vérifier les liens locaux et les exemples bilingues Markdown.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/check_documentation.py [--json]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--json</codeph>
+          </stentry>
+          <stentry>Afficher le rapport JSON.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/check_documentation.py --json</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-check-repository" outputclass="command">
+      <title>python scripts/check_repository.py</title>
+      <p outputclass="purpose">Vérifier la structure et les exclusions de fichiers.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/check_repository.py</codeblock>
+      <p>Aucun paramètre propre.</p>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/check_repository.py</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-generate-notice" outputclass="command">
+      <title>python scripts/generate_notice.py</title>
+      <p outputclass="purpose">Générer NOTICE ou vérifier sa synchronisation.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/generate_notice.py [--check]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--check</codeph>
+          </stentry>
+          <stentry>Vérifier sans réécriture.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/generate_notice.py --check</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-build-taxonomy" outputclass="command">
+      <title>python scripts/build_taxonomy.py</title>
+      <p outputclass="purpose">Générer les catalogues ou vérifier leur synchronisation.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/build_taxonomy.py [--check]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--check</codeph>
+          </stentry>
+          <stentry>Vérifier sans réécriture.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/build_taxonomy.py --check</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-fetch-dita-grammars" outputclass="command">
+      <title>python scripts/fetch_dita_grammars.py</title>
+      <p outputclass="purpose">Télécharger les grammaires officielles avec vérification d’empreinte. Cette commande exige le réseau.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/fetch_dita_grammars.py --output DIR</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouveau dossier local obligatoire, hors Git.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/fetch_dita_grammars.py --output '..\outils-locaux\dita-grammars'</codeblock>
+      <p>Exemple relu contre la définition locale. Aucun téléchargement ou publication n’a été exécuté pour cette référence.</p>
+    </section>
+    <section id="gnu-apmg-build-manual" outputclass="command">
+      <title>&amp; .\scripts\Build-ManualPdf.ps1</title>
+      <p outputclass="purpose">Entrée compatible pour publier les quatre formats, sans LaTeX.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Build-ManualPdf.ps1 [-Python PYTHON] [-OutputDirectory OUTPUTDIRECTORY] [-Config CONFIG] [-DitaHome DITAHOME] [-Backend BACKEND] [-WslDistribution WSLDISTRIBUTION] [-Makeinfo MAKEINFO] [-Grammars GRAMMARS]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Python</codeph>
+          </stentry>
+          <stentry>Interpréteur ; défaut python.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-OutputDirectory</codeph>
+          </stentry>
+          <stentry>Nouveau dossier ; nom horodaté par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Config</codeph>
+          </stentry>
+          <stentry>Configuration JSON locale hors Git. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DitaHome</codeph>
+          </stentry>
+          <stentry>Dossier DITA-OT local. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Backend</codeph>
+          </stentry>
+          <stentry>native ou wsl ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-WslDistribution</codeph>
+          </stentry>
+          <stentry>Distribution WSL ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Makeinfo</codeph>
+          </stentry>
+          <stentry>Exécutable GNU Texinfo. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Grammars</codeph>
+          </stentry>
+          <stentry>Dossier des grammaires DTD locales. Défaut : chaîne vide.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Build-ManualPdf.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1'</codeblock>
+      <p>Options relues dans les scripts de publication. La réussite d’une publication doit être contrôlée séparément.</p>
+    </section>
+    <section id="gnu-apmg-publish-manual" outputclass="command">
+      <title>&amp; .\scripts\Publish-Manual.ps1</title>
+      <p outputclass="purpose">Publier PDF, HTML5, man et Info dans un dossier neuf.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Publish-Manual.ps1 [-Python PYTHON] [-OutputDirectory OUTPUTDIRECTORY] [-Config CONFIG] [-DitaHome DITAHOME] [-Backend BACKEND] [-WslDistribution WSLDISTRIBUTION] [-Makeinfo MAKEINFO] [-Grammars GRAMMARS]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Python</codeph>
+          </stentry>
+          <stentry>Interpréteur ; défaut python.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-OutputDirectory</codeph>
+          </stentry>
+          <stentry>Nouveau dossier ; nom horodaté par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Config</codeph>
+          </stentry>
+          <stentry>Configuration JSON locale hors Git. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-DitaHome</codeph>
+          </stentry>
+          <stentry>Dossier DITA-OT local. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Backend</codeph>
+          </stentry>
+          <stentry>native ou wsl ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-WslDistribution</codeph>
+          </stentry>
+          <stentry>Distribution WSL ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Makeinfo</codeph>
+          </stentry>
+          <stentry>Exécutable GNU Texinfo. Défaut : chaîne vide.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-Grammars</codeph>
+          </stentry>
+          <stentry>Dossier des grammaires DTD locales. Défaut : chaîne vide.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Publish-Manual.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1'</codeblock>
+      <p>Options relues dans les scripts de publication. La réussite d’une publication doit être contrôlée séparément.</p>
+    </section>
+    <section id="gnu-apmg-setup-manual-publication" outputclass="command">
+      <title>&amp; .\scripts\Setup-ManualPublication.ps1</title>
+      <p outputclass="purpose">Vérifier Java et Texinfo dans WSL et préparer la configuration locale. Télécharger DITA-OT si nécessaire. Aucun appel apt.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">&amp; .\scripts\Setup-ManualPublication.ps1 [-Python PYTHON] [-WslDistribution WSLDISTRIBUTION]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>-Python</codeph>
+          </stentry>
+          <stentry>Interpréteur ; défaut python.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>-WslDistribution</codeph>
+          </stentry>
+          <stentry>Distribution WSL ; défaut Ubuntu.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">&amp; .\scripts\Setup-ManualPublication.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -WslDistribution Ubuntu</codeblock>
+      <p>Options relues dans les scripts de publication. La réussite d’une publication doit être contrôlée séparément.</p>
+    </section>
+    <section id="gnu-apmg-publish-manual-python" outputclass="command">
+      <title>python scripts/publish_manual.py</title>
+      <p outputclass="purpose">Publier les cartes avec les outils locaux configurés.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/publish_manual.py --output OUTPUT [--config CONFIG] [--dita-home DITA-HOME] [--backend BACKEND] [--wsl-distro WSL-DISTRO] [--makeinfo MAKEINFO] [--grammars GRAMMARS]</codeblock>
+      <simpletable>
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--output</codeph>
+          </stentry>
+          <stentry>Nouveau dossier obligatoire.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--config</codeph>
+          </stentry>
+          <stentry>Configuration JSON locale ; chemin local par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--dita-home</codeph>
+          </stentry>
+          <stentry>Dossier DITA-OT local.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--backend</codeph>
+          </stentry>
+          <stentry>native ou wsl ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--wsl-distro</codeph>
+          </stentry>
+          <stentry>Distribution WSL ; configuration locale par défaut.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--makeinfo</codeph>
+          </stentry>
+          <stentry>Exécutable GNU Texinfo.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--grammars</codeph>
+          </stentry>
+          <stentry>Dossier des grammaires DTD locales.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/publish_manual.py --output '..\publication-manuels\0.4.0a1'</codeblock>
+      <p>Options relues dans les scripts de publication. La réussite d’une publication doit être contrôlée séparément.</p>
+    </section>
+    <section id="gnu-apmg-manual-artifacts" outputclass="command">
+      <title>python scripts/manual_artifacts.py</title>
+      <p outputclass="purpose">Emballer une publication terminée, copier les PDF et vérifier les empreintes des fichiers.</p>
+      <p outputclass="heading">Syntaxe</p>
+      <codeblock outputclass="syntax">python scripts/manual_artifacts.py [--publication DIRECTORY] [--write]</codeblock>
+      <simpletable relcolwidth="2* 3*">
+        <sthead>
+          <stentry>Option</stentry>
+          <stentry>Description</stentry>
+        </sthead>
+        <strow>
+          <stentry>
+            <codeph>--publication DIRECTORY</codeph>
+          </stentry>
+          <stentry>Dossier d’une publication terminée de la version actuelle. Les sources et les sorties doivent correspondre aux empreintes enregistrées.</stentry>
+        </strow>
+        <strow>
+          <stentry>
+            <codeph>--write</codeph>
+          </stentry>
+          <stentry>Actualiser le manifeste des empreintes après vérification. Sans cette option, vérifier le manifeste existant.</stentry>
+        </strow>
+      </simpletable>
+      <p outputclass="heading">Exemple</p>
+      <codeblock outputclass="example">python scripts/manual_artifacts.py --publication '..\publication-manuels\0.4.0a1-final-checked' --write</codeblock>
+      <p>Résultat attendu : output/manual/gnu-apmg-manuals-0.4.0a1.zip contient les quatre formats et les notices.</p>
+      <p>Les PDF sont copiés dans output/pdf/. Le manifeste output/pdf/manifest.json est actualisé avec --write.</p>
+      <p>Options et exemple relus dans le script. Aucun emballage n’a été exécuté pour cette référence.</p>
+    </section>
+  </refbody>
+</reference>

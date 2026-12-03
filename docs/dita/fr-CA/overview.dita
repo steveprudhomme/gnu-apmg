@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="overview" xml:lang="fr-CA">
+  <title>GNU APMG : décrire et retrouver vos photos en local</title>
+  <shortdesc>Manuel utilisateur 0.4.0a1. Préversion expérimentale ; les exemples sont fictifs.</shortdesc>
+  <conbody>
+    <p>Les photos originales restent inchangées. Une personne choisit les mots-clés avant l’export sur copies.</p>
+    <fig id="photo-pipeline">
+      <title>Le parcours d’une photo</title>
+      <image href="../images/photo-pipeline.svg" width="150mm" scalefit="yes">
+        <alt>Photos, propositions locales, décisions humaines, puis copies avec compagnons XMP.</alt>
+      </image>
+      <p>Le schéma suit quatre étapes : analyser une photo, relire les propositions, choisir les concepts, puis exporter sur des copies.</p>
+    </fig>
+    <p>La validité DITA ne prouve pas l’accessibilité des publications. Les essais avec un lecteur débutant restent à faire.</p>
+  </conbody>
+  <related-links>
+    <link href="inventory.dita">
+      <linktext>Faire un premier inventaire</linktext>
+    </link>
+    <link href="review.dita">
+      <linktext>Relire les mots-clés</linktext>
+    </link>
+    <link href="commands.dita">
+      <linktext>Consulter toutes les commandes</linktext>
+    </link>
+  </related-links>
+</concept>

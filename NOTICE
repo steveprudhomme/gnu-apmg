@@ -5,6 +5,12 @@ par le dépôt ; ce fichier NE CONSTITUE PAS un SBOM de distribution.
 
 Voir COPYING pour la GNU GPL v3 du code original du projet.
 
+- DITA Open Toolkit 4.4.2 HTML style sheets
+  Licence : Apache-2.0
+  Source : https://github.com/dita-ot/dita-ot/tree/4.4.2
+  Embarqué : oui
+  Réserve : Only generated HTML CSS is distributed; DITA-OT, Java and FOP remain separately installed tools
+
 - ExifTool
   Licence : Artistic-or-GPL (Perl terms)
   Source : https://exiftool.org/

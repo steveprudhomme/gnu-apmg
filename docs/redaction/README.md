@@ -116,5 +116,8 @@ L'objectif exige un essai lecteur ; compter les phrases ne mesure pas le temps d
 Utilisez les cartes et sujets [OASIS DITA 1.3](https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html) pour le manuel.
 Mettez à jour les sujets français et anglais ensemble.
 Validez les structures avec les grammaires officielles avant publication.
-Régénérez les sources LaTeX et les PDF après une modification.
-Le [tutoriel de construction](review-tutorial.md) explique l'exportateur et ses limites.
+Régénérez PDF, HTML5, man et Info depuis les cartes DITA après une modification.
+Le [tutoriel de construction](review-tutorial.md) explique les outils de publication et leurs limites.
+
+Les descriptions essentielles des SVG restent dans les sujets DITA, pour être aussi lisibles dans Info et man.
+Gardez les identifiants des sujets, réutilisations et commandes stables dans les deux langues.

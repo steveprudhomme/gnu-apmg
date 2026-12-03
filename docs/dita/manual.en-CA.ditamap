@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
 <map id="manual" xml:lang="en-CA">
-  <title>GNU APMG 0.3.0a3 manual</title>
+  <title>GNU APMG 0.4.0a1 manual</title>
+  <topicref href="en-CA/overview.dita" type="concept" format="dita" />
   <topichead navtitle="Learn through a first example">
     <topicref href="en-CA/installation.dita" type="task" format="dita" />
     <topicref href="en-CA/inventory.dita" type="task" format="dita" />
@@ -16,6 +17,7 @@
     <topicref href="en-CA/troubleshooting.dita" type="task" format="dita" />
   </topichead>
   <topichead navtitle="Check a reference">
+    <topicref href="en-CA/commands.dita" type="reference" format="dita" />
     <topicref href="en-CA/options.dita" type="reference" format="dita" />
     <topicref href="en-CA/diagnostics.dita" type="reference" format="dita" />
   </topichead>

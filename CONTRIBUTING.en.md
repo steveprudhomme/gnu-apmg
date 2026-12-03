@@ -68,3 +68,23 @@ Third-party additions require a source, a known licence and their notices.
 The DCO does not transfer copyright or authorize a unilateral licence change.
 Maintainers review tests, licences, data and guides before integration.
 Automatic checks do not replace that review.
+
+## Change the structured manual
+
+Topics and maps in `docs/dita/` are authoritative for PDF, HTML5, man and Info.
+Update both languages together. Keep matching commands, paths, units and results.
+Useful illustrations have alternative text and an essential description readable without images.
+A `commands.dita` section with `outputclass="command"` produces a man page.
+Its stable ASCII identifier sets the `.1` filename in both languages.
+The `scripts/dita_text_formats.py` generator transforms content; it holds no parallel editorial text.
+Do not edit generated publications directly.
+The [publication guide](docs/redaction/review-tutorial.en.md) gives requirements and commands.
+
+```powershell
+python -m unittest discover -s tests -p test_dita_text_formats.py
+python scripts/validate_dita.py
+& .\scripts\Build-ManualPdf.ps1 -Python '.\.venv-phase2\Scripts\python.exe' -OutputDirectory '..\publication-manuels\0.4.0a1'
+```
+
+Expected result: source tests pass, then four formats per language.
+Rendering checks and reader trials require separate observations.

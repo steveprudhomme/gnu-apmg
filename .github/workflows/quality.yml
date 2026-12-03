@@ -37,10 +37,44 @@ jobs:
         run: python scripts/fetch_dita_grammars.py --output ../dita-grammars
       - name: Validation DTD hors ligne / Offline DTD validation
         run: python scripts/validate_dita.py --grammars ../dita-grammars/tech-content-grammars
-      - name: Sources LaTeX et PDF synchronisés / Synchronized LaTeX and PDF sources
+      - name: Sources DITA et PDF synchronisés / Synchronized DITA and PDF sources
         run: |
-          python scripts/export_manual_tex.py --check
           python scripts/manual_artifacts.py
       # TODO: Gitleaks/secret scanning avec historique, REUSE, SBOM CycloneDX,
       # ScanCode/ORT et vérification des licences pour distributions exécutables.
       # Les actions doivent être épinglées à des SHA de commit avant la 1re release.
+  manual-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: GNU Texinfo
+        run: sudo apt-get update && sudo apt-get install -y texinfo
+      - name: DITA-OT 4.4.2 avec empreinte / Pinned DITA-OT
+        shell: python
+        run: |
+          import hashlib, io, pathlib, stat, urllib.request, zipfile
+          data = urllib.request.urlopen('https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip').read()
+          assert hashlib.sha256(data).hexdigest() == '9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3'
+          target = pathlib.Path('../dita-toolkit').resolve()
+          with zipfile.ZipFile(io.BytesIO(data)) as archive:
+              for item in archive.infolist():
+                  assert (target/item.filename).resolve().is_relative_to(target)
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+              archive.extractall(target)
+      - name: Publier les huit sorties sans LaTeX / Publish eight outputs without LaTeX
+        run: python scripts/publish_manual.py --dita-home ../dita-toolkit/dita-ot-4.4.2 --backend native --output ../manual-publication
+      - name: Conserver les sorties / Keep generated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-four-formats
+          path: |
+            ../manual-publication/fr-CA/
+            ../manual-publication/en-CA/
+            ../manual-publication/publication.json

@@ -65,15 +65,18 @@ It gives a safe action and the expected result.
 The [review record](../redaction/audit.en.md) lists completed checks.
 Unperformed trials remain open.
 
+## Choose a manual format
 
-## Read the printed manual
+DITA maps are authoritative for all four publications.
+Markdown guides remain independent pages; synchronization requires bilingual review.
 
-- [Open the English PDF](../../output/pdf/gnu-apmg-manual-en.pdf).
-- [Open the French PDF](../../output/pdf/gnu-apmg-manual-fr.pdf).
-- [Read the DITA source guide](../dita/README.en.md).
-- [Rebuild with LaTeX and check the PDFs](../redaction/review-tutorial.en.md).
+| Need | Format |
+| --- | --- |
+| Read or print a document | PDF |
+| Navigate topics | HTML5 |
+| Look up a command in a terminal | man, section 1 |
+| Browse the text manual and its cross-references | GNU Info |
 
-The PDF manual comes from DITA topics.
-Markdown guides are maintained alongside them.
-There is no automatic Markdown-to-DITA synchronization.
-PDF/UA certification and beginner trials remain open.
+Version 0.4.0a1 outputs are in `../publication-manuels/0.4.0a1-final-checked/{fr-CA,en-CA}/{pdf,html5,man,info}`, relative to the repository root.
+Read the [DITA source guide](../dita/README.en.md) and the [build tutorial without LaTeX](../redaction/review-tutorial.en.md).
+Beginner trials and accessibility certifications remain open.
