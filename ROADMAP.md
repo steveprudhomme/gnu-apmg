@@ -64,3 +64,10 @@ EN: full WCAG, STE or ISO conformity is not claimed.
 FR : demande du mainteneur avant développement. Exporter les sujets DITA en sources LaTeX françaises et anglaises. Compiler avec un outil déjà installé. Vérifier chaque page rendue, les liens, les caractères et les commandes. Ne pas annoncer une conformité PDF/UA sans test dédié.
 
 EN: maintainer request before development. Export DITA topics into French and English LaTeX sources. Compile with an existing tool. Check every rendered page, links, characters and commands. Do not claim PDF/UA compliance without a dedicated test.
+
+
+## L9 — README à présentation graduée / Scaled-presentation README
+
+FR : nouvelle grille du mainteneur avant révision. Les deux README doivent présenter mission, périmètre, gratuité, GPLv3, exemple, prérequis, démarrage, statut et liens de participation. Le premier écran vise une compréhension en 30 secondes. Ce délai reste un objectif tant qu’aucun lecteur n’a été chronométré.
+
+EN: maintainer checklist before revision. Both READMEs must present mission, scope, no-cost use, GPLv3, an example, requirements, quick start, status and contribution links. The first screen targets understanding within 30 seconds. This remains a target until a reader trial is timed.
