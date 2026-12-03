@@ -141,3 +141,21 @@ EN: the agreed writing rules remain active. The [review record](docs/redaction/a
 FR : livraison 0.4.0a1 publiée. [Contrôles Windows, Linux et publication DITA réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306). Tag : `v0.4.0a1`.
 
 EN: 0.4.0a1 published. [Windows, Linux and DITA publication checks passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306). Tag: `v0.4.0a1`.
+
+
+## Jalon R — README à présentation graduée / Scaled-presentation README
+
+FR : nouvelle confirmation de la grille du mainteneur avant révision. Confier les README français et anglais à l’agent documentaire. Garder les règles de langage clair et les commandes réelles.
+
+EN: renewed maintainer checklist before revision. Delegate French and English READMEs to the documentation agent. Preserve plain-language rules and actual commands.
+
+| ID | Sous-étape / Step | Résultat attendu / Expected result |
+| --- | --- | --- |
+| R1 | Examiner / Inspect | Vérifier les sept rubriques et les liens actuels / Check seven sections and current links |
+| R2 | Réviser FR/EN / Revise FR/EN | Mission, périmètre, GPL, aperçu, fonctions, prérequis, démarrage, statut et participation / Mission, scope, GPL, preview, features, requirements, startup, status and participation |
+| R3 | Pérenniser / Preserve | Grille durable et tutoriel illustré bilingue / Lasting checklist and illustrated bilingual tutorial |
+| R4 | Vérifier et publier / Check and publish | Exemples réels, parité, liens, limites honnêtes et commits distincts / Actual examples, parity, links, honest limits and separate commits |
+
+FR : les 30 secondes restent une cible sans essai chronométré. Ne pas inventer un minimum matériel, une capture ou un canal de communication. Les sources DITA et les PDF ne changent pas pour cette révision de la porte d’entrée.
+
+EN: 30 seconds remains a target without a timed trial. Do not invent hardware minimums, screenshots or communication channels. DITA sources and PDFs are unchanged for this entry-page revision.
