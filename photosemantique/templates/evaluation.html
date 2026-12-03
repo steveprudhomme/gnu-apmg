@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GNU APMG — Évaluation / Evaluation</title>
+<style>
+body{font:17px system-ui,sans-serif;line-height:1.55;background:#f4f7fa;color:#162c40;margin:0}main{max-width:1000px;margin:auto;padding:24px}article{background:white;border:1px solid #b5c5d1;border-radius:12px;margin:25px 0;padding:22px}label{display:block;margin:14px 0}input[type=text],textarea,select{box-sizing:border-box;font:inherit;width:100%;padding:9px;border:1px solid #63798a;border-radius:5px}textarea{min-height:100px}button{font:inherit;background:#164f7a;color:white;padding:12px 20px;border:0;border-radius:6px;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a35005;outline-offset:3px}img{max-width:100%;max-height:480px;display:block;margin:auto}code{overflow-wrap:anywhere}small{display:block}.warning{border-left:5px solid #ac5e00;padding:12px;background:#fff1dd}.description{white-space:pre-wrap}details{padding:12px;border:1px solid #b5c5d1}#message{min-height:28px;font-weight:bold}select{max-width:480px}footer{margin-top:30px}
+</style>
+<main>
+<h1>Évaluation humaine / Human evaluation</h1>
+<p class="warning">Privé, hors ligne. Aucun choix automatique. Exportez avant de fermer : les changements ne sont pas sauvegardés.<br>Private, offline. No automatic choices. Export before closing: edits are not saved.</p>
+<p>Une case « relu » cochée avec un champ vide signifie une absence vérifiée. Une case non cochée reste non annotée.<br>A checked “reviewed” box with an empty field means verified absence. An unchecked box remains unannotated.</p>
+<label for="actor">Annotateur / Annotator<input id="actor" type="text" maxlength="200" autocomplete="off"></label>
+<div id="photos"></div>
+<button id="export" type="button">Exporter les références / Export references</button>
+<p id="message" role="status" aria-live="polite"></p>
+<footer>GNU APMG — propositions IA ≠ références humaines / AI suggestions ≠ human references</footer>
+</main>
+<script>
+'use strict';
+const payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('PAYLOAD_BASE64'),c=>c.charCodeAt(0))));
+const controls=[];
+const actor=document.getElementById('actor'); actor.value=payload.references.annotation_actor || '';
+function el(tag,text,parent){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(parent)parent.append(node);return node;}
+function labelled(parent,text,node,id){node.id=id;const label=el('label',text,parent);label.htmlFor=id;label.append(node);return node;}
+payload.references.photos.forEach((reference,i)=>{
+ const prediction=payload.predictions[reference.photo_id];
+ const card=el('article',undefined,document.getElementById('photos'));
+ el('h2',`Photo ${i+1}`,card);el('code',reference.photo_id,card);
+ if(payload.previews[reference.photo_id]){const img=el('img',undefined,card);img.src=payload.previews[reference.photo_id];img.alt=`Aperçu privé / Private preview ${i+1}`;}
+ else el('p','Aperçu absent : consulter la photo privée correspondante. / No preview: inspect the corresponding private photo.',card);
+ const objectsCheck=document.createElement('input');objectsCheck.type='checkbox';objectsCheck.checked=reference.objects!==null;
+ labelled(card,'Objets relus / Objects reviewed',objectsCheck,`objects-reviewed-${i}`);
+ const objects=document.createElement('textarea');objects.value=(reference.objects || []).join('\n');objects.maxLength=10000;
+ labelled(card,'Objets attendus : un libellé par ligne / Expected objects: one label per line',objects,`objects-${i}`);
+ const ocrCheck=document.createElement('input');ocrCheck.type='checkbox';ocrCheck.checked=reference.ocr_text!==null;
+ labelled(card,'Texte relu / Text reviewed',ocrCheck,`ocr-reviewed-${i}`);
+ const ocr=document.createElement('textarea');ocr.value=reference.ocr_text || '';ocr.maxLength=8000;
+ labelled(card,'Transcription vérifiée / Verified transcription',ocr,`ocr-${i}`);
+ // Hide model text until deliberately opened; never prefill human references.
+ const details=el('details',undefined,card);el('summary','Description proposée : ouvrir pour l’évaluer / Suggested description: open to rate',details);
+ el('p',prediction.description || 'Aucune description / No description',details).className='description';
+ function rating(field,text){const select=document.createElement('select');
+  for(const [value,label] of [['','Non évalué / Not rated'],['true','Oui / Yes'],['false','Non / No']]){const option=el('option',label,select);option.value=value;}
+  select.value=reference[field]===null?'':String(reference[field]);select.disabled=prediction.description===null;
+  labelled(details,text,select,`${field}-${i}`);return select;}
+ const adequate=rating('description_adequate','Description adéquate ? / Adequate description?');
+ const hallucination=rating('description_hallucination','Affirmation visuelle inventée ? / Invented visual assertion?');
+ controls.push({reference,objectsCheck,objects,ocrCheck,ocr,adequate,hallucination});
+});
+function prepareReferences(){
+ const result=JSON.parse(JSON.stringify(payload.references));result.annotation_actor=actor.value.trim();let annotated=false;
+ result.photos=controls.map(c=>{
+  const objects=c.objectsCheck.checked?c.objects.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):null;
+  if(objects && (objects.length>100 || objects.some(s=>s.length>100)))throw new Error('100 objets maximum, 100 caractères chacun / At most 100 objects, 100 characters each');
+  const ocr=c.ocrCheck.checked?c.ocr.value:null;
+  if(ocr!==null && ocr.length>8000)throw new Error('OCR : 8000 caractères maximum / character limit');
+  const adequate=c.adequate.value===''?null:c.adequate.value==='true';
+  const hallucination=c.hallucination.value===''?null:c.hallucination.value==='true';
+  if(objects!==null || ocr!==null || adequate!==null || hallucination!==null)annotated=true;
+  return {photo_id:c.reference.photo_id,objects,ocr_text:ocr,description_adequate:adequate,description_hallucination:hallucination};
+ });
+ if(annotated && !result.annotation_actor)throw new Error('Indiquez l’annotateur / Enter the annotator');
+ return result;
+}
+document.getElementById('export').addEventListener('click',()=>{
+ const message=document.getElementById('message');
+ try{const data=prepareReferences();const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const link=el('a',undefined,document.body);link.href=url;link.download='gnu-apmg-references.json';link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message.textContent='Téléchargement demandé : vérifier le fichier avant de fermer. / Download requested: verify the file before closing.';
+ }catch(error){message.textContent=error.message;}
+});
+</script>
+</html>

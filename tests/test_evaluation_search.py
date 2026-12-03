@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from photosemantique.analysis_corpus import load
-from photosemantique.evaluation import template, evaluate, edit_distance
+from photosemantique.evaluation import template, evaluate, edit_distance, page
 from photosemantique.phase2 import observation
 from photosemantique.search import build, query
 
@@ -140,6 +140,43 @@ class EvaluationSearchTests(unittest.TestCase):
         self.assertEqual(len(load([self.path])['rows']),4)
         self.rows=self.rows[:4][::-1];self.write()
         self.assertNotEqual(load([self.path])['digest'],before)
+
+    def test_annotation_page_is_private_encoded_and_does_not_change_references(self):
+        attack='</script><script>window.__injected=true</script>'
+        self.rows[2]['literal']=attack;self.write()
+        self.truth()
+        before=self.references.read_bytes()
+        output=self.root/'page'/'annotations.html'
+        result=page([self.path],self.references,output)
+        html=output.read_text(encoding='utf-8')
+        self.assertEqual(result['previews'],0)
+        self.assertNotIn(attack,html)
+        self.assertIn("connect-src 'none'",html)
+        self.assertNotIn('PAYLOAD_BASE64',html)
+        self.assertEqual(self.references.read_bytes(),before)
+        with self.assertRaises(ValueError):page([self.path],self.references,output)
+
+    def test_annotation_preview_requires_matching_identity_and_integrity(self):
+        import hashlib
+        self.truth()
+        preview=self.root/'prepared';preview.mkdir()
+        pixels=b'\x89PNG\r\n\x1a\nsynthetic placeholder; no real image'
+        (preview/'image.png').write_bytes(pixels)
+        manifest=dict(self.manifest,derivative_sha256=hashlib.sha256(pixels).hexdigest())
+        (preview/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+        result=page([self.path],self.references,self.root/'page'/'preview.html',[preview])
+        self.assertEqual(result['previews'],1)
+        manifest['photo_id']='sha256:'+'d'*64
+        (preview/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+        with self.assertRaises(ValueError):page([self.path],self.references,self.root/'page'/'unknown.html',[preview])
+
+    def test_malformed_reference_documents_refused_explicitly(self):
+        self.truth()
+        data=json.loads(self.references.read_text(encoding='utf-8'))
+        for invalid in ([],dict(data,photos=[1]),dict(data,annotation_actor=5)):
+            self.references.write_text(json.dumps(invalid),encoding='utf-8')
+            with self.assertRaises(ValueError):evaluate([self.path],self.references,self.report)
+            with self.assertRaises(ValueError):page([self.path],self.references,self.root/'page'/'bad.html')
 
 
 if __name__ == '__main__':

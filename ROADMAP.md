@@ -1,8 +1,8 @@
 # GNU APMG — feuille de route
 
-Nom complet : GNU Automatic Picture Metadata generator. Ancien nom : GNU APMG. Dépôt public créé : `steveprudhomme/gnu-apmg`. Les commits documentaires initiaux ont été publiés sur main.
+Nom complet : GNU Automatic Picture Metadata generator. Ancien nom : PhotoSémantique. Dépôt public créé : `steveprudhomme/gnu-apmg`. Les commits documentaires initiaux ont été publiés sur main.
 
-État vérifié le 14 novembre 2026 : sources Phase 1 restaurées et adaptées à GNU APMG ; validation synthétique Windows réussie. ExifTool réel et pilote privé restent à valider.
+État courant au 3 décembre 2026 : Phase 1 validée sur 200 copies ; Phase 2 expérimentale, revue et export XMP sur copies disponibles ; évaluation et recherche locale ajoutées en 0.3.0a2. Les résultats plus anciens ci-dessous sont historiques. / Current state: validated 200-copy Phase 1 pilot, experimental Phase 2, human review and copy-only XMP export; evaluation and local search added in 0.3.0a2. Earlier entries below are historical.
 
 ## 0. Reprendre le projet avant toute modification du code
 
@@ -309,13 +309,13 @@ OBJECTIVE : progresser vers la base de connaissances du prompt initial sans tran
 
 | ID | Sous-étape avant code | Critère de sortie | État |
 | --- | --- | --- | --- |
-| Q1 | Consigner et commiter le plan | Commit documentaire distinct avant implémentation | Planifié |
-| Q2 | Évaluation Phase 2 | Jeu d’annotations privé séparé des prédictions ; objets attendus, transcription OCR et grille descriptive laissés vides pour l’humain ; aucune annotation réelle inventée | Planifié |
-| Q3 | Métriques et contrôles | Précision/rappel/F1 micro pour libellés objets, CER/WER OCR, couverture et exclusions explicites ; absence d’annotation distincte d’une vérité vide ; modèles et empreintes de sources consignés | Planifié |
-| Q4 | Première recherche textuelle | Index SQLite FTS5 privé reconstructible depuis JSONL Phase 2 ; statut suggested et provenance visibles ; requêtes traitées comme texte, pas SQL/expressions ; pas de vecteurs ni promesse de recherche sémantique | Planifié |
-| Q5 | Tests et démonstration | Cas synthétiques avec valeurs métriques connues, Unicode, doublons, sources changées, fichiers incohérents, recherches et index intact ; préparation privée sur analyses existantes sans relancer les modèles | Planifié |
-| Q6 | Tutoriel illustré et cohérence | Diagrammes sans données privées, scripts PowerShell, README/INSTALL/architecture/protocole et tutoriel synchronisés ; résultats réels séparés du synthétique | Planifié |
-| Q7 | Commits et publication | Contrôles locaux puis GitHub Windows/Linux ; aucun fichier privé dans Git ; bilan des limites et étapes suivantes | Planifié |
+| Q1 | Consigner et commiter le plan | Commit documentaire distinct avant implémentation | Fait / Done |
+| Q2 | Évaluation Phase 2 | Jeu d’annotations privé séparé des prédictions ; objets attendus, transcription OCR et grille descriptive laissés vides pour l’humain ; aucune annotation réelle inventée | Implémenté ; annotations humaines attendues / Implemented; annotation pending |
+| Q3 | Métriques et contrôles | Précision/rappel/F1 micro pour libellés objets, CER/WER OCR, couverture et exclusions explicites ; absence d’annotation distincte d’une vérité vide ; modèles et empreintes de sources consignés | Testé ; scores réels non mesurés / Tested; real accuracy unmeasured |
+| Q4 | Première recherche textuelle | Index SQLite FTS5 privé reconstructible depuis JSONL Phase 2 ; statut suggested et provenance visibles ; requêtes traitées comme texte, pas SQL/expressions ; pas de vecteurs ni promesse de recherche sémantique | Implémenté et vérifié / Implemented and checked |
+| Q5 | Tests et démonstration | Cas synthétiques avec valeurs métriques connues, Unicode, doublons, sources changées, fichiers incohérents, recherches et index intact ; préparation privée sur analyses existantes sans relancer les modèles | 70 puis 73 tests ; intégration privée vérifiée / 70 then 73 tests; private integration checked |
+| Q6 | Tutoriel illustré et cohérence | Diagrammes sans données privées, scripts PowerShell, README/INSTALL/architecture/protocole et tutoriel synchronisés ; résultats réels séparés du synthétique | Fait en FR/EN / Done in FR/EN |
+| Q7 | Commits et publication | Contrôles locaux puis GitHub Windows/Linux ; aucun fichier privé dans Git ; bilan des limites et étapes suivantes | Étape 1 publiée, étape 2 en cours / Step 1 published, step 2 in progress |
 
 D3–D5 restent ouverts : le test visuel digiKam n’est pas remplacé par ce jalon indépendant. Le géocodage local exige un référentiel et des règles d’incertitude ; ne pas improviser une ville depuis le seul point peuplé voisin. Reconnaissance faciale, géocodage, index vectoriel et propagation d’hypothèses restent hors de ce jalon. L’évaluation ne valide pas automatiquement les descriptions ni les décisions de mots-clés. La capacité « 50 % de ChatGPT » n’est pas une limite mesurable par ce projet ; avancer par livrables complets, sans pourcentage d’avancement inventé.
 
@@ -342,3 +342,12 @@ EN: evaluation/search modules, PowerShell wrapper, French/English guides and bil
 FR : intégration de l’étape 1 vérifiée sur cinq JSONL privés : 54 observations, trois photos, sources inchangées, zéro annotation remplie ; les scores sont tous indéfinis et non des zéros de précision. Ajouter Q10 : page HTML d’annotation locale, aperçus préparés facultatifs associés par SHA-256, cases explicites « relu » distinctes d’un champ vide, export volontaire des références, libellés français/anglais. Aucun chargement distant, aucune écriture directe dans les décisions, aucune validation au nom de l’humain. Tester l’export et les états non annotés avec données synthétiques, vérifier les injections de texte et mettre les deux guides à jour. Version de développement suivante : 0.3.0a2 ; tag seulement après contrôles.
 
 EN: step 1 integration verified on five private JSONL files: 54 observations, three photos, unchanged sources, zero filled annotations; all quality metrics remain undefined. Add Q10: offline annotation HTML, optional prepared previews matched by SHA-256, explicit reviewed checkboxes distinguishing empty truth from unannotated fields, deliberate reference export, French/English labels. No remote loading, direct decision writes or annotation on behalf of the human. Test export/unannotated states and text injection using synthetic data, update both guides. Next development version: 0.3.0a2; tag only after checks.
+
+
+### Q — étape 2 / step 2 : page d’annotation 0.3.0a2
+
+FR : page privée créée avec trois aperçus vérifiés par manifeste/empreinte, zéro annotation modifiée. Le navigateur doit encore être utilisé par l’humain ; aucun test visuel réel revendiqué. 73 tests locaux : 71 réussis, 2 ignorés. Test DOM synthétique jsdom : états non annotés/absence vérifiée, annotateur, saisie, export et injection ; export synthétique accepté par le calculateur avec CER attendu 1/6. Guides FR/EN, deux schémas bilingues, README et installation synchronisés ; CHANGELOG et versions Python/projet à 0.3.0a2. Étape 1 `63f6d33` : contrôles GitHub Windows/Linux réussis (run 47161961699). Les données privées et modèles restent hors Git.
+
+EN: private page generated with three manifest/hash-checked previews and zero changed annotations. Human browser use is still pending; no actual visual test claimed. Local suite: 73 tests, 71 passed, 2 skipped. Synthetic jsdom checks cover unrated/verified-empty states, actor, editing, export and injection; exported synthetic references were accepted by the scorer with expected CER 1/6. FR/EN guides, two bilingual diagrams, READMEs and installation notes synchronized; CHANGELOG and Python/project versions now 0.3.0a2. Step 1 `63f6d33` passed Windows/Linux GitHub checks (run 47161961699). Private data and models remain outside Git.
+
+Restent ouverts / Still pending: annotations réelles, mesures sur un corpus représentatif, test visuel digiKam, géocodage local, recherche vectorielle, graphe d’événements, reconnaissance faciale et release signée / real annotation, representative quality measurements, visual digiKam test, local reverse geocoding, vector search, event graph, face recognition and signed release.

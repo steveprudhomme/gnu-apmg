@@ -1,4 +1,4 @@
-# Evaluation and local search — 0.3.0a1
+# Evaluation and local search — 0.3.0a2
 
 [Guide français](evaluation-recherche.md) · [Changes](../../CHANGELOG.md)
 
@@ -66,3 +66,28 @@ The index may contain personal text and must remain private. No Web server, remo
 ## 5. Verification
 
 Tests use synthetic observations and known results: F1 0.5, one substitution in `C-FABC`, missing annotations, changed-source refusal, incompatible runs, private-output guards, accent handling and unchanged search database bytes. These scores are not measurements of your photos. Actual milestone results are recorded in [ROADMAP.md](../../ROADMAP.md).
+
+
+## 6. Offline annotation page — 0.3.0a2
+
+Prior planning commit: `c518af1`. The page works offline and never auto-saves.
+
+![Annotation controls: synthetic example](../images/evaluation-form.svg)
+
+This illustration explains the controls; it is not a screenshot.
+
+```powershell
+& .\scripts\Invoke-AnalysisTools.ps1 -Action EvaluationPage -ObservationFiles $analyses `
+  -References 'D:\PrivateState\annotations\references.json' `
+  -Output 'D:\PrivateState\page-001\index.html'
+```
+
+Optional `-PreparedDirectories` accepts Phase 2 derivative directories. Manifests and PNG hashes are checked, photos matched by SHA-256, and total previews limited to 25 MB. Images are embedded in the private page: never publish it. Initial references remain unchanged. Previews are 8-bit working derivatives without guaranteed HDR fidelity.
+
+Open `index.html`, inspect each preview, enter the annotator, and check “objects reviewed” or “text reviewed” only after examination. A checked box with empty text means verified absence; an unchecked box exports `null` even if text was typed. Use one object label per line. Model descriptions start collapsed to reduce annotation bias; expand them to rate adequacy and hallucinations. Missing descriptions disable these ratings.
+
+Click “Export references”, verify the downloaded file, then copy it under a new name into the private annotation directory, such as `references-reviewed.json`. Export before closing: no draft is retained and no existing file is changed. Run `Score` using that private copy and a sibling reports directory. Exported annotations are not XMP export decisions.
+
+Local tests cover unannotated/verified-empty states, required annotator when a field is rated, editing, export, fake script text, and successful synthetic-export scoring. These are simulated DOM interactions with jsdom installed outside the repository, not actual visual browser, real download or complete accessibility verification.
+
+Existing pilot integration: five JSONL files, 54 observations, three photos; blank references, private index and a page with three previews created. Retrieval and unchanged sources verified. Quality metrics remain `null`; models were not rerun. The first milestone passed [Windows/Linux GitHub checks](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47161961699).

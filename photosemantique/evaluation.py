@@ -2,12 +2,61 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
+import base64
 from collections import defaultdict
 import json
 from pathlib import Path
 import unicodedata
 
 from .analysis_corpus import load, new_private_output, save_new
+
+
+def page(paths, references, output, prepared_dirs=()):
+    """Render private offline annotation; no decisions or references are changed."""
+    from .phase2 import prepared
+    corpus = load(paths)
+    if Path(references).stat().st_size>25_000_000:
+        raise ValueError('Reference file too large')
+    refs = json.loads(Path(references).read_text(encoding='utf-8'))
+    predicted = predictions(corpus['rows'])
+    if not isinstance(refs,dict) or refs.get('format')!=1 or refs.get('corpus_digest')!=corpus['digest']:
+        raise ValueError('References do not match this observation snapshot')
+    entries = refs.get('photos', [])
+    if not isinstance(entries,list) or any(not isinstance(p,dict) or not isinstance(p.get('photo_id'),str) for p in entries):
+        raise ValueError('Invalid reference cohort')
+    if len(entries)!=len(predicted) or {p.get('photo_id') for p in entries}!=set(predicted):
+        raise ValueError('Reference cohort must match exactly')
+    for entry in entries:
+        fields = {'photo_id','objects','ocr_text','description_adequate','description_hallucination'}
+        if set(entry)!=fields:
+            raise ValueError('Invalid reference fields')
+        if entry['objects'] is not None and (not isinstance(entry['objects'],list) or any(not isinstance(s,str) for s in entry['objects'])):
+            raise ValueError('Invalid object reference')
+        if entry['ocr_text'] is not None and not isinstance(entry['ocr_text'],str):
+            raise ValueError('Invalid OCR reference')
+        for field in ('description_adequate','description_hallucination'):
+            if entry[field] is not None and type(entry[field]) is not bool:
+                raise ValueError('Invalid description rating')
+    if not isinstance(refs.get('annotation_actor'),str) or len(refs['annotation_actor'])>200:
+        raise ValueError('Invalid annotation actor')
+    previews = {}; total = 0
+    for directory in prepared_dirs:
+        manifest, data = prepared(Path(directory))
+        photo = manifest['photo_id']
+        if photo not in predicted or photo in previews or not data.startswith(b'\x89PNG\r\n\x1a\n'):
+            raise ValueError('Unknown, duplicate or non-PNG preview')
+        total += len(data)
+        if total>25_000_000:
+            raise ValueError('Preview bundle exceeds 25 MB')
+        previews[photo] = 'data:image/png;base64,'+base64.b64encode(data).decode('ascii')
+    payload = {'references':refs,'predictions':predicted,'previews':previews}
+    encoded = base64.b64encode(json.dumps(payload,ensure_ascii=False,allow_nan=False).encode('utf-8')).decode('ascii')
+    html = (Path(__file__).parent/'templates'/'evaluation.html').read_text(encoding='utf-8')
+    destination = new_private_output([*paths,Path(references)],output)
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    with destination.open('x',encoding='utf-8') as stream:
+        stream.write(html.replace('PAYLOAD_BASE64',encoded))
+    return {'photos':len(predicted),'previews':len(previews),'references_changed':False}
 
 
 def normalize(text):
@@ -73,7 +122,7 @@ def evaluate(paths, references, output):
     if references.stat().st_size > 25_000_000:
         raise ValueError('Reference file too large')
     data = json.loads(references.read_text(encoding='utf-8'))
-    if data.get('format') != 1 or data.get('corpus_digest') != corpus['digest']:
+    if not isinstance(data,dict) or data.get('format') != 1 or data.get('corpus_digest') != corpus['digest']:
         raise ValueError('References do not match this observation snapshot')
     pred = predictions(corpus['rows'])
     entries = data.get('photos')
@@ -135,7 +184,7 @@ def evaluate(paths, references, output):
                 counts[rated] += 1; counts[positive] += int(value)
         per_photo.append(detail)
     actor = data.get('annotation_actor')
-    if annotated and (not isinstance(actor, str) or not actor.strip() or len(actor)>200):
+    if not isinstance(actor,str) or len(actor)>200 or (annotated and not actor.strip()):
         raise ValueError('Declare an annotation actor; this is not authentication')
     tp, fp, fn = (counts[k] for k in ('tp','fp','fn'))
     report = {'format': 1, 'corpus_digest': corpus['digest'], 'sources': corpus['sources'],
@@ -158,15 +207,19 @@ def evaluate(paths, references, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('template','score'))
+    parser.add_argument('command', choices=('template','score','page'))
     parser.add_argument('--observations', type=Path, nargs='+', required=True)
     parser.add_argument('--references', type=Path)
+    parser.add_argument('--prepared', type=Path, nargs='*', default=[])
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
-        if args.command == 'score' and args.references is None:
+        if args.command in ('score','page') and args.references is None:
             raise ValueError('--references is required for scoring')
-        result = template(args.observations,args.output) if args.command=='template' else evaluate(args.observations,args.references,args.output)
+        if args.command=='page':
+            result = page(args.observations,args.references,args.output,args.prepared)
+        else:
+            result = template(args.observations,args.output) if args.command=='template' else evaluate(args.observations,args.references,args.output)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError) as error:
         parser.exit(1, f'Evaluation refused: {error}\n')

@@ -1,4 +1,4 @@
-# Évaluation et recherche locale — 0.3.0a1
+# Évaluation et recherche locale — 0.3.0a2
 
 [English guide](evaluation-search.en.md) · [Changements](../../CHANGELOG.md)
 
@@ -66,3 +66,28 @@ L'index contient des textes potentiellement personnels : ne pas le publier. Aucu
 ## 5. Vérification
 
 Les tests utilisent des observations fictives et des réponses connues : F1 de 0,5, une substitution dans `C-FABC`, absence d'annotations, refus des sources modifiées, mélanges d'exécutions et chemins privés inadmissibles ; recherche accentuée et intégrité de la base. Ces chiffres ne décrivent pas vos photos. Le bilan réel du jalon est dans [ROADMAP.md](../../ROADMAP.md).
+
+
+## 6. Annoter dans une page locale — 0.3.0a2
+
+Plan préalable `c518af1`. La page fonctionne hors ligne et ne sauvegarde rien automatiquement.
+
+![Formulaire d’annotation : exemple synthétique](../images/evaluation-form.svg)
+
+Cette illustration explique les contrôles ; ce n’est pas une capture d’écran.
+
+```powershell
+& .\scripts\Invoke-AnalysisTools.ps1 -Action EvaluationPage -ObservationFiles $analyses `
+  -References 'D:\EtatPrive\annotations\references.json' `
+  -Output 'D:\EtatPrive\page-001\index.html'
+```
+
+`-PreparedDirectories` accepte facultativement les dossiers de dérivés Phase 2 : manifeste et empreinte PNG sont vérifiés, correspondance par SHA-256, au plus 25 Mo d’aperçus. Les images sont incluses dans la page privée ; ne pas la publier. Les références initiales restent inchangées. Les aperçus sont des dérivés 8 bits, sans garantie de fidélité HDR.
+
+Ouvrir `index.html`. Regarder chaque aperçu, inscrire l’annotateur, puis cocher « objets relus » ou « texte relu » seulement après examen. Une zone vide avec sa case cochée signifie une absence vérifiée ; une case non cochée exporte `null` même si du texte est saisi. Un libellé d’objet par ligne. La description du modèle est repliée par défaut pour limiter l’influence sur l’annotation ; ouvrir la section pour évaluer son adéquation et ses éventuelles hallucinations. L’absence de description désactive ces jugements.
+
+Cliquer « Exporter les références », vérifier le fichier téléchargé puis le copier sous un nouveau nom dans le dossier privé d’annotations, par exemple `references-reviewed.json`. Ne pas fermer avant l’export : aucun brouillon n’est conservé et aucun fichier existant n’est modifié. Pour le calcul, utiliser cette copie privée avec l’action `Score` ; garder le rapport dans le dossier frère `rapports`. Les annotations exportées ne sont pas des décisions d’export XMP.
+
+Tests locaux : états non annoté/absence vérifiée, annotateur obligatoire dès qu’un champ est évalué, saisie, export, texte contenant une fausse balise script, import de l’export synthétique dans le calculateur. Simulation DOM avec jsdom installé hors dépôt ; aucune validation visuelle, de téléchargement effectif par un vrai navigateur ou d’accessibilité complète revendiquée.
+
+Sur le pilote existant : cinq JSONL, 54 observations, trois photos ; références vierges, index privé et page avec trois aperçus créés. Recherche vérifiée et sources inchangées. Les scores de qualité restent `null` ; les modèles n’ont pas été relancés. La première étape a passé les [contrôles GitHub Windows/Linux](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47161961699).

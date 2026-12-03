@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 GNU APMG contributors
 # SPDX-License-Identifier: GPL-3.0-only
 param(
-    [Parameter(Mandatory=$true)][ValidateSet('PrepareEvaluation','Score','BuildSearch','Search')][string]$Action,
+    [Parameter(Mandatory=$true)][ValidateSet('PrepareEvaluation','EvaluationPage','Score','BuildSearch','Search')][string]$Action,
     [string[]]$ObservationFiles = @(),
     [string]$Output = '',
     [string]$References = '',
+    [string[]]$PreparedDirectories = @(),
     [string]$Index = '',
     [string]$Query = '',
     [ValidateSet('object','description','text')][string]$Kind = '',
@@ -26,11 +27,14 @@ try {
         if ($Action -eq 'BuildSearch') {
             $arguments = @('-X','utf8','-m','photosemantique.search','build','--output',$Output,'--observations') + $files
         } else {
-            $operation = if ($Action -eq 'PrepareEvaluation') {'template'} else {'score'}
+            $operation = if ($Action -eq 'PrepareEvaluation') {'template'} elseif ($Action -eq 'EvaluationPage') {'page'} else {'score'}
             $arguments = @('-X','utf8','-m','photosemantique.evaluation',$operation,'--output',$Output)
-            if ($operation -eq 'score') {
+            if ($operation -in @('score','page')) {
                 if (-not $References) { throw 'References requis / required.' }
                 $arguments += @('--references',$References)
+            }
+            if ($operation -eq 'page' -and $PreparedDirectories.Count) {
+                $arguments += @('--prepared') + $PreparedDirectories
             }
             $arguments += @('--observations') + $files
         }
