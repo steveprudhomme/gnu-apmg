@@ -118,3 +118,10 @@ Plan préalable du 3 décembre 2026. OWNER : agent de documentation et intégrat
 FR : les sorties finales seront reconstruites depuis les cartes DITA. Le Texinfo est un intermédiaire généré, pas une nouvelle source éditoriale. Aucun lecteur, générateur ou contrôle indisponible ne sera annoncé comme réussi. La nouvelle instruction du mainteneur remplace la règle précédente imposant LaTeX au manuel.
 
 EN: final outputs will be rebuilt from DITA maps. Texinfo is a generated intermediate, not another editorial source. Unavailable readers, generators or checks will not be reported as passed. The maintainer’s new instruction supersedes the earlier LaTeX requirement for the manual.
+
+
+### P8 — ressources de présentation / Presentation resources
+
+FR : l’inspection HTML révèle deux feuilles de style DITA-OT par langue. Avant de les redistribuer, préserver leur licence et leurs notices. Ajouter leurs chemins au manifeste. Distinguer ces ressources des outils installés séparément. Vérifier les notices et reconstruire les sorties.
+
+EN: HTML inspection found two DITA-OT style sheets per language. Before redistribution, preserve their licence and notices. Add their paths to the manifest. Distinguish these resources from separately installed tools. Check notices and rebuild outputs.
