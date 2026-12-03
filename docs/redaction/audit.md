@@ -69,10 +69,13 @@ Les comptes finaux et les commits figurent dans [la feuille de route](../../ROAD
 
 La revue couvre 126 fichiers Markdown, avec leurs paires et les exceptions de conservation.
 Les commandes concordent dans 57 paires Markdown et 13 paires de sujets DITA.
-La suite locale compte 84 tests : 82 réussis et 2 ignorés pour les permissions de liens symboliques.
+La suite locale compte 85 tests : 83 réussis et 2 ignorés pour les permissions de liens symboliques.
 Le PDF français compte 16 pages ; le PDF anglais en compte 15.
 Chaque page a été rendue et revue visuellement.
 Les 22 blocs de commandes de chaque langue sont présents dans le texte extrait.
 La langue enregistrée dans chaque PDF correspond au manuel.
 Les journaux finaux ne signalent aucun caractère manquant ni débordement.
 Ces contrôles ne prouvent pas une conformité PDF/UA, WCAG, STE ou un niveau scolaire.
+
+
+Les empreintes des sources texte utilisent UTF-8 et des fins de ligne LF. Les empreintes PDF vérifient les octets exacts. Cette règle corrige un échec Linux observé en CI.

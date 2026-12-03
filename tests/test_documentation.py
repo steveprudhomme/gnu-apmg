@@ -13,6 +13,7 @@ from scripts.check_documentation import inspect
 from scripts.export_manual_tex import tex, Manual
 from scripts.validate_dita import inspect as inspect_dita
 from scripts.fetch_dita_grammars import extract
+from scripts.manual_artifacts import file_hash
 
 
 class DocumentationTests(unittest.TestCase):
@@ -70,3 +71,11 @@ class DocumentationTests(unittest.TestCase):
             with self.assertRaises(ValueError):extract(data,self.root/'out')
         self.assertFalse((self.root/'out').exists())
         self.assertFalse((self.root/'outside.txt').exists())
+
+    def test_manual_source_hashes_ignore_line_endings_but_pdf_hashes_do_not(self):
+        a=self.root/'a.tex';b=self.root/'b.tex'
+        a.write_bytes(b'line one\r\nline two\r\n');b.write_bytes(b'line one\nline two\n')
+        self.assertEqual(file_hash(a),file_hash(b))
+        c=self.root/'a.pdf';d=self.root/'b.pdf'
+        c.write_bytes(a.read_bytes());d.write_bytes(b.read_bytes())
+        self.assertNotEqual(file_hash(c),file_hash(d))

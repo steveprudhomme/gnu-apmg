@@ -69,10 +69,13 @@ Final counts and commits are recorded in the [roadmap](../../ROADMAP.md).
 
 The review covers 126 Markdown files, including paired pages and recorded preservation exceptions.
 Command examples match in 57 Markdown pairs and 13 DITA topic pairs.
-The local suite ran 84 tests: 82 passed and 2 were skipped for symbolic-link permissions.
+The local suite ran 85 tests: 83 passed and 2 were skipped for symbolic-link permissions.
 The French PDF has 16 pages; the English PDF has 15.
 Every page was rendered and visually reviewed.
 All 22 command blocks per language were found in extracted PDF text.
 The file language metadata matches each manual.
 No missing glyph or overflow warning was found in the final compilation logs.
 These checks do not establish PDF/UA, WCAG, STE or reading-level conformity.
+
+
+Source-text hashes use UTF-8 and LF line endings. PDF hashes check exact bytes. This rule fixes an observed Linux CI failure.

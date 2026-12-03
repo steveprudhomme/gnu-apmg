@@ -793,8 +793,8 @@
     "language_metadata": "fr-CA and en-CA"
   },
   "local_tests": {
-    "run": 84,
-    "passed": 82,
+    "run": 85,
+    "passed": 83,
     "skipped": 2,
     "skip_reason": "symbolic-link permissions"
   },
