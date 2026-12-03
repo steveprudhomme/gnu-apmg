@@ -301,3 +301,20 @@ Constats initiaux : digiKam non trouvé dans le PATH, les emplacements Windows c
 - Contrôle Windows automatique indisponible à son initialisation. D3–D4 restent ouverts : l’utilisateur doit observer les aperçus, l’association des sidecars, les étiquettes et l’écriture limitée aux XMP. Aucun résultat GUI ni compatibilité d’aller-retour revendiqué. Aucun changement du moteur d’export sans défaut observé.
 
 Publication de la préparation D : commit `5041e92`, [contrôles GitHub Windows et Linux réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/43800804870). Script de comparaison également exécuté avec Windows PowerShell ; état initial inchangé confirmé. D3–D5 restent ouverts jusqu’au retour de l’essai visuel.
+
+
+## Jalon Q — évaluation mesurable et première recherche locale (3 décembre 2026)
+
+OBJECTIVE : progresser vers la base de connaissances du prompt initial sans transformer les propositions en faits. GOAL : préparer une vérité terrain humaine, calculer des métriques explicites et rechercher les observations localement. OWNER : mainteneur assisté de Codex.
+
+| ID | Sous-étape avant code | Critère de sortie | État |
+| --- | --- | --- | --- |
+| Q1 | Consigner et commiter le plan | Commit documentaire distinct avant implémentation | Planifié |
+| Q2 | Évaluation Phase 2 | Jeu d’annotations privé séparé des prédictions ; objets attendus, transcription OCR et grille descriptive laissés vides pour l’humain ; aucune annotation réelle inventée | Planifié |
+| Q3 | Métriques et contrôles | Précision/rappel/F1 micro pour libellés objets, CER/WER OCR, couverture et exclusions explicites ; absence d’annotation distincte d’une vérité vide ; modèles et empreintes de sources consignés | Planifié |
+| Q4 | Première recherche textuelle | Index SQLite FTS5 privé reconstructible depuis JSONL Phase 2 ; statut suggested et provenance visibles ; requêtes traitées comme texte, pas SQL/expressions ; pas de vecteurs ni promesse de recherche sémantique | Planifié |
+| Q5 | Tests et démonstration | Cas synthétiques avec valeurs métriques connues, Unicode, doublons, sources changées, fichiers incohérents, recherches et index intact ; préparation privée sur analyses existantes sans relancer les modèles | Planifié |
+| Q6 | Tutoriel illustré et cohérence | Diagrammes sans données privées, scripts PowerShell, README/INSTALL/architecture/protocole et tutoriel synchronisés ; résultats réels séparés du synthétique | Planifié |
+| Q7 | Commits et publication | Contrôles locaux puis GitHub Windows/Linux ; aucun fichier privé dans Git ; bilan des limites et étapes suivantes | Planifié |
+
+D3–D5 restent ouverts : le test visuel digiKam n’est pas remplacé par ce jalon indépendant. Le géocodage local exige un référentiel et des règles d’incertitude ; ne pas improviser une ville depuis le seul point peuplé voisin. Reconnaissance faciale, géocodage, index vectoriel et propagation d’hypothèses restent hors de ce jalon. L’évaluation ne valide pas automatiquement les descriptions ni les décisions de mots-clés. La capacité « 50 % de ChatGPT » n’est pas une limite mesurable par ce projet ; avancer par livrables complets, sans pourcentage d’avancement inventé.
