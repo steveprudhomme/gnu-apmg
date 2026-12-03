@@ -99,3 +99,22 @@ EN: source-text hash compatibility fixed after Linux CI failed. Text uses UTF-8/
 FR : [contrôles GitHub Windows et Linux réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). Les deux PDF et leurs sources LaTeX sont publiés dans Git. Le tag de préversion v0.3.0a3 repère cette livraison. Il ne constitue pas une signature GnuPG ni une certification.
 
 EN: [Windows and Linux GitHub checks passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47181643010). Both PDFs and their LaTeX sources are published in Git. Pre-release tag v0.3.0a3 identifies this delivery. It is not a GnuPG signature or certification.
+
+
+## Jalon P — publication DITA en quatre formats / Four-format DITA publication
+
+Plan préalable du 3 décembre 2026. OWNER : agent de documentation et intégrateur. OBJECTIVE : publier depuis DITA 1.3 sans LaTeX. GOAL : une commande pour les deux langues et quatre formats.
+
+| ID | Sous-étape / Step | Résultat vérifiable / Checkable result | État / Status |
+| --- | --- | --- | --- |
+| P1 | Inventorier et préserver / Inventory and preserve | Comparer LaTeX/DITA, illustrations et références ; garder le contenu utile / Compare LaTeX/DITA and retain useful content | En cours / In progress |
+| P2 | Préparer les outils / Prepare tools | DITA-OT PDF2 avec FOP, HTML5, Texinfo, générateur roff et lecteurs réels / DITA-OT PDF2/FOP, HTML5, Texinfo, roff generator and real readers | Planifié / Planned |
+| P3 | Compléter les sources DITA / Complete DITA sources | Carte par langue ; commandes publiques avec syntaxe/options/exemples ; illustration et description terminal / Map per language; public command reference and terminal-readable illustrations | Planifié / Planned |
+| P4 | Commande unique / Single command | Conserver Build-ManualPdf.ps1 comme entrée compatible ; nouveau dossier, quatre sorties, code non nul si incomplet / Retain compatible entry, fresh output, four formats, fail on incomplete generation | Planifié / Planned |
+| P5 | Vérifier les sorties / Verify outputs | DTD officielle séparée ; PDF, HTML hors ligne, lecteur man et Info ; déclarer chaque limite / Separate DTD check; PDF, offline HTML, man and Info readers; record limits | Planifié / Planned |
+| P6 | Retirer LaTeX après vérification / Retire LaTeX after verification | Retirer seulement la chaîne du manuel ; préserver les usages étrangers au manuel et l’historique / Remove only the manual pipeline; preserve unrelated uses and history | Planifié / Planned |
+| P7 | Documenter et publier / Document and publish | FR/EN, tutoriel illustré, prérequis, chemins, tableau des preuves, version et commits / FR/EN, illustrated tutorial, requirements, paths, evidence table, version and commits | Planifié / Planned |
+
+FR : les sorties finales seront reconstruites depuis les cartes DITA. Le Texinfo est un intermédiaire généré, pas une nouvelle source éditoriale. Aucun lecteur, générateur ou contrôle indisponible ne sera annoncé comme réussi. La nouvelle instruction du mainteneur remplace la règle précédente imposant LaTeX au manuel.
+
+EN: final outputs will be rebuilt from DITA maps. Texinfo is a generated intermediate, not another editorial source. Unavailable readers, generators or checks will not be reported as passed. The maintainer’s new instruction supersedes the earlier LaTeX requirement for the manual.
