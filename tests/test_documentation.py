@@ -60,6 +60,7 @@ class DocumentationTests(unittest.TestCase):
     def test_reused_content_cycle_refused(self):
         path=self.write('a.dita','''<concept id="a"><title>Test</title><conbody><p id="loop" conref="#a/loop"/></conbody></concept>''')
         manual=Manual(self.root)
+        path=path.resolve()
         with self.assertRaises(ValueError):manual.node(manual.documents[path].find('.//p'),path)
 
     def test_unverified_and_path_escaping_grammar_archives_refused(self):

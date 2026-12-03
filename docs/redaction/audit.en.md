@@ -79,3 +79,5 @@ These checks do not establish PDF/UA, WCAG, STE or reading-level conformity.
 
 
 Source-text hashes use UTF-8 and LF line endings. PDF hashes check exact bytes. This rule fixes an observed Linux CI failure.
+
+The reuse test now uses a resolved path. This covers Windows short names on the CI runner.

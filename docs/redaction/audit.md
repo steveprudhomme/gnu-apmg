@@ -79,3 +79,5 @@ Ces contrôles ne prouvent pas une conformité PDF/UA, WCAG, STE ou un niveau sc
 
 
 Les empreintes des sources texte utilisent UTF-8 et des fins de ligne LF. Les empreintes PDF vérifient les octets exacts. Cette règle corrige un échec Linux observé en CI.
+
+Le test de réutilisation utilise maintenant un chemin résolu. Cela couvre les noms courts Windows du serveur CI.
