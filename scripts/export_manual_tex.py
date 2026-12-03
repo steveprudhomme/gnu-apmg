@@ -137,7 +137,13 @@ class Manual:
             topic_title=tex(topic.findtext('title'))
             body.append('\\Needspace{8\\baselineskip}\\section{'+topic_title+'}\\label{topic-'+tex(topic.get('id'))+'}\n')
             body.extend(self.node(n,path) for n in topic if n.tag!='title')
-        return preamble+''.join(body)+'\n\\end{document}\n'
+        raw=preamble+''.join(body)+'\n\\end{document}\n'
+        lines=[];verbatim=False
+        for line in raw.splitlines():
+            if line.startswith('\\begin{Verbatim}'):verbatim=True
+            lines.append(line if verbatim else line.rstrip())
+            if line=='\\end{Verbatim}':verbatim=False
+        return '\n'.join(lines)+'\n'
 
 
 def main():

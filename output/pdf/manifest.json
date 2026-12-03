@@ -31,10 +31,10 @@
     "docs/dita/fr-CA/troubleshooting.dita": "ab7e5070c480764d3374a3acf7ee8531fff8f9cd0623ebf0fa5e802aabebb399",
     "docs/dita/manual.en-CA.ditamap": "3a2b45ddfe7e26b80a730bc7d0c84ab2b60a01d14b495a023bed8f619f97b170",
     "docs/dita/manual.fr-CA.ditamap": "d60d9b44c9f00edbf31a7ec9586c8a325a1a8d7ab7fef8df93ce3f80590eb1b4",
-    "docs/manual/latex/gnu-apmg-manual-en.tex": "ae6ef6303859d7e12b3531c03c18c5a5eba89b02c7a19515cbb21468f3f02555",
-    "docs/manual/latex/gnu-apmg-manual-fr.tex": "d826ffe58dd02ec6d8ca8f193d19c2cbd8831eaa2689e75fcdd90a29752cb5bc",
-    "output/pdf/gnu-apmg-manual-en.pdf": "34aedc80b3c4065316a8d70039ff8cb49bc8ebb107fcd8c57281655686fe7f76",
-    "output/pdf/gnu-apmg-manual-fr.pdf": "56b572de0f100d2aacd3fcef38123241b34722ab60aa5273bf97815c70914a6c",
-    "scripts/export_manual_tex.py": "a48109c3a044bcebdcd097d7571e2aac6d4405832e6ef68f659fe118d9de0b6d"
+    "docs/manual/latex/gnu-apmg-manual-en.tex": "db8b7d5ab51d18fb36a68a9f20d474dac17425525e77d111acb70e37f8daa401",
+    "docs/manual/latex/gnu-apmg-manual-fr.tex": "43ebceb10d19895e7935ac4b14e335c99d48ae79d98e3edaa781234e659bb435",
+    "output/pdf/gnu-apmg-manual-en.pdf": "14f4e31d2b34afaf19614cf67b06fbdf1bb6abbba45a45545fd1bdda1b24a06a",
+    "output/pdf/gnu-apmg-manual-fr.pdf": "540a633ff234bcb90ee83254e47a8853f588155a9948ba7e5ce384f9ecbbddff",
+    "scripts/export_manual_tex.py": "c5e83b4db2a987669afe4cce7ede6655669d6a7c6e67922703b0805642f490ae"
   }
 }
