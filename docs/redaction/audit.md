@@ -133,3 +133,19 @@ Le transfert a refusé un chemin relatif. La configuration utilise maintenant un
 Confirmation : [tests Windows, Linux et reconstruction des huit sorties réussis](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306).
 Les commits `513efd8` et `091193d` séparent la migration et les preuves locales.
 Le commit `3653909` corrige le transfert des résultats. La version est repérée par `v0.4.0a1`.
+
+
+## Révision des README — grille à sept rubriques
+
+L’agent documentaire a révisé `README.md` et `README.en.md` selon la nouvelle confirmation du mainteneur.
+La mission, la licence, le périmètre, l’aperçu, les fonctions, les prérequis et le démarrage sont présents.
+Le statut, les limites et les liens de participation complètent la porte d’entrée.
+Les liens vers les manuels publiés remplacent l’ancienne indication de sorties hors Git.
+La grille durable et le tutoriel illustré ont été mis à jour dans les deux langues.
+
+Les commandes exactes du README ont été exécutées : Python 3.13.6, GNU APMG 0.4.0a1 et aide scan/report.
+Les exemples français et anglais concordent.
+Le contrôle automatique des liens et des traductions réussit, sans phrase longue candidate.
+Le nouveau SVG est un schéma explicatif ; son XML est bien formé.
+Aucun essai chronométré, débutant ou graphique supplémentaire n’est revendiqué.
+Le programme, les sources DITA et les manuels générés restent inchangés.

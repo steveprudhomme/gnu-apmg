@@ -833,5 +833,24 @@
     "manual_publication": "success",
     "artifact_upload": "success",
     "source_commit": "36539090a16f905ddbb380e3416f139cd3d9963d"
+  },
+  "readme_review": {
+    "date": "2026-12-03",
+    "plan_commit": "81bf038",
+    "agent": "documentation agent",
+    "sections": 7,
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "actual_commands": [
+      "py --version",
+      "py -m photosemantique --version",
+      "py -m photosemantique --help"
+    ],
+    "python_version": "3.13.6",
+    "software_version": "0.4.0a1",
+    "timed_reader_trial": "not performed",
+    "program_and_dita_unchanged": true
   }
 }

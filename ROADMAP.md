@@ -159,3 +159,10 @@ EN: renewed maintainer checklist before revision. Delegate French and English RE
 FR : les 30 secondes restent une cible sans essai chronométré. Ne pas inventer un minimum matériel, une capture ou un canal de communication. Les sources DITA et les PDF ne changent pas pour cette révision de la porte d’entrée.
 
 EN: 30 seconds remains a target without a timed trial. Do not invent hardware minimums, screenshots or communication channels. DITA sources and PDFs are unchanged for this entry-page revision.
+
+
+### Bilan R / R record
+
+FR : R1 à R4 réalisés. Plan préalable : `81bf038`. Agent documentaire : deux README révisés. Grille à sept rubriques durable, tutoriel illustré FR/EN et liens vers les manuels publiés. Commandes réelles vérifiées avec Python 3.13.6. Les contrôles de parité et de liens réussissent. La compréhension en 30 secondes reste un objectif non mesuré. Version du programme inchangée : révision documentaire versionnée par commits.
+
+EN: R1 through R4 completed. Prior plan: `81bf038`. Documentation agent: both READMEs revised. Lasting seven-section checklist, illustrated FR/EN tutorial and links to published manuals. Actual commands checked with Python 3.13.6. Parity and link checks pass. Understanding within 30 seconds remains unmeasured. Program version unchanged: documentation revision tracked through commits.

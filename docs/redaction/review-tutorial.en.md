@@ -302,3 +302,43 @@ Expected result: `output/manual/gnu-apmg-manuals-0.4.0a1.zip` contains the eight
 PDFs are also copied into `output/pdf/`.
 Logs, caches and work directories stay outside this archive.
 HTML style sheets retain their Apache-2.0 licence and original notices.
+
+
+## Review the project entry point
+
+![Understand the mission and licence, see a result, then choose a first trial and the guides.](../images/readme-reading-path.svg)
+
+This diagram shows a reading order; it does not represent a tested interface.
+The review follows the maintainer checklist assigned to the documentation agent.
+
+1. Check the name, mission and scope at the top of the README.
+
+   Expected result: readers understand the software purpose and limits.
+
+2. Check no-cost use and the link to the exact licence.
+
+   Expected result: `COPYING` is accessible from the header.
+
+3. Compare the example with actual software output.
+
+   Expected result: `GNU APMG 0.4.0a1` matches the checked version command.
+
+4. Distinguish current, experimental and planned features.
+
+   Expected result: future features do not appear to be available now.
+
+5. Check requirements and the installation link.
+
+   Expected result: readers can prepare a first trial without invented hardware minimums.
+
+6. Check status, limits and participation links.
+
+   Expected result: links lead to existing documents and channels.
+
+7. Compare the French README with the English README.
+
+   Expected result: matching commands, version and expected results.
+
+The review record and link checks document this revision.
+The 30-second understanding target still needs measurement with a beginner reader.
+This documentation change does not modify the program or DITA manual sources.

@@ -111,6 +111,27 @@ Montrez ensuite un exemple, les prérequis et le démarrage rapide.
 Liez les règles de contribution, de conduite, les changements et le vrai suivi des problèmes.
 L'objectif exige un essai lecteur ; compter les phrases ne mesure pas le temps de lecture.
 
+
+La grille suivante est obligatoire pour les README d’entrée du projet.
+Elle reprend les sept rubriques demandées par le mainteneur.
+
+| Rubrique | Contenu à vérifier |
+| --- | --- |
+| Titre et mission | Nom clair, accroche, mission en une ou deux phrases, périmètre et exclusions explicites. |
+| Gratuité et licence | Logiciel libre, open source et gratuit dès l’en-tête ; licence exacte et lien vers `COPYING`. |
+| Aperçu | Illustration décrite et sortie réelle d’une commande, selon le type d’outil. |
+| Fonctions et prérequis | Listes de fonctions actuelles et prévues ; versions, systèmes et besoins matériels connus. |
+| Démarrage rapide | Exemple minimal réutilisable ; installation courte ou lien vers `INSTALL.md`. |
+| Statut | Maturité, cadence réelle des publications et limites connues. |
+| Ressources | Liens vers contribution, conduite, changements et canaux réellement disponibles. |
+
+Placez d’abord la décision du visiteur : comprendre le projet et choisir un premier essai.
+Gardez les détails des pilotes dans les guides spécialisés.
+Ne présentez pas une fonction prévue comme une exclusion permanente.
+Si un minimum matériel est inconnu, indiquez-le au lieu d’en inventer un.
+Après révision, comparez les exemples et leurs résultats dans les deux langues.
+Le [tutoriel illustré](review-tutorial.md#réviser-la-porte-dentrée-du-projet) décrit cette revue.
+
 ## Maintenir DITA et les sorties imprimées
 
 Utilisez les cartes et sujets [OASIS DITA 1.3](https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html) pour le manuel.

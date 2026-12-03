@@ -1,5 +1,11 @@
 # Changements / Changes
 
+## Documentation après 0.4.0a1 / Documentation after 0.4.0a1
+
+**FR.** README français et anglais révisés selon la grille de présentation graduée du mainteneur. Aperçu de commande réel, fonctions disponibles et prévues, prérequis honnêtes et accès aux manuels publiés. Grille durable et tutoriel illustré mis à jour. Programme et manuel DITA inchangés.
+
+**EN.** French and English READMEs revised against the maintainer’s scaled-presentation checklist. Actual command preview, current and planned features, honest requirements and links to published manuals. Lasting checklist and illustrated tutorial updated. Program and DITA manual unchanged.
+
 ## 0.4.0a1 — 2026-12-03
 
 **FR.** Manuel bilingue depuis une carte DITA par langue. Une commande produit PDF2/FOP, HTML5 hors ligne, 43 pages man et GNU Info par langue. Les illustrations et leur description textuelle viennent de DITA. Les options publiques sont comparées aux vrais outils. La chaîne LaTeX du manuel est retirée. Les styles HTML conservent leurs notices. La documentation garde les règles de langage clair et les limites d’accessibilité.

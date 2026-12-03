@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" role="img" aria-labelledby="title desc">
+<title id="title">Parcours du README / README reading path</title>
+<desc id="desc">Comprendre la mission, voir un exemple, puis choisir un essai et les guides. Understand the mission, see an example, then choose a trial and guides.</desc>
+<rect width="960" height="230" fill="#ffffff"/>
+<g fill="#e8f1fa" stroke="#173953" stroke-width="2">
+<rect x="20" y="30" width="280" height="155" rx="12"/><rect x="340" y="30" width="280" height="155" rx="12"/><rect x="660" y="30" width="280" height="155" rx="12"/>
+</g>
+<g fill="#122c40" font-family="sans-serif" font-size="19" text-anchor="middle">
+<text x="160" y="68">1. Comprendre / Understand</text><text x="160" y="107">Mission · périmètre / scope</text><text x="160" y="143">Gratuit · libre / no-cost · open</text>
+<text x="480" y="68">2. Voir / See</text><text x="480" y="107">Exemple / Example</text><text x="480" y="143">Résultat / Result</text>
+<text x="800" y="68">3. Essayer / Try</text><text x="800" y="107">Prérequis / Requirements</text><text x="800" y="143">Guides · participation</text>
+</g>
+<g stroke="#173953" stroke-width="3" fill="none"><path d="M305 110h28m-9-7 9 7-9 7"/><path d="M625 110h28m-9-7 9 7-9 7"/></g>
+</svg>

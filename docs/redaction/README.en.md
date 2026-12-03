@@ -111,6 +111,27 @@ Label planned features and state development limits.
 Link contribution rules, conduct rules, changes and the real issue tracker.
 The target requires a reader trial; sentence counts do not measure reading time.
 
+
+The following checklist is required for the project entry-point READMEs.
+It follows the seven sections requested by the maintainer.
+
+| Section | Content to check |
+| --- | --- |
+| Title and mission | Clear name, tagline, one- or two-sentence mission, explicit scope and exclusions. |
+| No-cost use and licence | Free software, open source and no-cost use in the header; exact licence and `COPYING` link. |
+| Preview | Described illustration and actual command output, as appropriate for the tool. |
+| Features and requirements | Lists of current and planned features; versions, systems and known hardware requirements. |
+| Quick start | Reusable minimal example; short installation or link to `INSTALL.en.md`. |
+| Status | Maturity, actual release schedule and known limits. |
+| Resources | Links to contribution, conduct, changes and available communication channels. |
+
+First help visitors understand the project and choose an initial trial.
+Keep detailed pilot results in specialized guides.
+Do not turn a planned feature into a permanent exclusion.
+If hardware minimums are unknown, state that instead of inventing values.
+After revision, compare examples and expected results in both languages.
+The [illustrated tutorial](review-tutorial.en.md#review-the-project-entry-point) describes this review.
+
 ## Maintain DITA and printed outputs
 
 Use [OASIS DITA 1.3](https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html) maps and topics for the manual.

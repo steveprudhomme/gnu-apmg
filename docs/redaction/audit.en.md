@@ -133,3 +133,19 @@ Artifact upload rejected a relative path. Configuration now uses an absolute tem
 Confirmation: [Windows, Linux and all eight publication outputs passed](https://github.com/steveprudhomme/gnu-apmg/actions/runs/47196522306).
 Commits `513efd8` and `091193d` separate migration from local evidence.
 Commit `3653909` fixes artifact upload. Version marker: `v0.4.0a1`.
+
+
+## README review — seven-section checklist
+
+The documentation agent revised `README.md` and `README.en.md` after the maintainer confirmed the checklist.
+Mission, licence, scope, preview, features, requirements and quick start are present.
+Status, limits and participation links complete the entry point.
+Published manual links replace the former statement that outputs stayed outside Git.
+The lasting checklist and illustrated tutorial were updated in both languages.
+
+Exact README commands were run: Python 3.13.6, GNU APMG 0.4.0a1 and scan/report help.
+French and English examples match.
+Automatic link and translation checks pass, with no long-sentence candidates.
+The new SVG is an explanatory diagram; its XML is well formed.
+No additional timed, beginner or graphical trial is claimed.
+Program, DITA sources and generated manuals remain unchanged.

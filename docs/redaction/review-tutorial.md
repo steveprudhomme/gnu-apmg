@@ -301,3 +301,43 @@ Résultat attendu : `output/manual/gnu-apmg-manuals-0.4.0a1.zip` contient les hu
 Les PDF sont aussi copiés dans `output/pdf/`.
 Les journaux, caches et dossiers de travail restent hors de cette archive.
 Les styles HTML conservent leur licence Apache-2.0 et leurs notices d’origine.
+
+
+## Réviser la porte d’entrée du projet
+
+![Comprendre la mission et la licence, voir un résultat, puis choisir un premier essai et les guides.](../images/readme-reading-path.svg)
+
+Ce schéma montre un ordre de lecture ; il ne représente pas une interface testée.
+La révision suit la grille du mainteneur, confiée à l’agent documentaire.
+
+1. Vérifiez le nom, la mission et le périmètre en haut du README.
+
+   Résultat attendu : le lecteur comprend l’usage et les limites du logiciel.
+
+2. Vérifiez la gratuité et le lien vers la licence exacte.
+
+   Résultat attendu : `COPYING` est accessible dès l’en-tête.
+
+3. Comparez l’exemple avec la sortie réelle du logiciel.
+
+   Résultat attendu : `GNU APMG 0.4.0a1` correspond à la commande de version vérifiée.
+
+4. Distinguez les fonctions actuelles, expérimentales et prévues.
+
+   Résultat attendu : aucune fonction future ne semble déjà disponible.
+
+5. Vérifiez les prérequis et le lien vers l’installation.
+
+   Résultat attendu : le lecteur peut préparer son premier essai sans minimum matériel inventé.
+
+6. Vérifiez le statut, les limites et les liens de participation.
+
+   Résultat attendu : les liens conduisent aux documents et aux canaux existants.
+
+7. Comparez le README français avec le README anglais.
+
+   Résultat attendu : mêmes commandes, version et résultats attendus.
+
+Le bilan et les contrôles de liens documentent cette révision.
+Le temps de compréhension de 30 secondes reste à mesurer avec un lecteur débutant.
+Cette modification documentaire ne change ni le programme ni les sources du manuel DITA.
