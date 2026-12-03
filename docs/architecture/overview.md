@@ -16,6 +16,8 @@
 | `semantic` (futur) | Observations + confirmations | Relations versionnées et graphe RDF | SKOS/PROV-O, stockage local |
 | `xmp_export` | Concepts acceptés/corrigés | Copies identiques, sidecars XMP, journal réversible | Python ; relecture ExifTool séparée |
 | `digikam_lab` | Lot exporté privé | Nouvelles copies, empreintes, comparaison XML | Python ; observation digiKam manuelle séparée |
+| `evaluation` | JSONL Phase 2 + références humaines privées | Mesures et couverture sans validation automatique | Python, jsonschema pour les entrées |
+| `search` | JSONL Phase 2 proposés | Index privé reconstructible et requêtes avec provenance | SQLite FTS5 |
 
 Éviter les imports directs entre modules de haut niveau. Fournir à chacun une CLI ou un adaptateur de processus ; contrats versionnés dans `schemas/`. L'orchestrateur gère files d'attente, limitation de la mémoire, retries et persistance d'état ; il ne contient pas d'algorithmes IA.
 
@@ -42,3 +44,5 @@ Références : https://www.iptc.org/std/photometadata/specification/ ; https://w
 L'orchestrateur de l'inventaire réside actuellement dans `photosemantique/inventory.py` et n'utilise aucun serveur réseau. Le service ExifTool est un sous-processus local et `photosemantique/storage.py` possède la persistance SQLite. Ce monolithe modulaire est intentionnel pour limiter la charge de maintenance au début. Voir le [tutoriel illustré](../tutorial/phase-1.md).
 
 **Phase 2 expérimentale :** préparation HEIC, vision locale et OCR sont disponibles dans `phase2.py`. La revue humaine et l'export XMP sur copies sont implémentés ; le laboratoire d'interopérabilité prépare les preuves de fichiers sans certifier une validation visuelle. Les modules faces/geo et le graphe sémantique restent futurs. Voir les tutoriels [Phase 2](../tutorial/phase-2.md), [revue](../tutorial/revue-mots-cles.md), [export](../tutorial/export-xmp.md) et [digiKam](../tutorial/digikam-lab.md).
+
+**Jalon Q / Milestone Q.** Un instantané borné et vérifié des observations (`analysis_corpus`) alimente séparément l'évaluation et l'index de recherche. Réutilisation du lecteur validé de revue ; aucune dépendance inverse introduite. Recherche textuelle, sans vecteurs ni faits validés indexés. / A bounded, checked observation snapshot independently feeds evaluation and retrieval. The existing validated review reader is reused without introducing a reverse dependency. Text search only; no vectors or validated facts are indexed. [FR](../tutorial/evaluation-recherche.md) · [EN](../tutorial/evaluation-search.en.md).

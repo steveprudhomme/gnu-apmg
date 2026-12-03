@@ -171,3 +171,9 @@ La consultation et la reconstruction utilisent uniquement la bibliothèque stand
 ## Laboratoire digiKam facultatif sous Windows
 
 La distribution portable officielle 9.1.0 Qt6 Windows 64 bits a été préparée hors dépôt sur le poste pilote. Elle n'est ni embarquée ni téléchargée automatiquement par le script du projet. Le [guide illustré](docs/tutorial/digikam-lab.md) précise provenance, empreinte vérifiée, limites d'isolation et procédure sur copies. `scripts/Invoke-DigiKamLab.ps1` propose `Prepare`, `Open` et `Compare` ; son lancement par défaut utilise le laboratoire privé déjà préparé. L'environnement `.venv-phase2` doit exister pour les opérations Python ; la comparaison XML elle-même n'exige aucune bibliothèque supplémentaire.
+
+## Évaluation et recherche / Evaluation and search — 0.3.0a1
+
+FR : `scripts/Invoke-AnalysisTools.ps1` utilise l'environnement Phase 2 existant. La lecture validée des observations exige `jsonschema` (extra `preparation`) ; les métriques utilisent ensuite la bibliothèque standard. La recherche nécessite SQLite compilé avec FTS5, vérifié réellement lors de la création de l'index ; aucun chargement d'extension ni téléchargement automatique. [Guide français](docs/tutorial/evaluation-recherche.md).
+
+EN: `scripts/Invoke-AnalysisTools.ps1` uses the existing Phase 2 environment. Schema-checked observation input requires `jsonschema` from the `preparation` extra; metric computation otherwise uses the standard library. Search requires SQLite with FTS5, checked by actually creating the index; no extension loading or automatic download. [English guide](docs/tutorial/evaluation-search.en.md).

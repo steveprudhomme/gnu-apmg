@@ -1,5 +1,7 @@
 # Tutoriel illustré de reprise
 
+Jalon Q / Milestone Q : [évaluation et recherche locale en français](tutorial/evaluation-recherche.md), [evaluation and local search in English](tutorial/evaluation-search.en.md). Schéma bilingue et commandes relançables ; aucune annotation privée préremplie / bilingual diagram and repeatable commands; no private annotations prefilled.
+
 Le [tutoriel illustré d'export XMP](tutorial/export-xmp.md) décrit le plan, les copies, les sidecars, la relecture et l'annulation du jalon X.
 
 Pour le jalon V, consulter le [tutoriel illustré de revue des mots-clés](tutorial/revue-mots-cles.md) : candidats, aperçus, choix humains, export/import et historique privé. Aucune décision n'a été prise à la place de l'utilisateur sur ses photos.

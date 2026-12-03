@@ -328,3 +328,10 @@ Demande du mainteneur du 3 décembre 2026, avant changement de version :
 - Q9 : porter la version de développement à `0.3.0a1` dans le paquet et le projet, ajouter un journal bilingue des changements ; créer le tag de préversion seulement après contrôles. Ce tag ne constitue pas une release binaire signée.
 
 Maintainer request, December 3, 2026: document every new deliverable in French and English, link both guides and a shared privacy-safe diagram, commit each verified milestone, synchronize package/project development version `0.3.0a1`, and add bilingual change notes. Tag the pre-release only after checks; no signed binary release is implied. Historical documentation is not automatically translated by this milestone.
+
+
+### Q — étape 1 / step 1 : implémentation 0.3.0a1
+
+FR : les modules d’évaluation et de recherche, le script PowerShell, les guides français/anglais et le schéma bilingue sont implémentés. Versions du paquet et du projet synchronisées à 0.3.0a1. 70 tests locaux exécutés : 68 réussis, 2 ignorés pour permissions de liens symboliques. Les neuf nouveaux tests utilisent des données fictives ; aucun score sur les photos privées à cette étape. L’intégration sur observations existantes et la publication restent à vérifier.
+
+EN: evaluation/search modules, PowerShell wrapper, French/English guides and bilingual diagram are implemented. Project/package versions are synchronized at 0.3.0a1. Local suite: 70 tests, 68 passed, 2 skipped for symbolic-link permissions. Nine new tests use synthetic data; no private-photo accuracy is measured at this stage. Existing-observation integration and publication remain to be verified.

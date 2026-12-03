@@ -46,4 +46,6 @@ Le diagramme de la base initiale est disponible dans le [tutoriel illustré](../
 | `scan_items` | (`scan_id`, `path_local`) | État/erreur pour chaque fichier de chaque scan |
 | `source_metadata` | (`asset_sha256`, `tag`) | Tags ExifTool JSON conservés, groupés et versionnés |
 
-**Non implémentés :** vecteurs, ontologie RDF/OWL, validations humaines, régions OCR, personnes, lieux résolus, sidecars XMP, export/rollback. Le modèle documentaire à trois niveaux demeure une cible ; **seul le niveau SQLite existe pour les observations de Phase 1**.
+**État actuel / Current state.** Ce paragraphe décrit les tables de la migration Phase 1, pas tout le logiciel. La revue possède désormais une base SQLite séparée, l'OCR des régions dans les JSONL, et l'export des mots-clés validés des sidecars XMP réversibles sur copies. L'évaluation produit des rapports JSON privés et la recherche une base FTS5 séparée et reconstructible. Vecteurs, graphe RDF/OWL de relations entre photos, personnes identifiées, lieux résolus et écriture intégrée restent non implémentés.
+
+The table list above describes the Phase 1 migration only. Human review now has its own SQLite database; OCR regions are stored in JSONL; validated keywords can be exported as reversible XMP sidecars on copies. Evaluation writes private JSON reports; search uses a separate, rebuildable FTS5 database. Vectors, inter-photo RDF/OWL relations, identified people, resolved locations and embedded metadata writing remain unimplemented.

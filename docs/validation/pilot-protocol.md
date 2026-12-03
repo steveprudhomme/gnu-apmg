@@ -41,3 +41,9 @@ Validation exige un rapport des erreurs, une revue qualitative représentative, 
 ## État au 15 novembre 2026
 
 Les assertions « encore non effectué » ci-dessus décrivent le 13 novembre. La Phase 1 a depuis été testée sur 200 copies, dont 100 HEIC, sans erreur et avec empreintes inchangées. La Phase 2 pré-alpha prépare 10 HEIC et teste OCR/vision sur 3 dérivés ; vision acceptée sur 2/3 et réponse tronquée refusée sur 1/3. Cela ne valide pas la qualité sémantique. La vérité terrain humaine, CER/WER, hallucinations et métriques sur un corpus représentatif restent à établir avant élargissement. Voir les deux tutoriels.
+
+## Mesures disponibles / Available metrics — 0.3.0a1
+
+FR : le [guide d'évaluation](../tutorial/evaluation-recherche.md) fournit désormais des références privées non préremplies et les calculs objets/OCR/descriptions. Les absences de prédictions sont comptées séparément et exclues des scores ; les photos sans aucune observation ne sont pas représentées. Cette limite interdit de confondre qualité du sous-ensemble réussi et performance de bout en bout sur 200 photos. Aucune qualité réelle n'est revendiquée sans annotations humaines.
+
+EN: the [evaluation guide](../tutorial/evaluation-search.en.md) now provides unfilled private references and object/OCR/description metrics. Missing predictions are counted separately and excluded from scores; photos without any observation are outside the cohort. Successful-subset quality must not be confused with end-to-end 200-photo performance. No real accuracy is claimed without human annotation.

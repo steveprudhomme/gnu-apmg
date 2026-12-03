@@ -1,6 +1,10 @@
 # GNU Automatic Picture Metadata generator (GNU APMG)
 
-> **Pré-alpha 0.2.0a1 : premier moteur d’inventaire disponible.** La Phase 1 est implémentée et testée sur des données fictives ; un pilote de 200 copies privées a été validé en lecture seule, dont 100 HEIC. La Phase 2 dispose de commandes expérimentales de préparation, vision locale et OCR CPU ; sa qualité reste à évaluer humainement.
+> **Pré-alpha 0.3.0a1.** La Phase 1 est implémentée et testée sur des données fictives ; un pilote de 200 copies privées a été validé en lecture seule, dont 100 HEIC. La Phase 2 dispose de commandes expérimentales de préparation, vision locale et OCR CPU ; sa qualité reste à évaluer humainement.
+
+[English overview](README.en.md) · [Changements / Changes](CHANGELOG.md)
+
+Nouveau : [évaluation humaine et recherche textuelle locale](docs/tutorial/evaluation-recherche.md) ([English guide](docs/tutorial/evaluation-search.en.md)). Références non préremplies, métriques objets/OCR/descriptions et index FTS5 des propositions avec provenance. Aucun résultat de précision sur les photos privées n'est inventé ; ce premier index n'est pas une recherche vectorielle.
 
 **Licence : [GNU General Public License version 3 (GPL-3.0-only)](COPYING).** Projet public dès son premier commit ; aucun fichier privé ou photographie personnelle dans Git.
 
